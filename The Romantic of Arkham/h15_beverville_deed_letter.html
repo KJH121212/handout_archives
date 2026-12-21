@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>부동산 매매 완료 통지서 - 앨런&amp;뷰캐넌 주식회사</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Courier+Prime:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #171614;
+      background-image: radial-gradient(circle at 50% 32%, #292520 0%, #151311 72%, #0b0a09 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 44px 18px;
+      color: #201c17;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .business-letter {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      background-color: #f3ecdd;
+      background-image: radial-gradient(ellipse at 45% 30%, #f8f2e6 0%, #e7dcc4 100%);
+      border: 1px solid #c2b396;
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.74),
+        inset 0 0 70px rgba(124, 96, 58, 0.2);
+      padding: 46px 52px 52px;
+      overflow: hidden;
+      animation: letterUnfold 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes letterUnfold {
+      from { opacity: 0; transform: translateY(18px) scaleY(0.95); }
+      to { opacity: 1; transform: translateY(0) scaleY(1); }
+    }
+
+    @keyframes deedStamp {
+      0% { opacity: 0; transform: scale(2) rotate(-16deg); }
+      68% { opacity: 0.9; transform: scale(0.95) rotate(-7deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .business-letter, .stamp-completed { animation: none !important; }
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    /* 3단 접힘선 */
+    .fold-1, .fold-2 {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 10px;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(52, 38, 22, 0.1) 45%,
+        rgba(255, 252, 244, 0.45) 55%,
+        transparent 100%
+      );
+    }
+    .fold-1 { top: 33%; }
+    .fold-2 { top: 66%; }
+
+    .letterhead {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      border-bottom: 3px double #2b241c;
+      padding-bottom: 16px;
+      margin-bottom: 32px;
+    }
+
+    .company-en {
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #1f1a14;
+    }
+
+    .company-sub {
+      font-family: 'Courier Prime', 'Noto Sans KR', monospace;
+      font-size: 11.5px;
+      letter-spacing: 2px;
+      color: #5b4d3c;
+      margin-top: 6px;
+    }
+
+    .typed-body {
+      position: relative;
+      z-index: 2;
+      font-family: 'Courier Prime', 'Noto Sans KR', monospace;
+      font-size: 15.5px;
+      line-height: 2.15;
+      color: #211d18;
+    }
+
+    .addressee {
+      font-weight: 700;
+      margin-bottom: 22px;
+      font-size: 16.5px;
+    }
+
+    .message {
+      margin-bottom: 36px;
+    }
+
+    .signature-block {
+      text-align: right;
+      padding-top: 16px;
+      border-top: 1px dashed #9d8b70;
+      font-weight: 700;
+      color: #2c241b;
+    }
+
+    .stamp-completed {
+      position: absolute;
+      bottom: 42px;
+      left: 48px;
+      border: 2px solid rgba(46, 94, 62, 0.65);
+      color: rgba(46, 94, 62, 0.72);
+      padding: 5px 12px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      transform: rotate(-8deg);
+      pointer-events: none;
+      animation: deedStamp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+    }
+
+    @media (max-width: 560px) {
+      .business-letter { padding: 34px 24px 38px; }
+      .company-en { font-size: 18px; }
+      .stamp-completed { position: static; display: inline-block; margin-top: 18px; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <article class="business-letter">
+    <div class="paper-grain"></div>
+    <div class="fold-1"></div>
+    <div class="fold-2"></div>
+    <div class="stamp-completed">DEED CLOSED · 1912</div>
+
+    <header class="letterhead">
+      <div class="company-en">ALLEN &amp; BUCHANAN CO., INC.</div>
+      <div class="company-sub">REAL ESTATE &amp; LAND CONVEYANCING · BOSTON, MASSACHUSETTS</div>
+    </header>
+
+    <div class="typed-body">
+      <p class="addressee">에스더 구드 양에게.</p>
+      <p class="message">부탁하신 보스턴 베버빌 근교 부지의 매매가 완료되어 관련 서류를 동봉합니다.</p>
+      <div class="signature-block">주택매매 전문. 앨런&amp;뷰캐넌 주식회사.</div>
+    </div>
+  </article>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>서재의 접힌 동화책 페이지</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Gowun+Batang:wght@400;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #161412;
+      background-image: radial-gradient(circle at 50% 35%, #2a241d 0%, #15120f 72%, #0a0807 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 44px 18px;
+      font-family: 'Gowun Batang', serif;
+      color: #231d16;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .book-page {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      background-color: #efe5cf;
+      background-image:
+        linear-gradient(90deg, rgba(64, 44, 22, 0.22) 0%, rgba(64, 44, 22, 0.05) 6%, transparent 14%),
+        radial-gradient(ellipse at 50% 42%, #f5edd9 0%, #e4d4b4 100%);
+      border: 1px solid #bca986;
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.78),
+        inset 0 0 65px rgba(112, 82, 42, 0.22),
+        4px 4px 0 #dfd1b2,
+        8px 8px 0 #cfc09f;
+      padding: 54px 52px 62px 62px;
+      overflow: hidden;
+      animation: pageOpen 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes pageOpen {
+      from { opacity: 0; transform: translateY(18px) rotate(-0.8deg); }
+      to { opacity: 1; transform: translateY(0) rotate(0deg); }
+    }
+
+    @keyframes inkMelt {
+      0%, 100% {
+        filter: blur(0px);
+        box-shadow: 0 0 4px rgba(15, 14, 22, 0.7);
+        transform: scale(1) rotate(-1.2deg);
+      }
+      50% {
+        filter: blur(0.6px);
+        box-shadow: 0 0 11px rgba(18, 20, 34, 0.92), 0 2px 6px rgba(18, 20, 34, 0.45);
+        transform: scale(1.04, 1.07) rotate(-0.4deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .book-page, .ink-blot { animation: none !important; }
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.055;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    /* 접힌 책 귀퉁이 (dog-ear) */
+    .dog-ear {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(225deg, #1a1613 48%, #d7c49e 50%, #e7d7b7 62%, #c9b48c 100%);
+      box-shadow: -3px 3px 8px rgba(0, 0, 0, 0.28);
+      z-index: 4;
+    }
+
+    .running-head {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 3.5px;
+      color: #7c6a51;
+      border-bottom: 1px solid rgba(110, 90, 62, 0.32);
+      padding-bottom: 10px;
+      margin-bottom: 34px;
+    }
+
+    .chapter-ornament {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      font-size: 18px;
+      color: #826a48;
+      margin-bottom: 24px;
+      letter-spacing: 8px;
+    }
+
+    .book-text {
+      position: relative;
+      z-index: 2;
+      font-size: 18px;
+      line-height: 2.2;
+      color: #211b14;
+      text-align: justify;
+    }
+
+    /* 잉크로 검게 덮여있는 단어 표현 */
+    .ink-blot {
+      display: inline-block;
+      padding: 0 5px;
+      margin: 0 1px;
+      background: radial-gradient(ellipse at 50% 50%, #15141a 58%, #262530 85%, transparent 100%);
+      color: #e8e2d5;
+      border-radius: 6px 4px 7px 5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transform: rotate(-1.2deg);
+      box-shadow: 0 0 4px rgba(15, 14, 22, 0.7);
+      animation: inkMelt 4.8s ease-in-out infinite;
+    }
+
+    .ink-blot:nth-of-type(2) {
+      transform: rotate(1.4deg);
+      animation-delay: 1.5s;
+    }
+
+    .ink-blot:nth-of-type(3) {
+      transform: rotate(-0.8deg);
+      animation-delay: 3.1s;
+    }
+
+    .ink-splatter {
+      position: absolute;
+      bottom: 42px;
+      right: 48px;
+      width: 34px;
+      height: 22px;
+      background: radial-gradient(ellipse, rgba(20, 20, 32, 0.22) 0%, rgba(20, 20, 32, 0.06) 60%, transparent 80%);
+      border-radius: 50%;
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+
+    .page-num {
+      position: relative;
+      z-index: 2;
+      margin-top: 42px;
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      color: #7c6a51;
+    }
+
+    @media (max-width: 520px) {
+      .book-page { padding: 40px 28px 46px 34px; }
+      .book-text { font-size: 16.5px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="book-page">
+    <div class="paper-grain"></div>
+    <div class="dog-ear" title="끄트머리가 접힌 페이지"></div>
+    <div class="ink-splatter"></div>
+
+    <div class="running-head">CHAPTER I · LOOKING-GLASS HOUSE</div>
+    <div class="chapter-ornament">❦</div>
+
+    <p class="book-text">
+      (...) <span class="ink-blot">○○</span>이 끈적한 안개처럼 녹아내리는 것 같았다. 앨리스는 <span class="ink-blot">○○</span>을 통과해 그 너머의 방으로 가볍게 뛰어내렸다. 가장 먼저 벽난로에 불꽃이 타고 있는지 살펴보았다. 앨리스가 있던 거실과는 달리 <span class="ink-blot">○○</span> 속 방은 무척 차가웠다. 앨리스는 슬펐다.
+    </p>
+
+    <div class="page-num">— 14 —</div>
+  </article>
+</body>
+</html>

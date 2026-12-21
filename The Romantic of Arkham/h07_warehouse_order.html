@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>명령서 쪽지</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #141311;
+      background-image: radial-gradient(circle at 50% 35%, #26221d 0%, #13110e 72%, #090807 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 44px 18px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .memo-scrap {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      background-color: #e9dec4;
+      background-image:
+        linear-gradient(135deg, rgba(92, 70, 40, 0.14) 0%, transparent 40%, rgba(92, 70, 40, 0.12) 100%),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 37px,
+          rgba(120, 138, 156, 0.25) 37px,
+          rgba(120, 138, 156, 0.25) 38px
+        );
+      background-position: 0 0, 0 28px;
+      padding: 40px 38px 46px;
+      border: 1px solid #b9a787;
+      box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.78),
+        inset 0 0 55px rgba(98, 74, 42, 0.24);
+      transform: rotate(-1.2deg);
+      overflow: hidden;
+      animation: scrapDrop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes scrapDrop {
+      from { opacity: 0; transform: translateY(-16px) scale(0.94) rotate(-4deg); }
+      to { opacity: 1; transform: translateY(0) scale(1) rotate(-1.2deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .memo-scrap { animation: none !important; }
+    }
+
+    /* 찢긴 상단 가장자리 느낌 */
+    .memo-scrap::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(30, 24, 18, 0.12) 0px,
+        rgba(30, 24, 18, 0.12) 4px,
+        transparent 4px,
+        transparent 9px
+      );
+      pointer-events: none;
+    }
+
+    /* 구겨진 대각선 접힘선 */
+    .crease-1 {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        118deg,
+        transparent 46%,
+        rgba(55, 42, 26, 0.13) 48.2%,
+        rgba(255, 250, 238, 0.38) 49.4%,
+        transparent 52%
+      );
+    }
+
+    .crease-2 {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        transparent 53%,
+        rgba(55, 42, 26, 0.11) 54.2%,
+        rgba(255, 250, 238, 0.34) 55%,
+        transparent 57%
+      );
+    }
+
+    .dirt-smudge {
+      position: absolute;
+      bottom: -10px;
+      right: -12px;
+      width: 140px;
+      height: 95px;
+      background: radial-gradient(ellipse, rgba(64, 46, 28, 0.2) 0%, rgba(64, 46, 28, 0.05) 55%, transparent 75%);
+      pointer-events: none;
+    }
+
+    .note-content {
+      position: relative;
+      z-index: 2;
+      font-family: 'Gaegu', 'Nanum Pen Script', cursive;
+      color: #262320;
+    }
+
+    .note-title {
+      font-size: 27px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      letter-spacing: 1px;
+    }
+
+    .note-line {
+      font-size: 25px;
+      line-height: 1.55;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .note-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .code-highlight {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 480px) {
+      .memo-scrap { padding: 30px 24px 36px; transform: none; }
+      .note-title { font-size: 24px; }
+      .note-line { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="memo-scrap">
+    <div class="crease-1"></div>
+    <div class="crease-2"></div>
+    <div class="dirt-smudge"></div>
+
+    <div class="note-content">
+      <div class="note-title">명령서:</div>
+      <p class="note-line">묘지 감시</p>
+      <p class="note-line">물건을 찾으면 물류 창고 <span class="code-highlight">1NWFB-432번</span>에서 냉동 후 보고</p>
+    </div>
+  </article>
+</body>
+</html>

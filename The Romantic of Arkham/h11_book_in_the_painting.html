@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>그림 속의 책 - 바질 홀워드</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Gowun+Batang:wght@400;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #0e0d0f;
+      background-image: radial-gradient(circle at 50% 35%, #201c24 0%, #100e12 72%, #070608 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 44px 18px;
+      font-family: 'Gowun Batang', serif;
+      color: #1c1917;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 검은 가죽 장정 외곽 */
+    .leather-cover {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      padding: 14px;
+      background: linear-gradient(145deg, #252226 0%, #131114 60%, #0b0a0c 100%);
+      border: 1px solid #3c363f;
+      border-radius: 6px;
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.9),
+        inset 0 0 24px rgba(0, 0, 0, 0.85);
+      animation:
+        tomeDrop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both,
+        bookShudder 11s ease-in-out 4s infinite;
+    }
+
+    @keyframes tomeDrop {
+      from { opacity: 0; transform: translateY(-20px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* 참았던 숨을 내뱉듯 부르르 떠는 책 */
+    @keyframes bookShudder {
+      0%, 86%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+        box-shadow: 0 28px 65px rgba(0, 0, 0, 0.9), inset 0 0 24px rgba(0, 0, 0, 0.85);
+      }
+      88% { transform: translate(-2px, 1px) rotate(-0.45deg); }
+      90% { transform: translate(2.5px, -1px) rotate(0.45deg); }
+      92% { transform: translate(-2px, 0.5px) rotate(-0.35deg); }
+      94% { transform: translate(1.5px, -0.5px) rotate(0.25deg); }
+      96% {
+        transform: translate(0, 0) rotate(0deg);
+        box-shadow: 0 32px 74px rgba(0, 0, 0, 0.96), 0 0 26px rgba(20, 12, 26, 0.7), inset 0 0 24px rgba(0, 0, 0, 0.85);
+      }
+    }
+
+    @keyframes inkCreep {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.22); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .leather-cover, .ink-bleed { animation: none !important; }
+    }
+
+    .inner-page {
+      position: relative;
+      background-color: #e5ded0;
+      background-image:
+        radial-gradient(ellipse at 50% 35%, #eee8dc 0%, #d4cab7 100%);
+      border: 1px solid #9e9482;
+      padding: 48px 50px 46px;
+      box-shadow: inset 0 0 75px rgba(32, 26, 22, 0.25);
+      overflow: hidden;
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    .ink-bleed {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 180px;
+      height: 150px;
+      background: radial-gradient(ellipse, rgba(16, 14, 20, 0.22) 0%, rgba(16, 14, 20, 0.06) 55%, transparent 74%);
+      pointer-events: none;
+      animation: inkCreep 5.2s ease-in-out infinite;
+    }
+
+    .tome-header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      border-bottom: 2px double #2f2a27;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+
+    .tome-title {
+      font-size: 25px;
+      font-weight: 700;
+      color: #161312;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .tome-author {
+      font-family: 'Cinzel', 'Gowun Batang', serif;
+      font-size: 13.5px;
+      letter-spacing: 2px;
+      color: #544b43;
+    }
+
+    .tome-body {
+      position: relative;
+      z-index: 2;
+      font-size: 16px;
+      line-height: 2.05;
+      color: #1d1917;
+      text-align: justify;
+    }
+
+    .tome-body p {
+      margin-bottom: 18px;
+    }
+
+    .riddle-line {
+      margin: 22px 0;
+      padding: 14px 18px;
+      background: rgba(24, 20, 22, 0.06);
+      border-left: 3px solid #2a2428;
+      font-weight: 700;
+      text-align: center;
+      font-size: 16.5px;
+    }
+
+    .postscript {
+      position: relative;
+      z-index: 2;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px dashed #7f7567;
+      font-size: 14.5px;
+      line-height: 1.95;
+      color: #352f2b;
+    }
+
+    .postscript p {
+      margin-bottom: 10px;
+    }
+
+    .postscript p:last-child {
+      margin-bottom: 0;
+      font-weight: 700;
+      color: #1c1816;
+    }
+
+    @media (max-width: 560px) {
+      .inner-page { padding: 34px 24px 32px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="leather-cover">
+    <article class="inner-page">
+      <div class="paper-grain"></div>
+      <div class="ink-bleed"></div>
+
+      <header class="tome-header">
+        <h1 class="tome-title">&lt;그림 속의 책&gt;</h1>
+        <div class="tome-author">바질 홀워드</div>
+      </header>
+
+      <div class="tome-body">
+        <p>움직이는 그림들을 없애는 방법은 간단하다. 찢든지 태우든지 부숴버리고 주인에게 변상하면 된다. 그러면 거기 깃든 존재는 영원히 소멸한다. 조금 더 복잡하고 정교한 방법도 하나 있다. 거기 깃든 영혼이 바라는 바를 이루어주는 것이다. 그러면 그림은 움직임을 멈춘 채 남아있고 영혼은 제자리로 돌아간다.</p>
+
+        <p class="riddle-line">움직이는 그림 속에 갇힌 자가 있다면, 자신의 초상화를 들여다보라. 그곳이 출구가 되리.</p>
+      </div>
+
+      <div class="postscript">
+        <p>p.s. 그림은 이미 복제품인 세상을 베껴 만든 복제의 복제이므로 현실보다도 한 단계 모자란 존재다. 그 그림 속 세계를 다시 재차 복제한 그림 속 그림은 필연적으로 그림보다 작은 무언가가 될 수밖에 없다.</p>
+        <p>p.p.s. 그렇다면, 그림 속의 책은 책인가?</p>
+      </div>
+    </article>
+  </div>
+</body>
+</html>

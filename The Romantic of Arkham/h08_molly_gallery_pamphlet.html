@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>몰리 갤러리 무료입장 팜플렛</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #141213;
+      background-image: radial-gradient(circle at 50% 30%, #2a1d1f 0%, #151213 70%, #0a090a 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 44px 18px;
+      font-family: 'Nanum Myeongjo', serif;
+      color: #f3ead9;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .pamphlet {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      background-color: #1e1819;
+      background-image:
+        radial-gradient(ellipse at 50% 25%, #2d2123 0%, #171213 100%);
+      border: 2px solid #b58d4c;
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.85),
+        inset 0 0 60px rgba(0, 0, 0, 0.55);
+      padding: 44px 38px 36px;
+      text-align: center;
+      overflow: hidden;
+      animation: posterEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .pamphlet::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 50% 45%, rgba(168, 36, 46, 0.22) 0%, transparent 55%);
+      animation: galleryGlow 5.5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes posterEnter {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes galleryGlow {
+      0%, 100% { opacity: 0.45; transform: scale(0.96); }
+      50% { opacity: 0.95; transform: scale(1.06); }
+    }
+
+    @keyframes diamondPulse {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.25); text-shadow: 0 0 10px rgba(215, 70, 70, 0.85); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pamphlet, .pamphlet::after, .deco-rule span.diamond { animation: none !important; }
+    }
+
+    .pamphlet::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(181, 141, 76, 0.5);
+      pointer-events: none;
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    .gallery-kicker {
+      position: relative;
+      z-index: 2;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 5px;
+      color: #cfa968;
+      margin-bottom: 10px;
+    }
+
+    .deco-rule {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px auto 22px;
+      max-width: 300px;
+    }
+
+    .deco-rule span.bar {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #b58d4c, transparent);
+    }
+
+    .deco-rule span.diamond {
+      color: #c84b4b;
+      font-size: 12px;
+      display: inline-block;
+      animation: diamondPulse 3.4s ease-in-out infinite;
+    }
+
+    .main-headline {
+      position: relative;
+      z-index: 2;
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.42;
+      color: #f7eedc;
+      letter-spacing: 0.8px;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .sub-banner {
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+      padding: 8px 22px;
+      background: #7c1e24;
+      border: 1px solid #cfa968;
+      color: #fdf6e9;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 28px;
+    }
+
+    .ticket-stub {
+      position: relative;
+      z-index: 2;
+      margin-top: 8px;
+      padding: 18px 20px;
+      border-top: 2px dashed rgba(207, 169, 104, 0.6);
+      border-bottom: 1px solid rgba(207, 169, 104, 0.35);
+      background: rgba(207, 169, 104, 0.08);
+    }
+
+    .ticket-stub .free-pass {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #f2d59a;
+      margin-bottom: 6px;
+    }
+
+    .ticket-stub .stub-en {
+      font-family: 'Cinzel', serif;
+      font-size: 10.5px;
+      letter-spacing: 3px;
+      color: #b79c73;
+    }
+
+    .address-footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 22px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 12px;
+      color: #c5b49b;
+      line-height: 1.7;
+    }
+
+    .address-footer strong {
+      color: #e6cfa3;
+    }
+
+    @media (max-width: 500px) {
+      .pamphlet { padding: 34px 22px 28px; }
+      .main-headline { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="pamphlet">
+    <div class="paper-grain"></div>
+
+    <div class="gallery-kicker">MOLY GALLERY · PERMANENT EXHIBITION</div>
+
+    <div class="deco-rule">
+      <span class="bar"></span>
+      <span class="diamond">◆</span>
+      <span class="bar"></span>
+    </div>
+
+    <h1 class="main-headline">아컴의 낭만주의자들을 위한<br>강렬한 시각적 잔혹사!</h1>
+
+    <div class="sub-banner">몰리 갤러리에서 상설 전시 중!</div>
+
+    <div class="ticket-stub">
+      <p class="free-pass">본 팜플렛을 가진 분은 무료입장이 가능합니다.</p>
+      <div class="stub-en">COMPLIMENTARY ADMISSION · REGULAR FEE $2</div>
+    </div>
+
+    <footer class="address-footer">
+      <div><strong>위치:</strong> 매사추세츠주 아컴, 미스캐토닉 대학 거리 · 몰리 갤러리</div>
+      <div><strong>관람 시간:</strong> 오전 9시 – 오후 6시</div>
+    </footer>
+  </article>
+</body>
+</html>

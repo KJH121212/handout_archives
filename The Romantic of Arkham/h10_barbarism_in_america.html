@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>아메리카의 야만과 가혹 행위 - 셸리 라이머스 저</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #161412;
+      background-image: radial-gradient(circle at 50% 35%, #2a241e 0%, #15120f 72%, #0a0807 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 44px 18px;
+      font-family: 'Nanum Myeongjo', serif;
+      color: #211b14;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .book-page {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      background-color: #f0e6d2;
+      background-image:
+        linear-gradient(90deg, rgba(58, 40, 20, 0.22) 0%, rgba(58, 40, 20, 0.05) 5%, transparent 12%),
+        radial-gradient(ellipse at 50% 40%, #f6efe0 0%, #e5d6b7 100%);
+      border: 1px solid #baa784;
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.8),
+        inset 0 0 68px rgba(108, 78, 40, 0.2),
+        5px 5px 0 #dfd2b5,
+        10px 10px 0 rgba(0, 0, 0, 0.35);
+      padding: 50px 52px 54px 62px;
+      overflow: hidden;
+      animation: bookSettle 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes bookSettle {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes ribbonSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(2.2deg); }
+    }
+
+    @keyframes scribbleIn {
+      from { opacity: 0; transform: translateY(6px) rotate(-14deg) scale(0.85); }
+      to { opacity: 1; transform: translateY(0) rotate(-7deg) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .book-page, .ribbon-bookmark, .handwritten-fix { animation: none !important; }
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    /* 끼워진 붉은 가름끈 */
+    .ribbon-bookmark {
+      position: absolute;
+      top: 0;
+      right: 46px;
+      width: 24px;
+      height: 118px;
+      background: linear-gradient(90deg, #64171c 0%, #8a2329 50%, #5c1317 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+      box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.4);
+      z-index: 4;
+      transform-origin: top center;
+      animation: ribbonSway 4.6s ease-in-out infinite;
+    }
+
+    .book-header {
+      position: relative;
+      z-index: 2;
+      border-bottom: 1.5px solid #3c3124;
+      padding-bottom: 14px;
+      margin-bottom: 26px;
+      padding-right: 40px;
+    }
+
+    .book-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #19140e;
+      margin-bottom: 6px;
+    }
+
+    .book-author {
+      font-size: 13.5px;
+      color: #5b4c3b;
+      letter-spacing: 0.8px;
+    }
+
+    .excerpt {
+      position: relative;
+      z-index: 2;
+      font-size: 16px;
+      line-height: 2.15;
+      text-align: justify;
+      color: #201a13;
+    }
+
+    .correction-wrap {
+      position: relative;
+      display: inline-block;
+      margin: 0 2px;
+    }
+
+    .struck-word {
+      text-decoration: line-through;
+      text-decoration-thickness: 2.2px;
+      text-decoration-color: #2d1818;
+      color: #5a4e40;
+    }
+
+    .handwritten-fix {
+      position: absolute;
+      top: -22px;
+      left: -4px;
+      font-family: 'Nanum Pen Script', cursive;
+      font-size: 26px;
+      font-weight: 700;
+      color: #2a1414;
+      transform: rotate(-7deg);
+      white-space: nowrap;
+      text-shadow: 0 0 1px rgba(42, 20, 20, 0.35);
+      animation: scribbleIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+    }
+
+    .page-footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 38px;
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 11.5px;
+      color: #7c6a51;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 560px) {
+      .book-page { padding: 38px 26px 42px 32px; }
+      .ribbon-bookmark { right: 20px; height: 90px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="book-page">
+    <div class="paper-grain"></div>
+    <div class="ribbon-bookmark" title="가름끈"></div>
+
+    <header class="book-header">
+      <h1 class="book-title">&lt;아메리카의 야만과 가혹 행위&gt;</h1>
+      <div class="book-author">셸리 라이머스 저</div>
+    </header>
+
+    <p class="excerpt">
+      (..) 본래 순박한 광부들과 품질 좋은 구리 광석으로 유명했던 그곳은 변질되고 타락했다. 양식이 있는 아메리카 시민의 행위라고는 믿을 수 없는 비인간적인 풍습이 버젓이 자행되었다. 마을 사람들은 주기적으로 젊은이들을 자신들이 믿는 소위 ‘발소리들’이라고 불리는 괴물에게 바쳤다. 필립스 목사의 실종 사건을 해결하기 위해 마을에 파견되었던 영웅적인 경관에 의해 이 마을의 끔찍한 비밀이 파헤쳐졌다. 주모자들은 자신들이 악마에 씌였다고 주장했다. 이들 대부분이 덴버스 정신병원으로 보내졌다. 경관이 다시 베버빌로 돌아갔을 때는, 그곳에는 단 한 명의 <span class="correction-wrap"><span class="struck-word">주민</span><span class="handwritten-fix">인간</span></span>도 남아 있지 않았다.
+    </p>
+
+    <footer class="page-footer">— BEVERVILLE, MIDDLESEX COUNTY —</footer>
+  </article>
+</body>
+</html>

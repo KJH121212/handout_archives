@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오트란토 성 여백 메모</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Gaegu:wght@400;700&family=IM+Fell+English:ital@0;1&family=Nanum+Pen+Script&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #141211;
+      background-image: radial-gradient(circle at 50% 30%, #26201b 0%, #13110f 72%, #090807 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 44px 18px;
+      color: #211b14;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .novel-page {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      background-color: #ede2ca;
+      background-image:
+        linear-gradient(90deg, rgba(58, 40, 20, 0.24) 0%, rgba(58, 40, 20, 0.05) 5%, transparent 11%),
+        radial-gradient(ellipse at 50% 42%, #f4ebd8 0%, #e1d1b0 100%);
+      border: 1px solid #b5a17e;
+      box-shadow:
+        0 26px 58px rgba(0, 0, 0, 0.82),
+        inset 0 0 70px rgba(105, 76, 38, 0.24);
+      padding: 36px 46px 42px 54px;
+      overflow: hidden;
+      animation: pageReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes pageReveal {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes noteFade {
+      from { opacity: 0; transform: translateX(-8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes smudgeFlicker {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .novel-page, .margin-note, .illegible { animation: none !important; }
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.055;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    .running-head {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #77644b;
+      border-bottom: 1px solid rgba(110, 90, 62, 0.3);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+
+    /* 희미한 원서 인쇄 본문 (배경 소품) */
+    .printed-excerpt {
+      position: relative;
+      z-index: 1;
+      font-family: 'IM Fell English', Georgia, serif;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: rgba(45, 36, 26, 0.28);
+      text-align: justify;
+      margin: 18px 0;
+      padding: 12px 14px;
+      border-top: 1px solid rgba(110, 90, 62, 0.16);
+      border-bottom: 1px solid rgba(110, 90, 62, 0.16);
+      user-select: none;
+    }
+
+    /* 여백에 촘촘하게 휘갈겨 쓴 악필 메모 */
+    .margin-note {
+      position: relative;
+      z-index: 3;
+      padding: 16px 20px;
+      background: rgba(25, 20, 18, 0.035);
+      border-left: 3px solid rgba(56, 28, 24, 0.55);
+      font-family: 'Nanum Pen Script', 'Gaegu', cursive;
+      color: #1f1715;
+      animation: noteFade 0.8s ease-out 0.35s both;
+    }
+
+    .margin-note:last-of-type {
+      animation-delay: 0.65s;
+    }
+
+    .note-date {
+      font-size: 25px;
+      font-weight: 700;
+      color: #4a1c1a;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    .note-text {
+      font-size: 26px;
+      line-height: 1.58;
+      letter-spacing: 0.3px;
+    }
+
+    .illegible {
+      display: inline-block;
+      padding: 0 3px;
+      color: #5b4c42;
+      background: rgba(34, 24, 20, 0.12);
+      border-radius: 3px;
+      letter-spacing: 1px;
+      animation: smudgeFlicker 4.5s ease-in-out infinite;
+    }
+
+    @media (max-width: 560px) {
+      .novel-page { padding: 26px 22px 30px 28px; }
+      .note-text { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="novel-page">
+    <div class="paper-grain"></div>
+
+    <div class="running-head">
+      <span>THE CASTLE OF OTRANTO</span>
+      <span>HORACE WALPOLE</span>
+    </div>
+
+    <section class="margin-note">
+      <div class="note-date">1919년 7월 30일</div>
+      <p class="note-text">
+        목젖이 없는 <span class="illegible">---</span> 감추기 위해 살을 찌웠다. 목소리를 <span class="illegible">--</span> <span class="illegible">-</span> 똑같이 <span class="illegible">-</span> <span class="illegible">--</span> , <span class="illegible">-</span>. 내가 어둠으로 내려갈 때가 되기 전에 아컴 지하에 <span class="illegible">--</span> <span class="illegible">-</span> 제대로 된 지하 터널들을 증축하고자 한다. 퓨리턴 묘지 하나에 만족하기에는 <span class="illegible">---</span> <span class="illegible">-</span>, 제2의 베버빌을 만들<span class="illegible">-</span> <span class="illegible">-</span> <span class="illegible">-</span>. 자세한 장부와 계획은 <span class="illegible">-</span> <span class="illegible">--</span>하고 불태웠다. 전부 내 머릿속에만 남아있다. <span class="illegible">--</span> <span class="illegible">---</span> 나는 절대 잊지 않으니까.
+      </p>
+    </section>
+
+    <div class="printed-excerpt" aria-hidden="true">
+      The lower part of the castle was hollowed into several intricate cloisters; and it was not easy for one under so much anxiety to find the door that opened into the cavern. An awful silence reigned throughout those subterraneous regions, except now and then some blasts of wind that shook the doors she had passed, and which, grating on the rusty hinges, were re-echoed through that long labyrinth of darkness.
+    </div>
+
+    <section class="margin-note">
+      <div class="note-date">1924년 9월 4일</div>
+      <p class="note-text">
+        기념비적인 결혼식이 <span class="illegible">-</span> <span class="illegible">---</span>다. <span class="illegible">-</span> <span class="illegible">-</span> <span class="illegible">--</span> 위해 예절 바른 하객들을 준비해두었다. <span class="illegible">--</span> <span class="illegible">--</span>아쉽다. 머리는 좀 나빴지만 일은 잘했는데. 인간은 <span class="illegible">--</span> <span class="illegible">-</span> <span class="illegible">-</span> <span class="illegible">--</span>. 이자벨이 <span class="illegible">---</span> <span class="illegible">-</span>다. 물론 교양 있는 결혼식은 <span class="illegible">-</span>, 스타일 <span class="illegible">---</span> 식사가 기대된다.
+      </p>
+    </section>
+  </article>
+</body>
+</html>

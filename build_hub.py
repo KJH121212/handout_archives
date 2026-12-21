@@ -12,7 +12,7 @@ def build():
     grouped = defaultdict(lambda: defaultdict(list))
 
     for root, dirs, files in os.walk(BASE_DIR):
-        dirs[:] = [d for d in dirs if not d.startswith(".")]
+        dirs[:] = [d for d in dirs if not d.startswith(".") and d != "fvtt_journals"]
         rel_dir = os.path.relpath(root, BASE_DIR)
 
         for file in sorted(files):
@@ -45,10 +45,11 @@ def build():
             if "" in sub_map:
                 items_html = "\n".join(
                     f'''            <li data-search="{top_group.lower()} {fname.lower()}">
-              <a href="{url}" target="_blank">
+              <a class="item-link" href="{url}" target="_blank" data-url="{url}" data-fname="{fname}">
                 <span class="file-name">📄 {fname}</span>
                 <span class="btn">열기 ↗</span>
               </a>
+              <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
             </li>'''
                     for fname, url in sub_map[""]
                 )
@@ -59,19 +60,24 @@ def build():
                 if sub == "":
                     continue
                 items = sub_map[sub]
+                sub_folder_name = f"{top_group}/{sub}"
                 items_html = "\n".join(
                     f'''              <li data-search="{top_group.lower()} {sub.lower()} {fname.lower()}">
-                <a href="{url}" target="_blank">
+                <a class="item-link" href="{url}" target="_blank" data-url="{url}" data-fname="{fname}">
                   <span class="file-name">📄 {fname}</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>'''
                     for fname, url in items
                 )
                 body_parts.append(f'''          <details class="subgroup" data-search-group="{top_group.lower()} {sub.lower()}">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 {sub}</span>
-              <span class="count">{len(items)}</span>
+              <span class="summary-right">
+                <span class="count">{len(items)}</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="{sub_folder_name}" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
 {items_html}
@@ -81,10 +87,11 @@ def build():
             items = sub_map[""]
             items_html = "\n".join(
                 f'''          <li data-search="{top_group.lower()} {fname.lower()}">
-            <a href="{url}" target="_blank">
+            <a class="item-link" href="{url}" target="_blank" data-url="{url}" data-fname="{fname}">
               <span class="file-name">📄 {fname}</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>'''
                 for fname, url in items
             )
@@ -100,7 +107,10 @@ def build():
         sections_html.append(f'''      <details class="group" data-search-group="{top_group.lower()}">
         <summary class="group-title">
           <span class="title-left"><span class="chevron">▸</span> 📁 {top_group}</span>
-          <span class="count">{sub_meta}</span>
+          <span class="summary-right">
+            <span class="count">{sub_meta}</span>
+            <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="{top_group}" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+          </span>
         </summary>
         <div class="group-body">
 {inner_html}
@@ -227,6 +237,13 @@ def build():
       color: #58a6ff;
     }}
 
+    .summary-right {{
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }}
+
     .count {{
       font-size: 0.75rem;
       color: #8b949e;
@@ -235,6 +252,25 @@ def build():
       border-radius: 999px;
       flex-shrink: 0;
       font-weight: 500;
+    }}
+
+    .json-btn {{
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #1f6feb;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.12s, transform 0.1s;
+    }}
+    .json-btn:hover {{
+      background: #388bfd;
+    }}
+    .json-btn:active {{
+      transform: scale(0.96);
     }}
 
     .group-body {{
@@ -269,7 +305,14 @@ def build():
       flex-direction: column;
       gap: 0.22rem;
     }}
-    .link-list li a {{
+    .link-list li {{
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }}
+    .link-list li a.item-link {{
+      flex: 1;
+      min-width: 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -281,7 +324,7 @@ def build():
       background: rgba(255, 255, 255, 0.02);
       transition: background 0.12s, color 0.12s;
     }}
-    .link-list li a:hover {{
+    .link-list li a.item-link:hover {{
       background: rgba(88, 166, 255, 0.14);
       color: #58a6ff;
     }}
@@ -361,6 +404,112 @@ def build():
 
   <script>
     const TARGET_PW = "KJH121212";
+    const GH_PAGES_BASE = "https://kjh121212.github.io/handout_archives";
+
+    function genFvttId() {{
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+      let out = "";
+      for (let i = 0; i < 16; i++) {{
+        out += chars.charAt(Math.floor(Math.random() * chars.length));
+      }}
+      return out;
+    }}
+
+    function cleanPageName(fname) {{
+      return fname.replace(/\\.html$/i, "").replace(/_/g, " ").trim();
+    }}
+
+    function buildFvttJournal(journalName, entries) {{
+      const nowMs = Date.now();
+      const pages = entries.map(function(entry, idx) {{
+        const fullUrl = GH_PAGES_BASE + entry.url.replace(/^\\./, "");
+        const iframeHtml =
+          '<div style="width:100%;height:600px;position:relative;overflow:hidden;border-radius:6px;box-shadow:0 4px 15px rgba(0,0,0,0.5)">' +
+          '<iframe src="' + fullUrl + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none" sandbox="allow-scripts allow-forms"></iframe>' +
+          '</div>';
+        return {{
+          sort: (idx + 1) * 100000,
+          name: cleanPageName(entry.fname),
+          type: "text",
+          _id: genFvttId(),
+          system: {{}},
+          title: {{ show: true, level: 1 }},
+          image: {{}},
+          text: {{ format: 1, content: iframeHtml }},
+          video: {{ controls: true, volume: 0.5 }},
+          src: null,
+          category: null,
+          ownership: {{ default: 0 }},
+          flags: {{}},
+          _stats: {{
+            coreVersion: "14.364",
+            systemId: "CoC7",
+            systemVersion: "8.15",
+            createdTime: nowMs,
+            modifiedTime: nowMs
+          }}
+        }};
+      }});
+
+      return {{
+        name: journalName,
+        pages: pages,
+        categories: [],
+        ownership: {{ default: 0 }},
+        flags: {{ core: {{ locked: true }} }},
+        _stats: {{
+          coreVersion: "14.364",
+          systemId: "CoC7",
+          systemVersion: "8.15",
+          createdTime: nowMs,
+          modifiedTime: nowMs
+        }}
+      }};
+    }}
+
+    function downloadJson(filename, dataObj) {{
+      const blob = new Blob([JSON.stringify(dataObj, null, 2)], {{ type: "application/json;charset=utf-8" }});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }}
+
+    function exportGroupJson(event, btn) {{
+      event.preventDefault();
+      event.stopPropagation();
+      const detailsEl = btn.closest("details");
+      if (!detailsEl) return;
+      const folderName = btn.getAttribute("data-folder") || "handouts";
+      const links = Array.from(detailsEl.querySelectorAll("a.item-link"));
+      const entries = links.map(function(a) {{
+        return {{
+          fname: a.getAttribute("data-fname") || "",
+          url: a.getAttribute("data-url") || ""
+        }};
+      }});
+      if (!entries.length) return;
+      const journal = buildFvttJournal(folderName, entries);
+      const safeName = folderName.replace(/[\\\\/]/g, "_");
+      downloadJson("fvtt-JournalEntry-" + safeName + ".json", journal);
+    }}
+
+    function exportSingleJson(btn) {{
+      const li = btn.closest("li");
+      if (!li) return;
+      const a = li.querySelector("a.item-link");
+      if (!a) return;
+      const fname = a.getAttribute("data-fname") || "handout.html";
+      const url = a.getAttribute("data-url") || "";
+      const pageTitle = cleanPageName(fname);
+      const journal = buildFvttJournal(pageTitle, [{{ fname: fname, url: url }}]);
+      const safeName = fname.replace(/\\.html$/i, "");
+      downloadJson("fvtt-JournalEntry-" + safeName + ".json", journal);
+    }}
 
     function unlock() {{
       document.getElementById("auth-overlay").style.display = "none";

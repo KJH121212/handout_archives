@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>전보 - 루터 J. 하트 (보스턴 발신)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Courier+Prime:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #171614;
+      background-image: radial-gradient(circle at 50% 35%, #2a2620 0%, #161411 72%, #0c0b09 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 44px 18px;
+      color: #1f1c17;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .telegram-form {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      background-color: #eedb9c;
+      background-image: radial-gradient(ellipse at 50% 30%, #f5e6b3 0%, #e7cf85 75%, #dec372 100%);
+      border: 1px solid #b59a56;
+      box-shadow:
+        0 24px 52px rgba(0, 0, 0, 0.74),
+        inset 0 0 70px rgba(128, 96, 36, 0.22);
+      padding: 26px 30px 24px;
+      overflow: hidden;
+      animation: telegramUnfold 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes telegramUnfold {
+      from { opacity: 0; transform: translateY(16px) scaleY(0.94); }
+      to { opacity: 1; transform: translateY(0) scaleY(1); }
+    }
+
+    @keyframes wireLine {
+      from { opacity: 0; transform: translateX(-8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .telegram-form, .telegram-body p { animation: none !important; }
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.055;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='t'><feTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23t)'/></svg>");
+    }
+
+    .fold-line {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        transparent 49.5%,
+        rgba(60, 44, 18, 0.14) 49.9%,
+        rgba(255, 248, 220, 0.45) 50.25%,
+        transparent 50.7%
+      );
+    }
+
+    .form-frame {
+      position: relative;
+      z-index: 2;
+      border: 2px solid #2b261d;
+      padding: 18px 24px 20px;
+    }
+
+    .form-frame::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(43, 38, 29, 0.45);
+      pointer-events: none;
+    }
+
+    .top-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Courier Prime', 'Noto Sans KR', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #3a3224;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(43, 38, 29, 0.35);
+    }
+
+    .telegraph-header {
+      text-align: center;
+      padding: 4px 0 14px;
+      border-bottom: 2px solid #2b261d;
+    }
+
+    .company-en {
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #1f1b14;
+    }
+
+    .company-sub {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #463c2a;
+      margin-top: 4px;
+    }
+
+    .route-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1.5px solid #2b261d;
+      font-family: 'Courier Prime', 'Noto Sans KR', monospace;
+      font-size: 12px;
+      color: #2b251b;
+    }
+
+    .route-cell {
+      padding: 8px 10px;
+    }
+
+    .route-cell:first-child {
+      border-right: 1px solid #2b261d;
+    }
+
+    .telegram-body {
+      padding: 28px 16px 26px;
+      font-family: 'Courier Prime', 'Noto Sans KR', monospace;
+      font-size: 16px;
+      line-height: 2.1;
+      letter-spacing: 0.4px;
+      color: #1d1a14;
+    }
+
+    .telegram-body p {
+      margin-bottom: 8px;
+      animation: wireLine 0.45s ease-out both;
+    }
+
+    .telegram-body p:nth-child(1) { animation-delay: 0.35s; }
+    .telegram-body p:nth-child(2) { animation-delay: 0.65s; }
+    .telegram-body p:nth-child(3) { animation-delay: 0.95s; }
+    .telegram-body p:nth-child(4) { animation-delay: 1.25s; }
+
+    .telegram-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bottom-bar {
+      border-top: 1px solid rgba(43, 38, 29, 0.4);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Courier Prime', 'Noto Sans KR', monospace;
+      font-size: 11px;
+      color: #4b412e;
+    }
+
+    @media (max-width: 560px) {
+      .telegram-form { padding: 18px 14px; }
+      .form-frame { padding: 14px 14px 16px; }
+      .route-bar { grid-template-columns: 1fr; }
+      .route-cell:first-child { border-right: none; border-bottom: 1px solid #2b261d; }
+      .company-en { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="telegram-form">
+    <div class="paper-grain"></div>
+    <div class="fold-line"></div>
+
+    <div class="form-frame">
+      <div class="top-meta">
+        <span>FORM 1204 · TELEGRAM</span>
+        <span>OCT 23, 1924</span>
+      </div>
+
+      <header class="telegraph-header">
+        <div class="company-en">WESTERN UNION TELEGRAM</div>
+        <div class="company-sub">전 보 · 매사추세츠 아컴 배달</div>
+      </header>
+
+      <div class="route-bar">
+        <div class="route-cell"><strong>발신지:</strong> BOSTON, MASS.</div>
+        <div class="route-cell"><strong>수신지:</strong> ARKHAM, MASS.</div>
+      </div>
+
+      <div class="telegram-body">
+        <p>안녕하세요. 루터 J. 하트입니다.</p>
+        <p>저는 바쁜 일이 생겨 잠시 보스턴에 와있습니다.</p>
+        <p>결혼식 전에는 돌아갈 것 같습니다.</p>
+        <p>놀라게 해드렸다면 죄송합니다.</p>
+      </div>
+
+      <div class="bottom-bar">
+        <span>RECEIVED VIA ARKHAM STATION</span>
+        <span>STOP</span>
+      </div>
+    </div>
+  </article>
+</body>
+</html>

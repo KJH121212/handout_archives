@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>거울 앞에 떨어진 구겨진 편지</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #151412;
+      background-image: radial-gradient(circle at 50% 35%, #27221d 0%, #141210 72%, #0a0908 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 44px 18px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .crumpled-note {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      background-color: #f2ead8;
+      background-image:
+        linear-gradient(128deg, rgba(60, 44, 24, 0.14) 0%, transparent 32%, rgba(255, 252, 244, 0.45) 34%, transparent 38%),
+        linear-gradient(52deg, transparent 58%, rgba(56, 40, 22, 0.15) 60%, rgba(255, 252, 244, 0.4) 62%, transparent 67%),
+        linear-gradient(168deg, transparent 42%, rgba(56, 40, 22, 0.12) 44%, rgba(255, 252, 244, 0.35) 45.5%, transparent 49%),
+        radial-gradient(ellipse at 50% 45%, #f7f1e3 0%, #e4d7bd 100%);
+      border: 1px solid #bfa986;
+      box-shadow:
+        0 24px 52px rgba(0, 0, 0, 0.78),
+        inset 0 0 60px rgba(114, 86, 48, 0.22);
+      padding: 52px 48px 54px;
+      transform: rotate(0.9deg);
+      overflow: hidden;
+      animation: unfoldNote 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .crumpled-note::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 240, 200, 0.16) 0%, transparent 60%);
+      animation: dimLamp 5.5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    @keyframes unfoldNote {
+      0% { opacity: 0; transform: scale(0.9, 0.82) rotate(3.2deg); }
+      100% { opacity: 1; transform: scale(1, 1) rotate(0.9deg); }
+    }
+
+    @keyframes dimLamp {
+      0%, 100% { opacity: 0.35; }
+      45% { opacity: 0.85; }
+      52% { opacity: 0.5; }
+      60% { opacity: 0.9; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .crumpled-note, .crumpled-note::after { animation: none !important; }
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.055;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    .letter-lines {
+      position: relative;
+      z-index: 2;
+      font-family: 'Nanum Pen Script', 'Gowun Batang', cursive;
+      font-size: 31px;
+      line-height: 1.85;
+      color: #1f222d;
+      letter-spacing: 0.6px;
+    }
+
+    /* 세로쓰기(오·지·마)가 자연스럽게 왼쪽 정렬되도록 각 줄 배치 */
+    .letter-lines p {
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    .letter-lines p:last-child {
+      margin-bottom: 0;
+    }
+
+    .ink-dot {
+      position: absolute;
+      top: 30px;
+      right: 36px;
+      width: 14px;
+      height: 12px;
+      background: radial-gradient(ellipse, rgba(25, 30, 48, 0.28) 0%, transparent 72%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    @media (max-width: 520px) {
+      .crumpled-note { padding: 36px 26px 40px; transform: none; }
+      .letter-lines { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="crumpled-note">
+    <div class="paper-grain"></div>
+    <div class="ink-dot"></div>
+
+    <div class="letter-lines">
+      <p>오늘따라 당신이 더 그립군요.</p>
+      <p>지금 당장 캐슬 호텔 301호로 와주지 않겠습니까?</p>
+      <p>마음을 담아, 당신의 루터.</p>
+    </div>
+  </article>
+</body>
+</html>

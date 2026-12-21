@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>어머니께 - 이자벨의 편지 뭉치</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Gowun+Batang:wght@400;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #161412;
+      background-image: radial-gradient(circle at 50% 25%, #2a241e 0%, #141210 70%, #0a0807 100%);
+      min-height: 100vh;
+      padding: 46px 18px 64px;
+      display: flex;
+      justify-content: center;
+      font-family: 'Gowun Batang', serif;
+      color: #282019;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .letter-bundle {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .bundle-ribbon {
+      text-align: center;
+      color: #d6c5aa;
+      margin-bottom: 4px;
+    }
+
+    .bundle-ribbon .en {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #a8967c;
+      margin-bottom: 6px;
+    }
+
+    .bundle-ribbon h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #efe2cc;
+    }
+
+    .letter-sheet {
+      position: relative;
+      background-color: #f3ebda;
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 33px,
+          rgba(130, 112, 86, 0.17) 33px,
+          rgba(130, 112, 86, 0.17) 34px
+        ),
+        radial-gradient(ellipse at 45% 35%, #f8f2e4 0%, #e7dac0 100%);
+      background-position: 0 22px, 0 0;
+      border: 1px solid #c2b092;
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.65),
+        inset 0 0 65px rgba(120, 92, 54, 0.2);
+      padding: 38px 46px 42px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: sheetFadeIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .letter-sheet:nth-of-type(1) { animation-delay: 0.08s; }
+    .letter-sheet:nth-of-type(2) { animation-delay: 0.22s; }
+    .letter-sheet:nth-of-type(3) { animation-delay: 0.36s; }
+    .letter-sheet:nth-of-type(4) { animation-delay: 0.50s; }
+
+    .letter-sheet:hover {
+      transform: translateY(-2px) rotate(0deg) !important;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.72), inset 0 0 65px rgba(120, 92, 54, 0.2);
+    }
+
+    @keyframes sheetFadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .letter-sheet { animation: none !important; transition: none !important; }
+    }
+
+    .letter-sheet:nth-of-type(odd) {
+      transform: rotate(-0.35deg);
+    }
+
+    .letter-sheet:nth-of-type(even) {
+      transform: rotate(0.35deg);
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    .tear-stain {
+      position: absolute;
+      bottom: 24px;
+      right: 40px;
+      width: 58px;
+      height: 46px;
+      background: radial-gradient(ellipse, rgba(138, 112, 76, 0.16) 0%, rgba(138, 112, 76, 0.04) 60%, transparent 78%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .letter-num {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid rgba(124, 102, 72, 0.42);
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+
+    .letter-num .roman {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #6b2429;
+      letter-spacing: 2px;
+    }
+
+    .letter-num .salutation {
+      font-size: 13.5px;
+      color: #705e4a;
+    }
+
+    .letter-body {
+      position: relative;
+      z-index: 2;
+      font-size: 15.5px;
+      line-height: 2.18;
+      color: #261f18;
+      text-align: justify;
+    }
+
+    .letter-body p {
+      margin-bottom: 12px;
+    }
+
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 560px) {
+      .letter-sheet { padding: 28px 22px 32px; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="letter-bundle">
+    <header class="bundle-ribbon">
+      <div class="en">LETTERS FOUND ON ISABEL'S DESK</div>
+      <h1>어머니께</h1>
+    </header>
+
+    <article class="letter-sheet">
+      <div class="paper-grain"></div>
+      <div class="tear-stain"></div>
+      <div class="letter-num">
+        <span class="roman">I.</span>
+        <span class="salutation">어머니께</span>
+      </div>
+      <div class="letter-body">
+        <p>날짜 감각이 엉망이에요. 계절은 아직 봄이에요.</p>
+        <p>지켜보고 계시는 거 알아요. 제가 할머니의 베일을 쓰고 부케를 드는 모습을 보면 기쁘시겠죠. 아컴에 사는 젊고 똑똑한 남자라고 했어요. 그 남자라면 절 미친 여자 취급하지 않겠죠. 전 히스테리가 아니에요, 전혀 아프지 않아요. 다들 이걸 알아야 하는데.</p>
+      </div>
+    </article>
+
+    <article class="letter-sheet">
+      <div class="paper-grain"></div>
+      <div class="letter-num">
+        <span class="roman">II.</span>
+        <span class="salutation">어머니께</span>
+      </div>
+      <div class="letter-body">
+        <p>오랜만에 편지를 써요. 봄은 끔찍해요. 그동안은 제가 누군지도 잊고 지낸 것 같아요. 이곳은 멸망한 폼페이처럼 고요했어요. 제 딸이란 여자애가 먼지 속에 썩어가던 절 불렀어요. 하지만 딸이라니? 믿고 싶지 않아요. 그 애는 너무 흉측하고, 괴상한 냄새도... 하는 말들도 하나 같이 말도 안 되는 것들뿐이었어요. 그래서 처음엔 꿈인 줄만 알았죠. 제가 괴물의 자식을 낳았대요. 그런 헛소릴, 로라 이모와 루스 삼촌을 모욕하다니! 그분들이 얼마나 교양있는 신사 숙녀인데. 제게 그런 짓을 하실 리 없잖아요. 전 아컴에 사는 젊은 학자와 결혼하기로 되어있는데. 그는 역사학자거나. 어쩌면 천문학자! 천문학자였으면 좋겠어요. 우린 들판에 누워서 별들을 보고 그 사람은 제게 별자리들을 알려주겠죠.</p>
+      </div>
+    </article>
+
+    <article class="letter-sheet">
+      <div class="paper-grain"></div>
+      <div class="tear-stain"></div>
+      <div class="letter-num">
+        <span class="roman">III.</span>
+        <span class="salutation">어머니께</span>
+      </div>
+      <div class="letter-body">
+        <p>제 딸이라고 주장하던 사람이 이젠 저보다 나이가 많아요. 아, 자꾸만 떠올라요. 그 얼굴! 그녀가 웃으면 너무 꺼림칙하고, 자꾸만 저를 감시하는 것 같아요. 그래서 요즘은 최대한 그녀를 피하고 있어요. 괜찮아요. 이 집의 주인은 저인걸요. 요즘은 혼자 시내를 산책하고 전시를 구경해요. 다들 제 옷을 쳐다보는 것 같아 민망해서 커튼을 오려 새 옷을 만들고 있어요.</p>
+      </div>
+    </article>
+
+    <article class="letter-sheet">
+      <div class="paper-grain"></div>
+      <div class="letter-num">
+        <span class="roman">IV.</span>
+        <span class="salutation">어머니께</span>
+      </div>
+      <div class="letter-body">
+        <p>천문학자가 아니었어요! 그 사람은 법학자였어요.</p>
+        <p>기다릴 일이었던 거에요. 그가 절 찾아낼 줄 알았어요. 로라 이모와 루스 삼촌이 고른 사람답게 좋은 사람 같았어요. 처음엔 조금 쌀쌀맞았지만, 아컴 남자들이 원래 좀 낯을 가리잖아요.</p>
+      </div>
+    </article>
+  </div>
+</body>
+</html>

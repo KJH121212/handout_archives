@@ -116,6 +116,13 @@
       color: #58a6ff;
     }
 
+    .summary-right {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
     .count {
       font-size: 0.75rem;
       color: #8b949e;
@@ -124,6 +131,25 @@
       border-radius: 999px;
       flex-shrink: 0;
       font-weight: 500;
+    }
+
+    .json-btn {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #1f6feb;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.12s, transform 0.1s;
+    }
+    .json-btn:hover {
+      background: #388bfd;
+    }
+    .json-btn:active {
+      transform: scale(0.96);
     }
 
     .group-body {
@@ -158,7 +184,14 @@
       flex-direction: column;
       gap: 0.22rem;
     }
-    .link-list li a {
+    .link-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .link-list li a.item-link {
+      flex: 1;
+      min-width: 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -170,7 +203,7 @@
       background: rgba(255, 255, 255, 0.02);
       transition: background 0.12s, color 0.12s;
     }
-    .link-list li a:hover {
+    .link-list li a.item-link:hover {
       background: rgba(88, 166, 255, 0.14);
       color: #58a6ff;
     }
@@ -233,7 +266,7 @@
   <div class="container" id="hub-container">
     <header>
       <h1>🎲 TRPG 핸드아웃 허브</h1>
-      <span class="total-badge">총 116개 파일</span>
+      <span class="total-badge">총 133개 파일</span>
     </header>
 
     <div class="toolbar">
@@ -243,54 +276,196 @@
     </div>
 
     <div class="accordion-list" id="accordion-list">
+      <details class="group" data-search-group="the romantic of arkham">
+        <summary class="group-title">
+          <span class="title-left"><span class="chevron">▸</span> 📁 The Romantic of Arkham</span>
+          <span class="summary-right">
+            <span class="count">17개</span>
+            <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="The Romantic of Arkham" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+          </span>
+        </summary>
+        <div class="group-body">
+        <ul class="link-list">
+          <li data-search="the romantic of arkham h01_grave_robbing_lawsuit.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/h01_grave_robbing_lawsuit.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/h01_grave_robbing_lawsuit.html" data-fname="h01_grave_robbing_lawsuit.html">
+              <span class="file-name">📄 h01_grave_robbing_lawsuit.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+          <li data-search="the romantic of arkham h02_advertiser_1924_09_07.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/h02_advertiser_1924_09_07.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/h02_advertiser_1924_09_07.html" data-fname="h02_advertiser_1924_09_07.html">
+              <span class="file-name">📄 h02_advertiser_1924_09_07.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+          <li data-search="the romantic of arkham h03_advertiser_1921_01_10.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/h03_advertiser_1921_01_10.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/h03_advertiser_1921_01_10.html" data-fname="h03_advertiser_1921_01_10.html">
+              <span class="file-name">📄 h03_advertiser_1921_01_10.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+          <li data-search="the romantic of arkham h04_advertiser_1923_05_21.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/h04_advertiser_1923_05_21.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/h04_advertiser_1923_05_21.html" data-fname="h04_advertiser_1923_05_21.html">
+              <span class="file-name">📄 h04_advertiser_1923_05_21.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+          <li data-search="the romantic of arkham h05_wedding_invitation.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/h05_wedding_invitation.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/h05_wedding_invitation.html" data-fname="h05_wedding_invitation.html">
+              <span class="file-name">📄 h05_wedding_invitation.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+          <li data-search="the romantic of arkham h06_alice_book_page.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/h06_alice_book_page.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/h06_alice_book_page.html" data-fname="h06_alice_book_page.html">
+              <span class="file-name">📄 h06_alice_book_page.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+          <li data-search="the romantic of arkham h07_warehouse_order.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/h07_warehouse_order.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/h07_warehouse_order.html" data-fname="h07_warehouse_order.html">
+              <span class="file-name">📄 h07_warehouse_order.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+          <li data-search="the romantic of arkham h08_molly_gallery_pamphlet.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/h08_molly_gallery_pamphlet.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/h08_molly_gallery_pamphlet.html" data-fname="h08_molly_gallery_pamphlet.html">
+              <span class="file-name">📄 h08_molly_gallery_pamphlet.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+          <li data-search="the romantic of arkham h09_bride_and_landscape_catalog.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/h09_bride_and_landscape_catalog.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/h09_bride_and_landscape_catalog.html" data-fname="h09_bride_and_landscape_catalog.html">
+              <span class="file-name">📄 h09_bride_and_landscape_catalog.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+          <li data-search="the romantic of arkham h10_barbarism_in_america.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/h10_barbarism_in_america.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/h10_barbarism_in_america.html" data-fname="h10_barbarism_in_america.html">
+              <span class="file-name">📄 h10_barbarism_in_america.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+          <li data-search="the romantic of arkham h11_book_in_the_painting.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/h11_book_in_the_painting.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/h11_book_in_the_painting.html" data-fname="h11_book_in_the_painting.html">
+              <span class="file-name">📄 h11_book_in_the_painting.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+          <li data-search="the romantic of arkham h12_luther_letter_castle_hotel.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/h12_luther_letter_castle_hotel.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/h12_luther_letter_castle_hotel.html" data-fname="h12_luther_letter_castle_hotel.html">
+              <span class="file-name">📄 h12_luther_letter_castle_hotel.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+          <li data-search="the romantic of arkham h13_isabel_letters_to_mother.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/h13_isabel_letters_to_mother.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/h13_isabel_letters_to_mother.html" data-fname="h13_isabel_letters_to_mother.html">
+              <span class="file-name">📄 h13_isabel_letters_to_mother.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+          <li data-search="the romantic of arkham h14_otranto_margin_notes.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/h14_otranto_margin_notes.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/h14_otranto_margin_notes.html" data-fname="h14_otranto_margin_notes.html">
+              <span class="file-name">📄 h14_otranto_margin_notes.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+          <li data-search="the romantic of arkham h15_beverville_deed_letter.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/h15_beverville_deed_letter.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/h15_beverville_deed_letter.html" data-fname="h15_beverville_deed_letter.html">
+              <span class="file-name">📄 h15_beverville_deed_letter.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+          <li data-search="the romantic of arkham h16_luther_boston_telegram.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/h16_luther_boston_telegram.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/h16_luther_boston_telegram.html" data-fname="h16_luther_boston_telegram.html">
+              <span class="file-name">📄 h16_luther_boston_telegram.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+          <li data-search="the romantic of arkham scenario.html">
+            <a class="item-link" href="./The%20Romantic%20of%20Arkham/scenario.html" target="_blank" data-url="./The%20Romantic%20of%20Arkham/scenario.html" data-fname="scenario.html">
+              <span class="file-name">📄 scenario.html</span>
+              <span class="btn">열기 ↗</span>
+            </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
+          </li>
+        </ul>
+        </div>
+      </details>
       <details class="group" data-search-group="blackwater_creek">
         <summary class="group-title">
           <span class="title-left"><span class="chevron">▸</span> 📁 blackwater_creek</span>
-          <span class="count">7개</span>
+          <span class="summary-right">
+            <span class="count">7개</span>
+            <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="blackwater_creek" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+          </span>
         </summary>
         <div class="group-body">
         <ul class="link-list">
           <li data-search="blackwater_creek character.html">
-            <a href="./blackwater_creek/character.html" target="_blank">
+            <a class="item-link" href="./blackwater_creek/character.html" target="_blank" data-url="./blackwater_creek/character.html" data-fname="character.html">
               <span class="file-name">📄 character.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="blackwater_creek handout_1_roades_letter.html">
-            <a href="./blackwater_creek/handout_1_roades_letter.html" target="_blank">
+            <a class="item-link" href="./blackwater_creek/handout_1_roades_letter.html" target="_blank" data-url="./blackwater_creek/handout_1_roades_letter.html" data-fname="handout_1_roades_letter.html">
               <span class="file-name">📄 handout_1_roades_letter.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="blackwater_creek handout_2_crumped_letter.html">
-            <a href="./blackwater_creek/handout_2_crumped_letter.html" target="_blank">
+            <a class="item-link" href="./blackwater_creek/handout_2_crumped_letter.html" target="_blank" data-url="./blackwater_creek/handout_2_crumped_letter.html" data-fname="handout_2_crumped_letter.html">
               <span class="file-name">📄 handout_2_crumped_letter.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="blackwater_creek handout_3_chapman_book.html">
-            <a href="./blackwater_creek/handout_3_chapman_book.html" target="_blank">
+            <a class="item-link" href="./blackwater_creek/handout_3_chapman_book.html" target="_blank" data-url="./blackwater_creek/handout_3_chapman_book.html" data-fname="handout_3_chapman_book.html">
               <span class="file-name">📄 handout_3_chapman_book.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="blackwater_creek handout_4_stansfield_book.html">
-            <a href="./blackwater_creek/handout_4_stansfield_book.html" target="_blank">
+            <a class="item-link" href="./blackwater_creek/handout_4_stansfield_book.html" target="_blank" data-url="./blackwater_creek/handout_4_stansfield_book.html" data-fname="handout_4_stansfield_book.html">
               <span class="file-name">📄 handout_4_stansfield_book.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="blackwater_creek handout_5_roades_notebook.html">
-            <a href="./blackwater_creek/handout_5_roades_notebook.html" target="_blank">
+            <a class="item-link" href="./blackwater_creek/handout_5_roades_notebook.html" target="_blank" data-url="./blackwater_creek/handout_5_roades_notebook.html" data-fname="handout_5_roades_notebook.html">
               <span class="file-name">📄 handout_5_roades_notebook.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="blackwater_creek handout_6_cades_rest_history.html">
-            <a href="./blackwater_creek/handout_6_cades_rest_history.html" target="_blank">
+            <a class="item-link" href="./blackwater_creek/handout_6_cades_rest_history.html" target="_blank" data-url="./blackwater_creek/handout_6_cades_rest_history.html" data-fname="handout_6_cades_rest_history.html">
               <span class="file-name">📄 handout_6_cades_rest_history.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
         </ul>
         </div>
@@ -298,21 +473,26 @@
       <details class="group" data-search-group="dnd_scenario">
         <summary class="group-title">
           <span class="title-left"><span class="chevron">▸</span> 📁 dnd_scenario</span>
-          <span class="count">2개</span>
+          <span class="summary-right">
+            <span class="count">2개</span>
+            <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="dnd_scenario" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+          </span>
         </summary>
         <div class="group-body">
         <ul class="link-list">
           <li data-search="dnd_scenario candlekeep mysteries.ko.html">
-            <a href="./dnd_scenario/Candlekeep%20Mysteries.ko.html" target="_blank">
+            <a class="item-link" href="./dnd_scenario/Candlekeep%20Mysteries.ko.html" target="_blank" data-url="./dnd_scenario/Candlekeep%20Mysteries.ko.html" data-fname="Candlekeep Mysteries.ko.html">
               <span class="file-name">📄 Candlekeep Mysteries.ko.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="dnd_scenario phandelver and below_ the shattered obelisk_ko.html">
-            <a href="./dnd_scenario/Phandelver%20and%20Below_%20The%20Shattered%20Obelisk_ko.html" target="_blank">
+            <a class="item-link" href="./dnd_scenario/Phandelver%20and%20Below_%20The%20Shattered%20Obelisk_ko.html" target="_blank" data-url="./dnd_scenario/Phandelver%20and%20Below_%20The%20Shattered%20Obelisk_ko.html" data-fname="Phandelver and Below_ The Shattered Obelisk_ko.html">
               <span class="file-name">📄 Phandelver and Below_ The Shattered Obelisk_ko.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
         </ul>
         </div>
@@ -320,160 +500,197 @@
       <details class="group" data-search-group="door_to_darkness">
         <summary class="group-title">
           <span class="title-left"><span class="chevron">▸</span> 📁 door_to_darkness</span>
-          <span class="count">5개 시나리오 · 19개</span>
+          <span class="summary-right">
+            <span class="count">5개 시나리오 · 19개</span>
+            <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="door_to_darkness" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+          </span>
         </summary>
         <div class="group-body">
           <details class="subgroup" data-search-group="door_to_darkness 01_the_darkness_beneath_the_hill">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 01_the_darkness_beneath_the_hill</span>
-              <span class="count">2</span>
+              <span class="summary-right">
+                <span class="count">2</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="door_to_darkness/01_the_darkness_beneath_the_hill" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="door_to_darkness 01_the_darkness_beneath_the_hill h01_darkness1_bishop_letter.html">
-                <a href="./door_to_darkness/01_the_darkness_beneath_the_hill/h01_darkness1_bishop_letter.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/01_the_darkness_beneath_the_hill/h01_darkness1_bishop_letter.html" target="_blank" data-url="./door_to_darkness/01_the_darkness_beneath_the_hill/h01_darkness1_bishop_letter.html" data-fname="h01_darkness1_bishop_letter.html">
                   <span class="file-name">📄 h01_darkness1_bishop_letter.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="door_to_darkness 01_the_darkness_beneath_the_hill h02_darkness2_harper_inscription.html">
-                <a href="./door_to_darkness/01_the_darkness_beneath_the_hill/h02_darkness2_harper_inscription.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/01_the_darkness_beneath_the_hill/h02_darkness2_harper_inscription.html" target="_blank" data-url="./door_to_darkness/01_the_darkness_beneath_the_hill/h02_darkness2_harper_inscription.html" data-fname="h02_darkness2_harper_inscription.html">
                   <span class="file-name">📄 h02_darkness2_harper_inscription.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
           <details class="subgroup" data-search-group="door_to_darkness 02_genius_loci">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 02_genius_loci</span>
-              <span class="count">6</span>
+              <span class="summary-right">
+                <span class="count">6</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="door_to_darkness/02_genius_loci" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="door_to_darkness 02_genius_loci h01_genius1_croswell_letter.html">
-                <a href="./door_to_darkness/02_genius_loci/h01_genius1_croswell_letter.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/02_genius_loci/h01_genius1_croswell_letter.html" target="_blank" data-url="./door_to_darkness/02_genius_loci/h01_genius1_croswell_letter.html" data-fname="h01_genius1_croswell_letter.html">
                   <span class="file-name">📄 h01_genius1_croswell_letter.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="door_to_darkness 02_genius_loci h02_genius2_hospital_letter.html">
-                <a href="./door_to_darkness/02_genius_loci/h02_genius2_hospital_letter.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/02_genius_loci/h02_genius2_hospital_letter.html" target="_blank" data-url="./door_to_darkness/02_genius_loci/h02_genius2_hospital_letter.html" data-fname="h02_genius2_hospital_letter.html">
                   <span class="file-name">📄 h02_genius2_hospital_letter.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="door_to_darkness 02_genius_loci h03_genius3_salem_news_amphitheater.html">
-                <a href="./door_to_darkness/02_genius_loci/h03_genius3_salem_news_amphitheater.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/02_genius_loci/h03_genius3_salem_news_amphitheater.html" target="_blank" data-url="./door_to_darkness/02_genius_loci/h03_genius3_salem_news_amphitheater.html" data-fname="h03_genius3_salem_news_amphitheater.html">
                   <span class="file-name">📄 h03_genius3_salem_news_amphitheater.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="door_to_darkness 02_genius_loci h04_genius4_salem_news_shine_retires.html">
-                <a href="./door_to_darkness/02_genius_loci/h04_genius4_salem_news_shine_retires.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/02_genius_loci/h04_genius4_salem_news_shine_retires.html" target="_blank" data-url="./door_to_darkness/02_genius_loci/h04_genius4_salem_news_shine_retires.html" data-fname="h04_genius4_salem_news_shine_retires.html">
                   <span class="file-name">📄 h04_genius4_salem_news_shine_retires.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="door_to_darkness 02_genius_loci h05_genius5_shine_papers.html">
-                <a href="./door_to_darkness/02_genius_loci/h05_genius5_shine_papers.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/02_genius_loci/h05_genius5_shine_papers.html" target="_blank" data-url="./door_to_darkness/02_genius_loci/h05_genius5_shine_papers.html" data-fname="h05_genius5_shine_papers.html">
                   <span class="file-name">📄 h05_genius5_shine_papers.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="door_to_darkness 02_genius_loci h06_genius6_danvers_herald_macbride.html">
-                <a href="./door_to_darkness/02_genius_loci/h06_genius6_danvers_herald_macbride.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/02_genius_loci/h06_genius6_danvers_herald_macbride.html" target="_blank" data-url="./door_to_darkness/02_genius_loci/h06_genius6_danvers_herald_macbride.html" data-fname="h06_genius6_danvers_herald_macbride.html">
                   <span class="file-name">📄 h06_genius6_danvers_herald_macbride.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
           <details class="subgroup" data-search-group="door_to_darkness 03_servants_of_the_lake">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 03_servants_of_the_lake</span>
-              <span class="count">3</span>
+              <span class="summary-right">
+                <span class="count">3</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="door_to_darkness/03_servants_of_the_lake" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="door_to_darkness 03_servants_of_the_lake h01_servants1_native_history.html">
-                <a href="./door_to_darkness/03_servants_of_the_lake/h01_servants1_native_history.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/03_servants_of_the_lake/h01_servants1_native_history.html" target="_blank" data-url="./door_to_darkness/03_servants_of_the_lake/h01_servants1_native_history.html" data-fname="h01_servants1_native_history.html">
                   <span class="file-name">📄 h01_servants1_native_history.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="door_to_darkness 03_servants_of_the_lake h02_servants2_frazer_notebook.html">
-                <a href="./door_to_darkness/03_servants_of_the_lake/h02_servants2_frazer_notebook.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/03_servants_of_the_lake/h02_servants2_frazer_notebook.html" target="_blank" data-url="./door_to_darkness/03_servants_of_the_lake/h02_servants2_frazer_notebook.html" data-fname="h02_servants2_frazer_notebook.html">
                   <span class="file-name">📄 h02_servants2_frazer_notebook.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="door_to_darkness 03_servants_of_the_lake h03_servants3_motel_guestbook.html">
-                <a href="./door_to_darkness/03_servants_of_the_lake/h03_servants3_motel_guestbook.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/03_servants_of_the_lake/h03_servants3_motel_guestbook.html" target="_blank" data-url="./door_to_darkness/03_servants_of_the_lake/h03_servants3_motel_guestbook.html" data-fname="h03_servants3_motel_guestbook.html">
                   <span class="file-name">📄 h03_servants3_motel_guestbook.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
           <details class="subgroup" data-search-group="door_to_darkness 04_ties_that_bind">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 04_ties_that_bind</span>
-              <span class="count">6</span>
+              <span class="summary-right">
+                <span class="count">6</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="door_to_darkness/04_ties_that_bind" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="door_to_darkness 04_ties_that_bind h01_ties1_hackett_letter.html">
-                <a href="./door_to_darkness/04_ties_that_bind/h01_ties1_hackett_letter.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/04_ties_that_bind/h01_ties1_hackett_letter.html" target="_blank" data-url="./door_to_darkness/04_ties_that_bind/h01_ties1_hackett_letter.html" data-fname="h01_ties1_hackett_letter.html">
                   <span class="file-name">📄 h01_ties1_hackett_letter.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="door_to_darkness 04_ties_that_bind h02_ties2_hackett_urgent_note.html">
-                <a href="./door_to_darkness/04_ties_that_bind/h02_ties2_hackett_urgent_note.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/04_ties_that_bind/h02_ties2_hackett_urgent_note.html" target="_blank" data-url="./door_to_darkness/04_ties_that_bind/h02_ties2_hackett_urgent_note.html" data-fname="h02_ties2_hackett_urgent_note.html">
                   <span class="file-name">📄 h02_ties2_hackett_urgent_note.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="door_to_darkness 04_ties_that_bind h03_ties3_briden_notes.html">
-                <a href="./door_to_darkness/04_ties_that_bind/h03_ties3_briden_notes.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/04_ties_that_bind/h03_ties3_briden_notes.html" target="_blank" data-url="./door_to_darkness/04_ties_that_bind/h03_ties3_briden_notes.html" data-fname="h03_ties3_briden_notes.html">
                   <span class="file-name">📄 h03_ties3_briden_notes.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="door_to_darkness 04_ties_that_bind h04_ties4_essex_folklore.html">
-                <a href="./door_to_darkness/04_ties_that_bind/h04_ties4_essex_folklore.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/04_ties_that_bind/h04_ties4_essex_folklore.html" target="_blank" data-url="./door_to_darkness/04_ties_that_bind/h04_ties4_essex_folklore.html" data-fname="h04_ties4_essex_folklore.html">
                   <span class="file-name">📄 h04_ties4_essex_folklore.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="door_to_darkness 04_ties_that_bind h05_ties5_summon_bind_parchment.html">
-                <a href="./door_to_darkness/04_ties_that_bind/h05_ties5_summon_bind_parchment.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/04_ties_that_bind/h05_ties5_summon_bind_parchment.html" target="_blank" data-url="./door_to_darkness/04_ties_that_bind/h05_ties5_summon_bind_parchment.html" data-fname="h05_ties5_summon_bind_parchment.html">
                   <span class="file-name">📄 h05_ties5_summon_bind_parchment.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="door_to_darkness 04_ties_that_bind h06_ties6_notebook_dismissal.html">
-                <a href="./door_to_darkness/04_ties_that_bind/h06_ties6_notebook_dismissal.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/04_ties_that_bind/h06_ties6_notebook_dismissal.html" target="_blank" data-url="./door_to_darkness/04_ties_that_bind/h06_ties6_notebook_dismissal.html" data-fname="h06_ties6_notebook_dismissal.html">
                   <span class="file-name">📄 h06_ties6_notebook_dismissal.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
           <details class="subgroup" data-search-group="door_to_darkness 05_none_more_black">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 05_none_more_black</span>
-              <span class="count">2</span>
+              <span class="summary-right">
+                <span class="count">2</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="door_to_darkness/05_none_more_black" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="door_to_darkness 05_none_more_black h01_black1_slaughterhouse_scrap.html">
-                <a href="./door_to_darkness/05_none_more_black/h01_black1_slaughterhouse_scrap.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/05_none_more_black/h01_black1_slaughterhouse_scrap.html" target="_blank" data-url="./door_to_darkness/05_none_more_black/h01_black1_slaughterhouse_scrap.html" data-fname="h01_black1_slaughterhouse_scrap.html">
                   <span class="file-name">📄 h01_black1_slaughterhouse_scrap.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="door_to_darkness 05_none_more_black h02_black2_jonathan_dover_journal.html">
-                <a href="./door_to_darkness/05_none_more_black/h02_black2_jonathan_dover_journal.html" target="_blank">
+                <a class="item-link" href="./door_to_darkness/05_none_more_black/h02_black2_jonathan_dover_journal.html" target="_blank" data-url="./door_to_darkness/05_none_more_black/h02_black2_jonathan_dover_journal.html" data-fname="h02_black2_jonathan_dover_journal.html">
                   <span class="file-name">📄 h02_black2_jonathan_dover_journal.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
@@ -482,21 +699,26 @@
       <details class="group" data-search-group="fvtt">
         <summary class="group-title">
           <span class="title-left"><span class="chevron">▸</span> 📁 fvtt</span>
-          <span class="count">2개</span>
+          <span class="summary-right">
+            <span class="count">2개</span>
+            <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="fvtt" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+          </span>
         </summary>
         <div class="group-body">
         <ul class="link-list">
           <li data-search="fvtt coc_actor_generate.html">
-            <a href="./fvtt/coc_actor_generate.html" target="_blank">
+            <a class="item-link" href="./fvtt/coc_actor_generate.html" target="_blank" data-url="./fvtt/coc_actor_generate.html" data-fname="coc_actor_generate.html">
               <span class="file-name">📄 coc_actor_generate.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="fvtt coc_fvtt_guide.html">
-            <a href="./fvtt/coc_fvtt_guide.html" target="_blank">
+            <a class="item-link" href="./fvtt/coc_fvtt_guide.html" target="_blank" data-url="./fvtt/coc_fvtt_guide.html" data-fname="coc_fvtt_guide.html">
               <span class="file-name">📄 coc_fvtt_guide.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
         </ul>
         </div>
@@ -504,51 +726,61 @@
       <details class="group" data-search-group="hojil">
         <summary class="group-title">
           <span class="title-left"><span class="chevron">▸</span> 📁 hojil</span>
-          <span class="count">7개</span>
+          <span class="summary-right">
+            <span class="count">7개</span>
+            <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="hojil" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+          </span>
         </summary>
         <div class="group-body">
         <ul class="link-list">
           <li data-search="hojil h01_samsik.html">
-            <a href="./hojil/h01_samsik.html" target="_blank">
+            <a class="item-link" href="./hojil/h01_samsik.html" target="_blank" data-url="./hojil/h01_samsik.html" data-fname="h01_samsik.html">
               <span class="file-name">📄 h01_samsik.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="hojil h02_hanja.html">
-            <a href="./hojil/h02_hanja.html" target="_blank">
+            <a class="item-link" href="./hojil/h02_hanja.html" target="_blank" data-url="./hojil/h02_hanja.html" data-fname="h02_hanja.html">
               <span class="file-name">📄 h02_hanja.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="hojil h03_odysseus.html">
-            <a href="./hojil/h03_odysseus.html" target="_blank">
+            <a class="item-link" href="./hojil/h03_odysseus.html" target="_blank" data-url="./hojil/h03_odysseus.html" data-fname="h03_odysseus.html">
               <span class="file-name">📄 h03_odysseus.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="hojil h04_talisman.html">
-            <a href="./hojil/h04_talisman.html" target="_blank">
+            <a class="item-link" href="./hojil/h04_talisman.html" target="_blank" data-url="./hojil/h04_talisman.html" data-fname="h04_talisman.html">
               <span class="file-name">📄 h04_talisman.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="hojil h05_well_wall.html">
-            <a href="./hojil/h05_well_wall.html" target="_blank">
+            <a class="item-link" href="./hojil/h05_well_wall.html" target="_blank" data-url="./hojil/h05_well_wall.html" data-fname="h05_well_wall.html">
               <span class="file-name">📄 h05_well_wall.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="hojil h06_torn_shanhaijing.html">
-            <a href="./hojil/h06_torn_shanhaijing.html" target="_blank">
+            <a class="item-link" href="./hojil/h06_torn_shanhaijing.html" target="_blank" data-url="./hojil/h06_torn_shanhaijing.html" data-fname="h06_torn_shanhaijing.html">
               <span class="file-name">📄 h06_torn_shanhaijing.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="hojil h07_son_diary.html">
-            <a href="./hojil/h07_son_diary.html" target="_blank">
+            <a class="item-link" href="./hojil/h07_son_diary.html" target="_blank" data-url="./hojil/h07_son_diary.html" data-fname="h07_son_diary.html">
               <span class="file-name">📄 h07_son_diary.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
         </ul>
         </div>
@@ -556,33 +788,40 @@
       <details class="group" data-search-group="madness_mountain">
         <summary class="group-title">
           <span class="title-left"><span class="chevron">▸</span> 📁 madness_mountain</span>
-          <span class="count">4개</span>
+          <span class="summary-right">
+            <span class="count">4개</span>
+            <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="madness_mountain" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+          </span>
         </summary>
         <div class="group-body">
         <ul class="link-list">
           <li data-search="madness_mountain briefing_1st_expedition.html">
-            <a href="./madness_mountain/briefing_1st_expedition.html" target="_blank">
+            <a class="item-link" href="./madness_mountain/briefing_1st_expedition.html" target="_blank" data-url="./madness_mountain/briefing_1st_expedition.html" data-fname="briefing_1st_expedition.html">
               <span class="file-name">📄 briefing_1st_expedition.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="madness_mountain briefing_mountain_miskatonic.html">
-            <a href="./madness_mountain/briefing_mountain_miskatonic.html" target="_blank">
+            <a class="item-link" href="./madness_mountain/briefing_mountain_miskatonic.html" target="_blank" data-url="./madness_mountain/briefing_mountain_miskatonic.html" data-fname="briefing_mountain_miskatonic.html">
               <span class="file-name">📄 briefing_mountain_miskatonic.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="madness_mountain briefing_mountain_news.html">
-            <a href="./madness_mountain/briefing_mountain_news.html" target="_blank">
+            <a class="item-link" href="./madness_mountain/briefing_mountain_news.html" target="_blank" data-url="./madness_mountain/briefing_mountain_news.html" data-fname="briefing_mountain_news.html">
               <span class="file-name">📄 briefing_mountain_news.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="madness_mountain handout_9000m_climber_diary.html">
-            <a href="./madness_mountain/handout_9000m_climber_diary.html" target="_blank">
+            <a class="item-link" href="./madness_mountain/handout_9000m_climber_diary.html" target="_blank" data-url="./madness_mountain/handout_9000m_climber_diary.html" data-fname="handout_9000m_climber_diary.html">
               <span class="file-name">📄 handout_9000m_climber_diary.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
         </ul>
         </div>
@@ -590,184 +829,225 @@
       <details class="group" data-search-group="mansions_of_madness">
         <summary class="group-title">
           <span class="title-left"><span class="chevron">▸</span> 📁 mansions_of_madness</span>
-          <span class="count">5개 시나리오 · 23개</span>
+          <span class="summary-right">
+            <span class="count">5개 시나리오 · 23개</span>
+            <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="mansions_of_madness" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+          </span>
         </summary>
         <div class="group-body">
           <details class="subgroup" data-search-group="mansions_of_madness 01_mister_corbitt">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 01_mister_corbitt</span>
-              <span class="count">4</span>
+              <span class="summary-right">
+                <span class="count">4</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="mansions_of_madness/01_mister_corbitt" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="mansions_of_madness 01_mister_corbitt h01_corbitt1_news_theodore.html">
-                <a href="./mansions_of_madness/01_mister_corbitt/h01_corbitt1_news_theodore.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/01_mister_corbitt/h01_corbitt1_news_theodore.html" target="_blank" data-url="./mansions_of_madness/01_mister_corbitt/h01_corbitt1_news_theodore.html" data-fname="h01_corbitt1_news_theodore.html">
                   <span class="file-name">📄 h01_corbitt1_news_theodore.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 01_mister_corbitt h02_corbitt2_news_lynn_dunlap.html">
-                <a href="./mansions_of_madness/01_mister_corbitt/h02_corbitt2_news_lynn_dunlap.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/01_mister_corbitt/h02_corbitt2_news_lynn_dunlap.html" target="_blank" data-url="./mansions_of_madness/01_mister_corbitt/h02_corbitt2_news_lynn_dunlap.html" data-fname="h02_corbitt2_news_lynn_dunlap.html">
                   <span class="file-name">📄 h02_corbitt2_news_lynn_dunlap.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 01_mister_corbitt h03_corbitt3_news_tomaszewski.html">
-                <a href="./mansions_of_madness/01_mister_corbitt/h03_corbitt3_news_tomaszewski.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/01_mister_corbitt/h03_corbitt3_news_tomaszewski.html" target="_blank" data-url="./mansions_of_madness/01_mister_corbitt/h03_corbitt3_news_tomaszewski.html" data-fname="h03_corbitt3_news_tomaszewski.html">
                   <span class="file-name">📄 h03_corbitt3_news_tomaszewski.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 01_mister_corbitt h04_corbitt4_journals.html">
-                <a href="./mansions_of_madness/01_mister_corbitt/h04_corbitt4_journals.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/01_mister_corbitt/h04_corbitt4_journals.html" target="_blank" data-url="./mansions_of_madness/01_mister_corbitt/h04_corbitt4_journals.html" data-fname="h04_corbitt4_journals.html">
                   <span class="file-name">📄 h04_corbitt4_journals.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
           <details class="subgroup" data-search-group="mansions_of_madness 02_the_crackd_and_crookd_manse">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 02_the_crackd_and_crookd_manse</span>
-              <span class="count">6</span>
+              <span class="summary-right">
+                <span class="count">6</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="mansions_of_madness/02_the_crackd_and_crookd_manse" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="mansions_of_madness 02_the_crackd_and_crookd_manse h01_crackd1_dodge_letter.html">
-                <a href="./mansions_of_madness/02_the_crackd_and_crookd_manse/h01_crackd1_dodge_letter.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/02_the_crackd_and_crookd_manse/h01_crackd1_dodge_letter.html" target="_blank" data-url="./mansions_of_madness/02_the_crackd_and_crookd_manse/h01_crackd1_dodge_letter.html" data-fname="h01_crackd1_dodge_letter.html">
                   <span class="file-name">📄 h01_crackd1_dodge_letter.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 02_the_crackd_and_crookd_manse h02_crackd2_gazette_1925.html">
-                <a href="./mansions_of_madness/02_the_crackd_and_crookd_manse/h02_crackd2_gazette_1925.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/02_the_crackd_and_crookd_manse/h02_crackd2_gazette_1925.html" target="_blank" data-url="./mansions_of_madness/02_the_crackd_and_crookd_manse/h02_crackd2_gazette_1925.html" data-fname="h02_crackd2_gazette_1925.html">
                   <span class="file-name">📄 h02_crackd2_gazette_1925.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 02_the_crackd_and_crookd_manse h03_crackd3_gazette_1895.html">
-                <a href="./mansions_of_madness/02_the_crackd_and_crookd_manse/h03_crackd3_gazette_1895.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/02_the_crackd_and_crookd_manse/h03_crackd3_gazette_1895.html" target="_blank" data-url="./mansions_of_madness/02_the_crackd_and_crookd_manse/h03_crackd3_gazette_1895.html" data-fname="h03_crackd3_gazette_1895.html">
                   <span class="file-name">📄 h03_crackd3_gazette_1895.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 02_the_crackd_and_crookd_manse h04_crackd4_gazette_1865.html">
-                <a href="./mansions_of_madness/02_the_crackd_and_crookd_manse/h04_crackd4_gazette_1865.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/02_the_crackd_and_crookd_manse/h04_crackd4_gazette_1865.html" target="_blank" data-url="./mansions_of_madness/02_the_crackd_and_crookd_manse/h04_crackd4_gazette_1865.html" data-fname="h04_crackd4_gazette_1865.html">
                   <span class="file-name">📄 h04_crackd4_gazette_1865.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 02_the_crackd_and_crookd_manse h05_crackd5_missing_people_book.html">
-                <a href="./mansions_of_madness/02_the_crackd_and_crookd_manse/h05_crackd5_missing_people_book.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/02_the_crackd_and_crookd_manse/h05_crackd5_missing_people_book.html" target="_blank" data-url="./mansions_of_madness/02_the_crackd_and_crookd_manse/h05_crackd5_missing_people_book.html" data-fname="h05_crackd5_missing_people_book.html">
                   <span class="file-name">📄 h05_crackd5_missing_people_book.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 02_the_crackd_and_crookd_manse h06_crackd6_cornthwaite_note.html">
-                <a href="./mansions_of_madness/02_the_crackd_and_crookd_manse/h06_crackd6_cornthwaite_note.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/02_the_crackd_and_crookd_manse/h06_crackd6_cornthwaite_note.html" target="_blank" data-url="./mansions_of_madness/02_the_crackd_and_crookd_manse/h06_crackd6_cornthwaite_note.html" data-fname="h06_crackd6_cornthwaite_note.html">
                   <span class="file-name">📄 h06_crackd6_cornthwaite_note.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
           <details class="subgroup" data-search-group="mansions_of_madness 03_the_code">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 03_the_code</span>
-              <span class="count">5</span>
+              <span class="summary-right">
+                <span class="count">5</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="mansions_of_madness/03_the_code" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="mansions_of_madness 03_the_code h01_code1_letter.html">
-                <a href="./mansions_of_madness/03_the_code/h01_code1_letter.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/03_the_code/h01_code1_letter.html" target="_blank" data-url="./mansions_of_madness/03_the_code/h01_code1_letter.html" data-fname="h01_code1_letter.html">
                   <span class="file-name">📄 h01_code1_letter.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 03_the_code h02_code2_telegram.html">
-                <a href="./mansions_of_madness/03_the_code/h02_code2_telegram.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/03_the_code/h02_code2_telegram.html" target="_blank" data-url="./mansions_of_madness/03_the_code/h02_code2_telegram.html" data-fname="h02_code2_telegram.html">
                   <span class="file-name">📄 h02_code2_telegram.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 03_the_code h03_code3_journal_1.html">
-                <a href="./mansions_of_madness/03_the_code/h03_code3_journal_1.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/03_the_code/h03_code3_journal_1.html" target="_blank" data-url="./mansions_of_madness/03_the_code/h03_code3_journal_1.html" data-fname="h03_code3_journal_1.html">
                   <span class="file-name">📄 h03_code3_journal_1.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 03_the_code h04_code4_journal_2.html">
-                <a href="./mansions_of_madness/03_the_code/h04_code4_journal_2.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/03_the_code/h04_code4_journal_2.html" target="_blank" data-url="./mansions_of_madness/03_the_code/h04_code4_journal_2.html" data-fname="h04_code4_journal_2.html">
                   <span class="file-name">📄 h04_code4_journal_2.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 03_the_code h05_code5_journal_3.html">
-                <a href="./mansions_of_madness/03_the_code/h05_code5_journal_3.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/03_the_code/h05_code5_journal_3.html" target="_blank" data-url="./mansions_of_madness/03_the_code/h05_code5_journal_3.html" data-fname="h05_code5_journal_3.html">
                   <span class="file-name">📄 h05_code5_journal_3.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
           <details class="subgroup" data-search-group="mansions_of_madness 04_house_of_memphis">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 04_house_of_memphis</span>
-              <span class="count">5</span>
+              <span class="summary-right">
+                <span class="count">5</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="mansions_of_madness/04_house_of_memphis" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="mansions_of_madness 04_house_of_memphis h01_memphis1_globe_missing.html">
-                <a href="./mansions_of_madness/04_house_of_memphis/h01_memphis1_globe_missing.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/04_house_of_memphis/h01_memphis1_globe_missing.html" target="_blank" data-url="./mansions_of_madness/04_house_of_memphis/h01_memphis1_globe_missing.html" data-fname="h01_memphis1_globe_missing.html">
                   <span class="file-name">📄 h01_memphis1_globe_missing.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 04_house_of_memphis h02_memphis2_globe_found.html">
-                <a href="./mansions_of_madness/04_house_of_memphis/h02_memphis2_globe_found.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/04_house_of_memphis/h02_memphis2_globe_found.html" target="_blank" data-url="./mansions_of_madness/04_house_of_memphis/h02_memphis2_globe_found.html" data-fname="h02_memphis2_globe_found.html">
                   <span class="file-name">📄 h02_memphis2_globe_found.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 04_house_of_memphis h03_memphis3_advertiser_duo.html">
-                <a href="./mansions_of_madness/04_house_of_memphis/h03_memphis3_advertiser_duo.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/04_house_of_memphis/h03_memphis3_advertiser_duo.html" target="_blank" data-url="./mansions_of_madness/04_house_of_memphis/h03_memphis3_advertiser_duo.html" data-fname="h03_memphis3_advertiser_duo.html">
                   <span class="file-name">📄 h03_memphis3_advertiser_duo.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 04_house_of_memphis h04_memphis4_travel_journal_bhutan.html">
-                <a href="./mansions_of_madness/04_house_of_memphis/h04_memphis4_travel_journal_bhutan.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/04_house_of_memphis/h04_memphis4_travel_journal_bhutan.html" target="_blank" data-url="./mansions_of_madness/04_house_of_memphis/h04_memphis4_travel_journal_bhutan.html" data-fname="h04_memphis4_travel_journal_bhutan.html">
                   <span class="file-name">📄 h04_memphis4_travel_journal_bhutan.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 04_house_of_memphis h05_memphis5_journal_final_entry.html">
-                <a href="./mansions_of_madness/04_house_of_memphis/h05_memphis5_journal_final_entry.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/04_house_of_memphis/h05_memphis5_journal_final_entry.html" target="_blank" data-url="./mansions_of_madness/04_house_of_memphis/h05_memphis5_journal_final_entry.html" data-fname="h05_memphis5_journal_final_entry.html">
                   <span class="file-name">📄 h05_memphis5_journal_final_entry.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
           <details class="subgroup" data-search-group="mansions_of_madness 05_the_nineteenth_hole">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 05_the_nineteenth_hole</span>
-              <span class="count">3</span>
+              <span class="summary-right">
+                <span class="count">3</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="mansions_of_madness/05_the_nineteenth_hole" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="mansions_of_madness 05_the_nineteenth_hole h01_nineteenth1_scotsman_article.html">
-                <a href="./mansions_of_madness/05_the_nineteenth_hole/h01_nineteenth1_scotsman_article.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/05_the_nineteenth_hole/h01_nineteenth1_scotsman_article.html" target="_blank" data-url="./mansions_of_madness/05_the_nineteenth_hole/h01_nineteenth1_scotsman_article.html" data-fname="h01_nineteenth1_scotsman_article.html">
                   <span class="file-name">📄 h01_nineteenth1_scotsman_article.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 05_the_nineteenth_hole h02_nineteenth2_clubhouse_plan_1928.html">
-                <a href="./mansions_of_madness/05_the_nineteenth_hole/h02_nineteenth2_clubhouse_plan_1928.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/05_the_nineteenth_hole/h02_nineteenth2_clubhouse_plan_1928.html" target="_blank" data-url="./mansions_of_madness/05_the_nineteenth_hole/h02_nineteenth2_clubhouse_plan_1928.html" data-fname="h02_nineteenth2_clubhouse_plan_1928.html">
                   <span class="file-name">📄 h02_nineteenth2_clubhouse_plan_1928.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="mansions_of_madness 05_the_nineteenth_hole h03_nineteenth3_clubhouse_plan_1903.html">
-                <a href="./mansions_of_madness/05_the_nineteenth_hole/h03_nineteenth3_clubhouse_plan_1903.html" target="_blank">
+                <a class="item-link" href="./mansions_of_madness/05_the_nineteenth_hole/h03_nineteenth3_clubhouse_plan_1903.html" target="_blank" data-url="./mansions_of_madness/05_the_nineteenth_hole/h03_nineteenth3_clubhouse_plan_1903.html" data-fname="h03_nineteenth3_clubhouse_plan_1903.html">
                   <span class="file-name">📄 h03_nineteenth3_clubhouse_plan_1903.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
@@ -776,39 +1056,47 @@
       <details class="group" data-search-group="missed_dues">
         <summary class="group-title">
           <span class="title-left"><span class="chevron">▸</span> 📁 missed_dues</span>
-          <span class="count">5개</span>
+          <span class="summary-right">
+            <span class="count">5개</span>
+            <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="missed_dues" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+          </span>
         </summary>
         <div class="group-body">
         <ul class="link-list">
           <li data-search="missed_dues h1_ missed_i_arkham_advertiser_article.html">
-            <a href="./missed_dues/h1_%20missed_I_arkham_advertiser_article.html" target="_blank">
+            <a class="item-link" href="./missed_dues/h1_%20missed_I_arkham_advertiser_article.html" target="_blank" data-url="./missed_dues/h1_%20missed_I_arkham_advertiser_article.html" data-fname="h1_ missed_I_arkham_advertiser_article.html">
               <span class="file-name">📄 h1_ missed_I_arkham_advertiser_article.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="missed_dues h2_arkham_gazette_article_1.html">
-            <a href="./missed_dues/h2_arkham_gazette_article_1.html" target="_blank">
+            <a class="item-link" href="./missed_dues/h2_arkham_gazette_article_1.html" target="_blank" data-url="./missed_dues/h2_arkham_gazette_article_1.html" data-fname="h2_arkham_gazette_article_1.html">
               <span class="file-name">📄 h2_arkham_gazette_article_1.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="missed_dues h3_arkham_gazette_article_2.html">
-            <a href="./missed_dues/h3_arkham_gazette_article_2.html" target="_blank">
+            <a class="item-link" href="./missed_dues/h3_arkham_gazette_article_2.html" target="_blank" data-url="./missed_dues/h3_arkham_gazette_article_2.html" data-fname="h3_arkham_gazette_article_2.html">
               <span class="file-name">📄 h3_arkham_gazette_article_2.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="missed_dues h5_smiths_note.html">
-            <a href="./missed_dues/h5_smiths_note.html" target="_blank">
+            <a class="item-link" href="./missed_dues/h5_smiths_note.html" target="_blank" data-url="./missed_dues/h5_smiths_note.html" data-fname="h5_smiths_note.html">
               <span class="file-name">📄 h5_smiths_note.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
           <li data-search="missed_dues h6_the_power_of_the_universe.html">
-            <a href="./missed_dues/h6_the_power_of_the_universe.html" target="_blank">
+            <a class="item-link" href="./missed_dues/h6_the_power_of_the_universe.html" target="_blank" data-url="./missed_dues/h6_the_power_of_the_universe.html" data-fname="h6_the_power_of_the_universe.html">
               <span class="file-name">📄 h6_the_power_of_the_universe.html</span>
               <span class="btn">열기 ↗</span>
             </a>
+            <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
           </li>
         </ul>
         </div>
@@ -816,214 +1104,260 @@
       <details class="group" data-search-group="nameless_horror">
         <summary class="group-title">
           <span class="title-left"><span class="chevron">▸</span> 📁 nameless_horror</span>
-          <span class="count">5개 시나리오 · 28개</span>
+          <span class="summary-right">
+            <span class="count">5개 시나리오 · 28개</span>
+            <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="nameless_horror" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+          </span>
         </summary>
         <div class="group-body">
           <details class="subgroup" data-search-group="nameless_horror 01_an_amaranthine_desire">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 01_an_amaranthine_desire</span>
-              <span class="count">1</span>
+              <span class="summary-right">
+                <span class="count">1</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="nameless_horror/01_an_amaranthine_desire" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="nameless_horror 01_an_amaranthine_desire handout_1_setting_the_scene.html">
-                <a href="./nameless_horror/01_an_amaranthine_desire/handout_1_setting_the_scene.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/01_an_amaranthine_desire/handout_1_setting_the_scene.html" target="_blank" data-url="./nameless_horror/01_an_amaranthine_desire/handout_1_setting_the_scene.html" data-fname="handout_1_setting_the_scene.html">
                   <span class="file-name">📄 handout_1_setting_the_scene.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
           <details class="subgroup" data-search-group="nameless_horror 02_a_message_of_art">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 02_a_message_of_art</span>
-              <span class="count">7</span>
+              <span class="summary-right">
+                <span class="count">7</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="nameless_horror/02_a_message_of_art" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="nameless_horror 02_a_message_of_art 01_handout_setting_scene.html">
-                <a href="./nameless_horror/02_a_message_of_art/01_handout_setting_scene.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/02_a_message_of_art/01_handout_setting_scene.html" target="_blank" data-url="./nameless_horror/02_a_message_of_art/01_handout_setting_scene.html" data-fname="01_handout_setting_scene.html">
                   <span class="file-name">📄 01_handout_setting_scene.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 02_a_message_of_art 02_handout_invitation_card.html">
-                <a href="./nameless_horror/02_a_message_of_art/02_handout_invitation_card.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/02_a_message_of_art/02_handout_invitation_card.html" target="_blank" data-url="./nameless_horror/02_a_message_of_art/02_handout_invitation_card.html" data-fname="02_handout_invitation_card.html">
                   <span class="file-name">📄 02_handout_invitation_card.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 02_a_message_of_art 03_handout_relationship_map.html">
-                <a href="./nameless_horror/02_a_message_of_art/03_handout_relationship_map.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/02_a_message_of_art/03_handout_relationship_map.html" target="_blank" data-url="./nameless_horror/02_a_message_of_art/03_handout_relationship_map.html" data-fname="03_handout_relationship_map.html">
                   <span class="file-name">📄 03_handout_relationship_map.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 02_a_message_of_art 04_handout_pinot_card.html">
-                <a href="./nameless_horror/02_a_message_of_art/04_handout_pinot_card.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/02_a_message_of_art/04_handout_pinot_card.html" target="_blank" data-url="./nameless_horror/02_a_message_of_art/04_handout_pinot_card.html" data-fname="04_handout_pinot_card.html">
                   <span class="file-name">📄 04_handout_pinot_card.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 02_a_message_of_art 05_handout_inner_god_tome.html">
-                <a href="./nameless_horror/02_a_message_of_art/05_handout_inner_god_tome.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/02_a_message_of_art/05_handout_inner_god_tome.html" target="_blank" data-url="./nameless_horror/02_a_message_of_art/05_handout_inner_god_tome.html" data-fname="05_handout_inner_god_tome.html">
                   <span class="file-name">📄 05_handout_inner_god_tome.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 02_a_message_of_art 06_handout_illuminatos_cosmiques.html">
-                <a href="./nameless_horror/02_a_message_of_art/06_handout_illuminatos_cosmiques.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/02_a_message_of_art/06_handout_illuminatos_cosmiques.html" target="_blank" data-url="./nameless_horror/02_a_message_of_art/06_handout_illuminatos_cosmiques.html" data-fname="06_handout_illuminatos_cosmiques.html">
                   <span class="file-name">📄 06_handout_illuminatos_cosmiques.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 02_a_message_of_art 07_handout_larush_letter.html">
-                <a href="./nameless_horror/02_a_message_of_art/07_handout_larush_letter.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/02_a_message_of_art/07_handout_larush_letter.html" target="_blank" data-url="./nameless_horror/02_a_message_of_art/07_handout_larush_letter.html" data-fname="07_handout_larush_letter.html">
                   <span class="file-name">📄 07_handout_larush_letter.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
           <details class="subgroup" data-search-group="nameless_horror 03_and_some_fell_on_stony_ground">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 03_and_some_fell_on_stony_ground</span>
-              <span class="count">5</span>
+              <span class="summary-right">
+                <span class="count">5</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="nameless_horror/03_and_some_fell_on_stony_ground" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="nameless_horror 03_and_some_fell_on_stony_ground handout_01_church_flyer.html">
-                <a href="./nameless_horror/03_and_some_fell_on_stony_ground/handout_01_church_flyer.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/03_and_some_fell_on_stony_ground/handout_01_church_flyer.html" target="_blank" data-url="./nameless_horror/03_and_some_fell_on_stony_ground/handout_01_church_flyer.html" data-fname="handout_01_church_flyer.html">
                   <span class="file-name">📄 handout_01_church_flyer.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 03_and_some_fell_on_stony_ground handout_02_eviction_notice.html">
-                <a href="./nameless_horror/03_and_some_fell_on_stony_ground/handout_02_eviction_notice.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/03_and_some_fell_on_stony_ground/handout_02_eviction_notice.html" target="_blank" data-url="./nameless_horror/03_and_some_fell_on_stony_ground/handout_02_eviction_notice.html" data-fname="handout_02_eviction_notice.html">
                   <span class="file-name">📄 handout_02_eviction_notice.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 03_and_some_fell_on_stony_ground handout_03_hart_journal.html">
-                <a href="./nameless_horror/03_and_some_fell_on_stony_ground/handout_03_hart_journal.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/03_and_some_fell_on_stony_ground/handout_03_hart_journal.html" target="_blank" data-url="./nameless_horror/03_and_some_fell_on_stony_ground/handout_03_hart_journal.html" data-fname="handout_03_hart_journal.html">
                   <span class="file-name">📄 handout_03_hart_journal.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 03_and_some_fell_on_stony_ground handout_04_twin_anatomy.html">
-                <a href="./nameless_horror/03_and_some_fell_on_stony_ground/handout_04_twin_anatomy.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/03_and_some_fell_on_stony_ground/handout_04_twin_anatomy.html" target="_blank" data-url="./nameless_horror/03_and_some_fell_on_stony_ground/handout_04_twin_anatomy.html" data-fname="handout_04_twin_anatomy.html">
                   <span class="file-name">📄 handout_04_twin_anatomy.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 03_and_some_fell_on_stony_ground handout_05_mcdermott_table.html">
-                <a href="./nameless_horror/03_and_some_fell_on_stony_ground/handout_05_mcdermott_table.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/03_and_some_fell_on_stony_ground/handout_05_mcdermott_table.html" target="_blank" data-url="./nameless_horror/03_and_some_fell_on_stony_ground/handout_05_mcdermott_table.html" data-fname="handout_05_mcdermott_table.html">
                   <span class="file-name">📄 handout_05_mcdermott_table.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
           <details class="subgroup" data-search-group="nameless_horror 04_bleak_prospect">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 04_bleak_prospect</span>
-              <span class="count">4</span>
+              <span class="summary-right">
+                <span class="count">4</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="nameless_horror/04_bleak_prospect" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="nameless_horror 04_bleak_prospect h01_newspaper_midas_circle.html">
-                <a href="./nameless_horror/04_bleak_prospect/h01_newspaper_midas_circle.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/04_bleak_prospect/h01_newspaper_midas_circle.html" target="_blank" data-url="./nameless_horror/04_bleak_prospect/h01_newspaper_midas_circle.html" data-fname="h01_newspaper_midas_circle.html">
                   <span class="file-name">📄 h01_newspaper_midas_circle.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 04_bleak_prospect h02_newspaper_hawkes_disappearance.html">
-                <a href="./nameless_horror/04_bleak_prospect/h02_newspaper_hawkes_disappearance.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/04_bleak_prospect/h02_newspaper_hawkes_disappearance.html" target="_blank" data-url="./nameless_horror/04_bleak_prospect/h02_newspaper_hawkes_disappearance.html" data-fname="h02_newspaper_hawkes_disappearance.html">
                   <span class="file-name">📄 h02_newspaper_hawkes_disappearance.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 04_bleak_prospect h03_dr_coombes_medical_diary.html">
-                <a href="./nameless_horror/04_bleak_prospect/h03_dr_coombes_medical_diary.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/04_bleak_prospect/h03_dr_coombes_medical_diary.html" target="_blank" data-url="./nameless_horror/04_bleak_prospect/h03_dr_coombes_medical_diary.html" data-fname="h03_dr_coombes_medical_diary.html">
                   <span class="file-name">📄 h03_dr_coombes_medical_diary.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 04_bleak_prospect h04_hawkes_workshop_notes.html">
-                <a href="./nameless_horror/04_bleak_prospect/h04_hawkes_workshop_notes.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/04_bleak_prospect/h04_hawkes_workshop_notes.html" target="_blank" data-url="./nameless_horror/04_bleak_prospect/h04_hawkes_workshop_notes.html" data-fname="h04_hawkes_workshop_notes.html">
                   <span class="file-name">📄 h04_hawkes_workshop_notes.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
           <details class="subgroup" data-search-group="nameless_horror 06_the_space_between">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 06_the_space_between</span>
-              <span class="count">11</span>
+              <span class="summary-right">
+                <span class="count">11</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="nameless_horror/06_the_space_between" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="nameless_horror 06_the_space_between h01_script_overview.html">
-                <a href="./nameless_horror/06_the_space_between/h01_script_overview.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/06_the_space_between/h01_script_overview.html" target="_blank" data-url="./nameless_horror/06_the_space_between/h01_script_overview.html" data-fname="h01_script_overview.html">
                   <span class="file-name">📄 h01_script_overview.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 06_the_space_between h02_church_jargon.html">
-                <a href="./nameless_horror/06_the_space_between/h02_church_jargon.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/06_the_space_between/h02_church_jargon.html" target="_blank" data-url="./nameless_horror/06_the_space_between/h02_church_jargon.html" data-fname="h02_church_jargon.html">
                   <span class="file-name">📄 h02_church_jargon.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 06_the_space_between h03_cast_and_crew.html">
-                <a href="./nameless_horror/06_the_space_between/h03_cast_and_crew.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/06_the_space_between/h03_cast_and_crew.html" target="_blank" data-url="./nameless_horror/06_the_space_between/h03_cast_and_crew.html" data-fname="h03_cast_and_crew.html">
                   <span class="file-name">📄 h03_cast_and_crew.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 06_the_space_between h04_truth_behind_film.html">
-                <a href="./nameless_horror/06_the_space_between/h04_truth_behind_film.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/06_the_space_between/h04_truth_behind_film.html" target="_blank" data-url="./nameless_horror/06_the_space_between/h04_truth_behind_film.html" data-fname="h04_truth_behind_film.html">
                   <span class="file-name">📄 h04_truth_behind_film.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 06_the_space_between h05_status_emptied.html">
-                <a href="./nameless_horror/06_the_space_between/h05_status_emptied.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/06_the_space_between/h05_status_emptied.html" target="_blank" data-url="./nameless_horror/06_the_space_between/h05_status_emptied.html" data-fname="h05_status_emptied.html">
                   <span class="file-name">📄 h05_status_emptied.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 06_the_space_between h06_status_truly_empty.html">
-                <a href="./nameless_horror/06_the_space_between/h06_status_truly_empty.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/06_the_space_between/h06_status_truly_empty.html" target="_blank" data-url="./nameless_horror/06_the_space_between/h06_status_truly_empty.html" data-fname="h06_status_truly_empty.html">
                   <span class="file-name">📄 h06_status_truly_empty.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 06_the_space_between h07_police_report_neumeier.html">
-                <a href="./nameless_horror/06_the_space_between/h07_police_report_neumeier.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/06_the_space_between/h07_police_report_neumeier.html" target="_blank" data-url="./nameless_horror/06_the_space_between/h07_police_report_neumeier.html" data-fname="h07_police_report_neumeier.html">
                   <span class="file-name">📄 h07_police_report_neumeier.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 06_the_space_between h08_screening_invitation.html">
-                <a href="./nameless_horror/06_the_space_between/h08_screening_invitation.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/06_the_space_between/h08_screening_invitation.html" target="_blank" data-url="./nameless_horror/06_the_space_between/h08_screening_invitation.html" data-fname="h08_screening_invitation.html">
                   <span class="file-name">📄 h08_screening_invitation.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 06_the_space_between h09_steele_confidential_dossier.html">
-                <a href="./nameless_horror/06_the_space_between/h09_steele_confidential_dossier.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/06_the_space_between/h09_steele_confidential_dossier.html" target="_blank" data-url="./nameless_horror/06_the_space_between/h09_steele_confidential_dossier.html" data-fname="h09_steele_confidential_dossier.html">
                   <span class="file-name">📄 h09_steele_confidential_dossier.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 06_the_space_between h10_chandler_exegesis_fragment.html">
-                <a href="./nameless_horror/06_the_space_between/h10_chandler_exegesis_fragment.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/06_the_space_between/h10_chandler_exegesis_fragment.html" target="_blank" data-url="./nameless_horror/06_the_space_between/h10_chandler_exegesis_fragment.html" data-fname="h10_chandler_exegesis_fragment.html">
                   <span class="file-name">📄 h10_chandler_exegesis_fragment.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="nameless_horror 06_the_space_between h11_soundstage_set_memo.html">
-                <a href="./nameless_horror/06_the_space_between/h11_soundstage_set_memo.html" target="_blank">
+                <a class="item-link" href="./nameless_horror/06_the_space_between/h11_soundstage_set_memo.html" target="_blank" data-url="./nameless_horror/06_the_space_between/h11_soundstage_set_memo.html" data-fname="h11_soundstage_set_memo.html">
                   <span class="file-name">📄 h11_soundstage_set_memo.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
@@ -1032,112 +1366,136 @@
       <details class="group" data-search-group="petersens_abominations">
         <summary class="group-title">
           <span class="title-left"><span class="chevron">▸</span> 📁 petersens_abominations</span>
-          <span class="count">2개 시나리오 · 15개</span>
+          <span class="summary-right">
+            <span class="count">2개 시나리오 · 15개</span>
+            <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="petersens_abominations" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+          </span>
         </summary>
         <div class="group-body">
           <details class="subgroup" data-search-group="petersens_abominations panacea">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 Panacea</span>
-              <span class="count">4</span>
+              <span class="summary-right">
+                <span class="count">4</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="petersens_abominations/Panacea" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="petersens_abominations panacea character.html">
-                <a href="./petersens_abominations/Panacea/character.html" target="_blank">
+                <a class="item-link" href="./petersens_abominations/Panacea/character.html" target="_blank" data-url="./petersens_abominations/Panacea/character.html" data-fname="character.html">
                   <span class="file-name">📄 character.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="petersens_abominations panacea zymedbio_dna_analyzer.html">
-                <a href="./petersens_abominations/Panacea/zymedbio_dna_analyzer.html" target="_blank">
+                <a class="item-link" href="./petersens_abominations/Panacea/zymedbio_dna_analyzer.html" target="_blank" data-url="./petersens_abominations/Panacea/zymedbio_dna_analyzer.html" data-fname="zymedbio_dna_analyzer.html">
                   <span class="file-name">📄 zymedbio_dna_analyzer.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="petersens_abominations panacea zymedbio_inside.html">
-                <a href="./petersens_abominations/Panacea/zymedbio_inside.html" target="_blank">
+                <a class="item-link" href="./petersens_abominations/Panacea/zymedbio_inside.html" target="_blank" data-url="./petersens_abominations/Panacea/zymedbio_inside.html" data-fname="zymedbio_inside.html">
                   <span class="file-name">📄 zymedbio_inside.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="petersens_abominations panacea zymedbio_website.html">
-                <a href="./petersens_abominations/Panacea/zymedbio_website.html" target="_blank">
+                <a class="item-link" href="./petersens_abominations/Panacea/zymedbio_website.html" target="_blank" data-url="./petersens_abominations/Panacea/zymedbio_website.html" data-fname="zymedbio_website.html">
                   <span class="file-name">📄 zymedbio_website.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
           <details class="subgroup" data-search-group="petersens_abominations mohole">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 mohole</span>
-              <span class="count">11</span>
+              <span class="summary-right">
+                <span class="count">11</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="petersens_abominations/mohole" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="petersens_abominations mohole devils_hole_org_chart.html">
-                <a href="./petersens_abominations/mohole/Devils_Hole_Org_Chart.html" target="_blank">
+                <a class="item-link" href="./petersens_abominations/mohole/Devils_Hole_Org_Chart.html" target="_blank" data-url="./petersens_abominations/mohole/Devils_Hole_Org_Chart.html" data-fname="Devils_Hole_Org_Chart.html">
                   <span class="file-name">📄 Devils_Hole_Org_Chart.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="petersens_abominations mohole dr_kents_hidden_notes.html">
-                <a href="./petersens_abominations/mohole/Dr_Kents_Hidden_Notes.html" target="_blank">
+                <a class="item-link" href="./petersens_abominations/mohole/Dr_Kents_Hidden_Notes.html" target="_blank" data-url="./petersens_abominations/mohole/Dr_Kents_Hidden_Notes.html" data-fname="Dr_Kents_Hidden_Notes.html">
                   <span class="file-name">📄 Dr_Kents_Hidden_Notes.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="petersens_abominations mohole investigator_briefing.html">
-                <a href="./petersens_abominations/mohole/Investigator_Briefing.html" target="_blank">
+                <a class="item-link" href="./petersens_abominations/mohole/Investigator_Briefing.html" target="_blank" data-url="./petersens_abominations/mohole/Investigator_Briefing.html" data-fname="Investigator_Briefing.html">
                   <span class="file-name">📄 Investigator_Briefing.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="petersens_abominations mohole sickbay_medical_report.html">
-                <a href="./petersens_abominations/mohole/Sickbay_Medical_Report.html" target="_blank">
+                <a class="item-link" href="./petersens_abominations/mohole/Sickbay_Medical_Report.html" target="_blank" data-url="./petersens_abominations/mohole/Sickbay_Medical_Report.html" data-fname="Sickbay_Medical_Report.html">
                   <span class="file-name">📄 Sickbay_Medical_Report.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="petersens_abominations mohole stahls_security_protocol.html">
-                <a href="./petersens_abominations/mohole/Stahls_Security_Protocol.html" target="_blank">
+                <a class="item-link" href="./petersens_abominations/mohole/Stahls_Security_Protocol.html" target="_blank" data-url="./petersens_abominations/mohole/Stahls_Security_Protocol.html" data-fname="Stahls_Security_Protocol.html">
                   <span class="file-name">📄 Stahls_Security_Protocol.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="petersens_abominations mohole character.html">
-                <a href="./petersens_abominations/mohole/character.html" target="_blank">
+                <a class="item-link" href="./petersens_abominations/mohole/character.html" target="_blank" data-url="./petersens_abominations/mohole/character.html" data-fname="character.html">
                   <span class="file-name">📄 character.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="petersens_abominations mohole cotrol_room_monitor.html">
-                <a href="./petersens_abominations/mohole/cotrol_room_monitor.html" target="_blank">
+                <a class="item-link" href="./petersens_abominations/mohole/cotrol_room_monitor.html" target="_blank" data-url="./petersens_abominations/mohole/cotrol_room_monitor.html" data-fname="cotrol_room_monitor.html">
                   <span class="file-name">📄 cotrol_room_monitor.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="petersens_abominations mohole green_slime_report.html">
-                <a href="./petersens_abominations/mohole/green_slime_report.html" target="_blank">
+                <a class="item-link" href="./petersens_abominations/mohole/green_slime_report.html" target="_blank" data-url="./petersens_abominations/mohole/green_slime_report.html" data-fname="green_slime_report.html">
                   <span class="file-name">📄 green_slime_report.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="petersens_abominations mohole mohole_report.html">
-                <a href="./petersens_abominations/mohole/mohole_report.html" target="_blank">
+                <a class="item-link" href="./petersens_abominations/mohole/mohole_report.html" target="_blank" data-url="./petersens_abominations/mohole/mohole_report.html" data-fname="mohole_report.html">
                   <span class="file-name">📄 mohole_report.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="petersens_abominations mohole nergal_project_report.html">
-                <a href="./petersens_abominations/mohole/nergal_project_report.html" target="_blank">
+                <a class="item-link" href="./petersens_abominations/mohole/nergal_project_report.html" target="_blank" data-url="./petersens_abominations/mohole/nergal_project_report.html" data-fname="nergal_project_report.html">
                   <span class="file-name">📄 nergal_project_report.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="petersens_abominations mohole reactore_control_system.html">
-                <a href="./petersens_abominations/mohole/reactore_control_system.html" target="_blank">
+                <a class="item-link" href="./petersens_abominations/mohole/reactore_control_system.html" target="_blank" data-url="./petersens_abominations/mohole/reactore_control_system.html" data-fname="reactore_control_system.html">
                   <span class="file-name">📄 reactore_control_system.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
@@ -1146,38 +1504,48 @@
       <details class="group" data-search-group="the_myth_control_agency">
         <summary class="group-title">
           <span class="title-left"><span class="chevron">▸</span> 📁 the_myth_control_agency</span>
-          <span class="count">1개 시나리오 · 4개</span>
+          <span class="summary-right">
+            <span class="count">1개 시나리오 · 4개</span>
+            <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="the_myth_control_agency" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+          </span>
         </summary>
         <div class="group-body">
           <details class="subgroup" data-search-group="the_myth_control_agency 01_subway">
             <summary class="subgroup-title">
               <span class="title-left"><span class="chevron">▸</span> 📂 01_subway</span>
-              <span class="count">4</span>
+              <span class="summary-right">
+                <span class="count">4</span>
+                <button type="button" class="json-btn" onclick="exportGroupJson(event, this)" data-folder="the_myth_control_agency/01_subway" title="폴더 전체 FVTT 저널 JSON 다운로드">JSON ⬇</button>
+              </span>
             </summary>
             <ul class="link-list">
               <li data-search="the_myth_control_agency 01_subway 01_subway_rules.html">
-                <a href="./the_myth_control_agency/01_subway/01_subway_rules.html" target="_blank">
+                <a class="item-link" href="./the_myth_control_agency/01_subway/01_subway_rules.html" target="_blank" data-url="./the_myth_control_agency/01_subway/01_subway_rules.html" data-fname="01_subway_rules.html">
                   <span class="file-name">📄 01_subway_rules.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="the_myth_control_agency 01_subway 02_subway_route_map.html">
-                <a href="./the_myth_control_agency/01_subway/02_subway_route_map.html" target="_blank">
+                <a class="item-link" href="./the_myth_control_agency/01_subway/02_subway_route_map.html" target="_blank" data-url="./the_myth_control_agency/01_subway/02_subway_route_map.html" data-fname="02_subway_route_map.html">
                   <span class="file-name">📄 02_subway_route_map.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="the_myth_control_agency 01_subway 03_subway_route_map_true.html">
-                <a href="./the_myth_control_agency/01_subway/03_subway_route_map_true.html" target="_blank">
+                <a class="item-link" href="./the_myth_control_agency/01_subway/03_subway_route_map_true.html" target="_blank" data-url="./the_myth_control_agency/01_subway/03_subway_route_map_true.html" data-fname="03_subway_route_map_true.html">
                   <span class="file-name">📄 03_subway_route_map_true.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
               <li data-search="the_myth_control_agency 01_subway 04_phone_booth.html">
-                <a href="./the_myth_control_agency/01_subway/04_phone_booth.html" target="_blank">
+                <a class="item-link" href="./the_myth_control_agency/01_subway/04_phone_booth.html" target="_blank" data-url="./the_myth_control_agency/01_subway/04_phone_booth.html" data-fname="04_phone_booth.html">
                   <span class="file-name">📄 04_phone_booth.html</span>
                   <span class="btn">열기 ↗</span>
                 </a>
+                <button type="button" class="json-btn" onclick="exportSingleJson(this)" title="FVTT 저널 JSON 다운로드">JSON</button>
               </li>
             </ul>
           </details>
@@ -1189,6 +1557,112 @@
 
   <script>
     const TARGET_PW = "KJH121212";
+    const GH_PAGES_BASE = "https://kjh121212.github.io/handout_archives";
+
+    function genFvttId() {
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+      let out = "";
+      for (let i = 0; i < 16; i++) {
+        out += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return out;
+    }
+
+    function cleanPageName(fname) {
+      return fname.replace(/\.html$/i, "").replace(/_/g, " ").trim();
+    }
+
+    function buildFvttJournal(journalName, entries) {
+      const nowMs = Date.now();
+      const pages = entries.map(function(entry, idx) {
+        const fullUrl = GH_PAGES_BASE + entry.url.replace(/^\./, "");
+        const iframeHtml =
+          '<div style="width:100%;height:600px;position:relative;overflow:hidden;border-radius:6px;box-shadow:0 4px 15px rgba(0,0,0,0.5)">' +
+          '<iframe src="' + fullUrl + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none" sandbox="allow-scripts allow-forms"></iframe>' +
+          '</div>';
+        return {
+          sort: (idx + 1) * 100000,
+          name: cleanPageName(entry.fname),
+          type: "text",
+          _id: genFvttId(),
+          system: {},
+          title: { show: true, level: 1 },
+          image: {},
+          text: { format: 1, content: iframeHtml },
+          video: { controls: true, volume: 0.5 },
+          src: null,
+          category: null,
+          ownership: { default: 0 },
+          flags: {},
+          _stats: {
+            coreVersion: "14.364",
+            systemId: "CoC7",
+            systemVersion: "8.15",
+            createdTime: nowMs,
+            modifiedTime: nowMs
+          }
+        };
+      });
+
+      return {
+        name: journalName,
+        pages: pages,
+        categories: [],
+        ownership: { default: 0 },
+        flags: { core: { locked: true } },
+        _stats: {
+          coreVersion: "14.364",
+          systemId: "CoC7",
+          systemVersion: "8.15",
+          createdTime: nowMs,
+          modifiedTime: nowMs
+        }
+      };
+    }
+
+    function downloadJson(filename, dataObj) {
+      const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportGroupJson(event, btn) {
+      event.preventDefault();
+      event.stopPropagation();
+      const detailsEl = btn.closest("details");
+      if (!detailsEl) return;
+      const folderName = btn.getAttribute("data-folder") || "handouts";
+      const links = Array.from(detailsEl.querySelectorAll("a.item-link"));
+      const entries = links.map(function(a) {
+        return {
+          fname: a.getAttribute("data-fname") || "",
+          url: a.getAttribute("data-url") || ""
+        };
+      });
+      if (!entries.length) return;
+      const journal = buildFvttJournal(folderName, entries);
+      const safeName = folderName.replace(/[\\/]/g, "_");
+      downloadJson("fvtt-JournalEntry-" + safeName + ".json", journal);
+    }
+
+    function exportSingleJson(btn) {
+      const li = btn.closest("li");
+      if (!li) return;
+      const a = li.querySelector("a.item-link");
+      if (!a) return;
+      const fname = a.getAttribute("data-fname") || "handout.html";
+      const url = a.getAttribute("data-url") || "";
+      const pageTitle = cleanPageName(fname);
+      const journal = buildFvttJournal(pageTitle, [{ fname: fname, url: url }]);
+      const safeName = fname.replace(/\.html$/i, "");
+      downloadJson("fvtt-JournalEntry-" + safeName + ".json", journal);
+    }
 
     function unlock() {
       document.getElementById("auth-overlay").style.display = "none";

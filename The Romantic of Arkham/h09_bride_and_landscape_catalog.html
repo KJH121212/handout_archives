@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>몰리 갤러리 전시 안내 책자 - 신부와 풍경</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+KR:wght@300;400;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #161515;
+      background-image: radial-gradient(circle at 50% 30%, #292524 0%, #141313 72%, #0a0909 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 44px 18px;
+      font-family: 'Noto Serif KR', serif;
+      color: #241f1a;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .catalog-page {
+      position: relative;
+      width: 100%;
+      max-width: 660px;
+      background-color: #f7f3ea;
+      background-image: radial-gradient(ellipse at 45% 25%, #fcf9f2 0%, #ede5d4 100%);
+      border: 1px solid #cbbca3;
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.78),
+        inset 0 0 70px rgba(130, 106, 72, 0.16);
+      padding: 48px 50px 44px;
+      overflow: hidden;
+      animation: catalogReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .catalog-page::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 38%,
+        rgba(170, 195, 205, 0.14) 50%,
+        transparent 62%
+      );
+      transform: translateX(-120%);
+      animation: breezeSweep 8s ease-in-out 1.5s infinite;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    @keyframes catalogReveal {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes breezeSweep {
+      0%, 70% { transform: translateX(-120%); }
+      100% { transform: translateX(130%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .catalog-page, .catalog-page::after { animation: none !important; }
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    .catalog-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #8a785f;
+      padding-bottom: 10px;
+      margin-bottom: 30px;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #6b5b47;
+    }
+
+    .plate-header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .plate-num {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #826e55;
+      margin-bottom: 8px;
+    }
+
+    .work-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1f1914;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+
+    .work-meta {
+      display: inline-block;
+      padding: 10px 22px;
+      border-top: 1px solid #b8a587;
+      border-bottom: 1px solid #b8a587;
+      font-size: 14.5px;
+      color: #4b3e30;
+      line-height: 1.75;
+    }
+
+    .work-meta .artist {
+      font-weight: 600;
+      color: #2c231b;
+    }
+
+    .curatorial-note {
+      position: relative;
+      z-index: 2;
+      font-size: 15.5px;
+      line-height: 2.02;
+      color: #29221b;
+      text-align: justify;
+      padding: 4px 4px 10px;
+    }
+
+    .curatorial-note::first-letter {
+      float: left;
+      font-size: 44px;
+      line-height: 0.88;
+      font-weight: 700;
+      padding-right: 9px;
+      padding-top: 4px;
+      color: #6c1f24;
+    }
+
+    .catalog-footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 30px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(138, 120, 95, 0.45);
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #7c6b54;
+    }
+
+    @media (max-width: 560px) {
+      .catalog-page { padding: 34px 24px 32px; }
+      .work-title { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="catalog-page">
+    <div class="paper-grain"></div>
+
+    <header class="catalog-top">
+      <span>MOLY GALLERY · EXHIBITION CATALOGUE</span>
+      <span>PRICE 80¢</span>
+    </header>
+
+    <div class="plate-header">
+      <div class="plate-num">CATALOGUE ENTRY · PERMANENT COLLECTION</div>
+      <h1 class="work-title">&lt;신부와 풍경&gt;</h1>
+      <div class="work-meta">
+        <div class="artist">리처드 업튼 픽맨 작. 1891년.</div>
+        <div>크기: 188 x 244.5 cm</div>
+      </div>
+    </div>
+
+    <p class="curatorial-note">리처드 업튼 픽맨은 특유의 소재와 발상, 발칙한 상상력을 통해 현실을 재단하는 재능을 가진 화가로 알려져 있습니다. 이 그림은 1891년 미들젝스 카운티의 작은 탄광촌 베버빌에서 그려진 초기 습작 중 한 점입니다. 섬세한 붓터치로 그려낸 아름다운 수목과 한낮의 자연광을 받은 조지아풍 저택과 어딘가 우울해 보이지만 여전히 그 사랑스러움을 숨기지 못하고 있는 신부의 모습은 픽맨의 여타 작품들과는 풍기는 오라가 사뭇 다릅니다.</p>
+
+    <footer class="catalog-footer">
+      <span>ARKHAM, MASSACHUSETTS</span>
+      <span>MOLY GALLERY</span>
+    </footer>
+  </article>
+</body>
+</html>
