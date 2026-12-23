@@ -619,6 +619,693 @@
         grid-template-columns: minmax(0, 1fr);
       }
     }
+  
+    /* === Clean Collapsible Chapter TOC === */
+    .sidebar-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 8px 10px;
+      gap: 6px;
+    }
+
+    .toc-ctrl-btn {
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .toc-ctrl-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .toc-group {
+      margin-bottom: 4px;
+      border-radius: 7px;
+    }
+
+    .toc-group-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 700;
+      font-size: 0.87rem;
+      color: var(--accent);
+      line-height: 1.35;
+      transition: background 0.12s;
+    }
+
+    .toc-group-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .toc-group-summary:hover {
+      background: var(--accent-soft);
+    }
+
+    .toc-chevron {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
+      width: 12px;
+      text-align: center;
+    }
+
+    .toc-group[open] > .toc-group-summary .toc-chevron {
+      transform: rotate(90deg);
+      color: var(--accent);
+    }
+
+    .toc-chapter-link {
+      color: inherit;
+      text-decoration: none;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toc-chapter-link:hover {
+      text-decoration: underline;
+    }
+
+    .toc-sublist {
+      padding: 2px 0 6px 14px;
+      border-left: 1px solid var(--border);
+      margin-left: 13px;
+    }
+
+    .toc-item.toc-sub {
+      padding: 4px 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 1px;
+    }
+
+    /* === Compact GM Tips & Drawer === */
+    :root {
+      --gm-bg: #fff9e6;
+      --gm-border: #d9a036;
+      --gm-pill-bg: rgba(217, 160, 54, 0.14);
+      --gm-pill-text: #8a5a00;
+      --gm-pill-hover: #c78b1e;
+    }
+
+    html[data-theme="dark"] {
+      --gm-bg: #272216;
+      --gm-border: #c9922e;
+      --gm-pill-bg: rgba(212, 164, 76, 0.18);
+      --gm-pill-text: #f3c669;
+      --gm-pill-hover: #e5b24c;
+    }
+
+    html[data-theme="light"] {
+      --gm-bg: #fffbeb;
+      --gm-border: #d97706;
+      --gm-pill-bg: rgba(217, 119, 6, 0.11);
+      --gm-pill-text: #92400e;
+      --gm-pill-hover: #b45309;
+    }
+
+    .tb-gm {
+      border-color: var(--gm-border);
+      color: var(--gm-pill-text);
+      background: var(--gm-pill-bg);
+    }
+
+    .tb-gm:hover,
+    .tb-gm.active {
+      background: var(--gm-border);
+      color: #fff;
+      border-color: var(--gm-border);
+    }
+
+    .gm-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      margin-left: 8px;
+      border-radius: 999px;
+      border: 1px solid var(--gm-border);
+      background: var(--gm-pill-bg);
+      color: var(--gm-pill-text);
+      font-family: "Pretendard", "Noto Sans KR", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.45;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.15s ease;
+    }
+
+    .gm-link:hover {
+      background: var(--gm-pill-hover);
+      color: #fff;
+      border-color: var(--gm-pill-hover);
+    }
+
+    .gm-link[aria-expanded="true"] {
+      background: var(--gm-border);
+      color: #fff;
+    }
+
+    .gm-link .gm-caret {
+      font-size: 0.66rem;
+      transition: transform 0.16s ease;
+    }
+
+    .gm-link[aria-expanded="true"] .gm-caret {
+      transform: rotate(90deg);
+    }
+
+    .gm-memo {
+      display: none;
+      margin: 8px 0 16px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      background: var(--gm-bg);
+      border: 1px solid var(--gm-border);
+      border-left: 4px solid var(--gm-border);
+      box-shadow: var(--shadow);
+      font-size: 0.89rem;
+      line-height: 1.65;
+    }
+
+    .gm-memo.open {
+      display: block;
+    }
+
+    .gm-memo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed var(--gm-border);
+    }
+
+    .gm-memo-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--gm-pill-text);
+    }
+
+    .gm-memo-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .gm-memo-close:hover {
+      background: var(--gm-pill-bg);
+      color: var(--text);
+    }
+
+    .gm-memo-body ul {
+      margin: 4px 0 0;
+      padding-left: 1.3em;
+    }
+
+    .gm-memo-body li {
+      margin-bottom: 4px;
+    }
+
+    .gm-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      z-index: 240;
+      display: none;
+    }
+
+    .gm-drawer-backdrop.open {
+      display: block;
+    }
+
+    .gm-drawer {
+      position: fixed;
+      top: 0;
+      right: -460px;
+      width: min(440px, 92vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 2px solid var(--gm-border);
+      box-shadow: -6px 0 24px rgba(0, 0, 0, 0.28);
+      z-index: 250;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.22s ease;
+    }
+
+    .gm-drawer.open {
+      right: 0;
+    }
+
+    .gm-drawer-head {
+      padding: 13px 16px;
+      background: var(--gm-bg);
+      border-bottom: 1px solid var(--gm-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gm-drawer-head h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--gm-pill-text);
+      font-family: inherit;
+    }
+
+    .gm-drawer-body {
+      padding: 14px 16px 36px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .gm-drawer-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gm-border);
+      border-radius: 7px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .gm-drawer-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .gm-drawer-card-title {
+      font-weight: 700;
+      color: var(--gm-pill-text);
+    }
+
+    .gm-jump-btn {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .gm-jump-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+  
+    /* === Original English Lookup & Search Enhancements === */
+    .tr-toolbar {
+      opacity: 0.72 !important;
+    }
+
+    .tr-block:hover .tr-toolbar,
+    .tr-block.open .tr-toolbar,
+    .tr-block.has-warning .tr-toolbar {
+      opacity: 1 !important;
+    }
+
+    .search-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .search-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 4px;
+      white-space: nowrap;
+    }
+
+    .search-nav-btn {
+      padding: 4px 7px;
+      font-size: 0.72rem;
+    }
+
+    .tb-en {
+      border-color: var(--en-border);
+      background: var(--en-bg);
+      color: var(--text);
+    }
+
+    .tb-en:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tr-block.search-current {
+      outline: 2.5px solid var(--accent) !important;
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .en-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 260;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .en-modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .en-modal {
+      width: min(820px, 95vw);
+      max-height: 85vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 12px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .en-modal-head {
+      padding: 13px 18px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .en-modal-head h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--accent);
+      font-family: inherit;
+    }
+
+    .en-modal-search {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .en-modal-search input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .en-modal-search input:focus {
+      outline: 2px solid var(--gold);
+      border-color: transparent;
+    }
+
+    .en-lookup-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .en-modal-results {
+      padding: 12px 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .en-result-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--en-border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: border-color 0.14s, transform 0.12s;
+    }
+
+    .en-result-card:hover {
+      border-left-color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .en-result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .en-result-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--accent);
+    }
+
+    .en-result-badge {
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--en-bg);
+      border: 1px solid var(--en-border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .en-result-snippet {
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .en-result-snippet mark {
+      background: rgba(250, 204, 21, 0.45);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+  
+    /* === Location Scene Descriptions (장소 묘사) === */
+    :root {
+      --scene-bg: #f3effa;
+      --scene-border: #6d4c9c;
+      --scene-pill-bg: rgba(109, 76, 156, 0.12);
+      --scene-pill-text: #553582;
+      --scene-pill-hover: #6d4c9c;
+    }
+
+    html[data-theme="dark"] {
+      --scene-bg: #221d2b;
+      --scene-border: #9a7bc8;
+      --scene-pill-bg: rgba(154, 123, 200, 0.18);
+      --scene-pill-text: #d3b8ff;
+      --scene-pill-hover: #8d6bc0;
+    }
+
+    html[data-theme="light"] {
+      --scene-bg: #f6f3fc;
+      --scene-border: #7c3aed;
+      --scene-pill-bg: rgba(124, 58, 237, 0.10);
+      --scene-pill-text: #5b21b6;
+      --scene-pill-hover: #6d28d9;
+    }
+
+    .tb-scene {
+      border-color: var(--scene-border);
+      color: var(--scene-pill-text);
+      background: var(--scene-pill-bg);
+    }
+
+    .tb-scene:hover,
+    .tb-scene.active {
+      background: var(--scene-border);
+      color: #fff;
+      border-color: var(--scene-border);
+    }
+
+    .scene-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      margin-left: 8px;
+      border-radius: 999px;
+      border: 1px solid var(--scene-border);
+      background: var(--scene-pill-bg);
+      color: var(--scene-pill-text);
+      font-family: "Pretendard", "Noto Sans KR", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.45;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.15s ease;
+    }
+
+    .scene-link:hover {
+      background: var(--scene-pill-hover);
+      color: #fff;
+      border-color: var(--scene-pill-hover);
+    }
+
+    .scene-link[aria-expanded="true"] {
+      background: var(--scene-border);
+      color: #fff;
+    }
+
+    .scene-link .scene-caret {
+      font-size: 0.66rem;
+      transition: transform 0.16s ease;
+    }
+
+    .scene-link[aria-expanded="true"] .scene-caret {
+      transform: rotate(90deg);
+    }
+
+    .scene-box {
+      display: none;
+      margin: 8px 0 16px;
+      padding: 13px 16px;
+      border-radius: 8px;
+      background: var(--scene-bg);
+      border: 1px solid var(--scene-border);
+      border-left: 4px solid var(--scene-border);
+      box-shadow: var(--shadow);
+      font-size: 0.92rem;
+      line-height: 1.75;
+    }
+
+    .scene-box.open {
+      display: block;
+    }
+
+    .scene-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed var(--scene-border);
+    }
+
+    .scene-box-title {
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--scene-pill-text);
+      font-family: "Pretendard", "Noto Sans KR", sans-serif;
+    }
+
+    .scene-box-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .scene-mini-btn {
+      background: var(--surface);
+      border: 1px solid var(--scene-border);
+      color: var(--scene-pill-text);
+      cursor: pointer;
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .scene-mini-btn:hover {
+      background: var(--scene-border);
+      color: #fff;
+    }
+
+    .scene-box-body {
+      font-family: "Noto Serif KR", "Batang", Georgia, serif;
+      color: var(--text);
+    }
+
+    .scene-drawer {
+      border-left-color: var(--scene-border);
+    }
+
+    .scene-drawer-head {
+      background: var(--scene-bg);
+      border-bottom-color: var(--scene-border);
+    }
+
+    .scene-drawer-head h3 {
+      color: var(--scene-pill-text);
+    }
+
+    .scene-drawer-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--scene-border);
+      border-radius: 7px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+
+    .scene-drawer-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .scene-drawer-card-title {
+      font-weight: 700;
+      color: var(--scene-pill-text);
+    }
+
+    .scene-drawer-card-text {
+      font-family: "Noto Serif KR", "Batang", Georgia, serif;
+    }
+
   </style>
 </head>
 
@@ -629,11 +1316,19 @@
     <button type="button" class="tb-btn" onclick="document.body.classList.toggle('toc-hidden')" title="목차 토글">☰
       목차</button>
     <div class="topbar-title">Phandelver and Below_ The Shattered Obelisk (1)</div>
-    <input type="search" id="searchInput" class="search-box" placeholder="본문 검색 (/)..." oninput="runSearch(this.value)">
+    <div class="search-group">
+      <input type="search" id="searchInput" class="search-box" placeholder="본문·원문 검색 (/)..." oninput="runSearch(this.value)">
+      <span id="searchCount" class="search-count" hidden>0/0</span>
+      <button type="button" id="searchPrevBtn" class="tb-btn search-nav-btn" onclick="stepSearchHit(-1)" title="이전 검색 결과 (Shift+Enter)" hidden>▲</button>
+      <button type="button" id="searchNextBtn" class="tb-btn search-nav-btn" onclick="stepSearchHit(1)" title="다음 검색 결과 (Enter)" hidden>▼</button>
+    </div>
+    <button type="button" id="enLookupBtn" class="tb-btn tb-en" onclick="openEnLookupModal()" title="영어 원문 빠른 검색 및 바로가기">📖 원문 찾기</button>
     <button type="button" id="layoutBtn" class="tb-btn" onclick="toggleLayout()" title="인라인 / 좌우 비교 전환">좌우 비교</button>
     <button type="button" id="allEnBtn" class="tb-btn" onclick="toggleAllSources()" title="전체 영어 원문 열기/닫기 (E)">전체
       원문</button>
     <button type="button" class="tb-btn tb-warn" onclick="jumpNextWarning()" title="검토 필요 블록으로 이동">검토 필요 (5)</button>
+    <button type="button" id="gmDrawerBtn" class="tb-btn tb-gm" onclick="toggleGmDrawer()" title="챕터별 GM 도움말 모음 보기">💡 GM 도움말</button>
+    <button type="button" id="sceneDrawerBtn" class="tb-btn tb-scene" onclick="toggleSceneDrawer()" title="주요 장소 낭독용 묘사 모음">📜 장소 묘사</button>
     <button type="button" class="tb-btn" onclick="openGlossaryModal()" title="고유명사 사전 보기">용어집 (144)</button>
     <button type="button" class="tb-btn" onclick="adjustFont(-1)" title="글자 작게">A-</button>
     <button type="button" class="tb-btn" onclick="adjustFont(1)" title="글자 크게">A+</button>
@@ -641,270 +1336,195 @@
   </header>
 
   <div class="layout">
-    <nav class="sidebar" id="tocSidebar">
-      <div class="sidebar-header">목차 (Table of Contents)</div>
-      <a class="toc-item toc-l1" href="#sec-1">판달린(Phandalin)에 오신 것을 환영합니다</a>
-      <a class="toc-item toc-l2" href="#sec-2">지하의 위협</a>
-      <a class="toc-item toc-l2" href="#sec-3">이 책에 대하여</a>
-      <a class="toc-item toc-l2" href="#sec-4">모험 요약</a>
-      <a class="toc-item toc-l3" href="#sec-5">판델버의 잃어버린 광산(Lost Mine of Phandelver)</a>
-      <a class="toc-item toc-l3" href="#sec-10">오벨리스크</a>
-      <a class="toc-item toc-l2" href="#sec-15">모험 진행하기</a>
-      <a class="toc-item toc-l3" href="#sec-16">지도 사용하기</a>
-      <a class="toc-item toc-l3" href="#sec-19">비치명적 해결책</a>
-      <a class="toc-item toc-l3" href="#sec-20">스토리 트래커 사용하기</a>
-      <a class="toc-item toc-l3" href="#sec-21">잊혀진 왕국(The Forgotten Realms)</a>
-      <a class="toc-item toc-l2" href="#sec-22">캐릭터 생성</a>
-      <a class="toc-item toc-l3" href="#sec-23">캐릭터 배경</a>
-      <a class="toc-item toc-l2" href="#sec-25">모험의 계기</a>
-      <a class="toc-item toc-l3" href="#sec-26">모험 시작하기</a>
-      <a class="toc-item toc-l2" href="#sec-27">먼 영역(Far Realm)의 영향</a>
-      <a class="toc-item toc-l3" href="#sec-28">판달린(Phandalin)의 변모</a>
-      <a class="toc-item toc-l3" href="#sec-29">캐릭터 변이</a>
-      <a class="toc-item toc-l1" href="#sec-32">제1장: 위험한 여정</a>
-      <a class="toc-item toc-l2" href="#sec-33">이 챕터 진행하기</a>
-      <a class="toc-item toc-l3" href="#sec-34">캐릭터 레벨업</a>
-      <a class="toc-item toc-l2" href="#sec-35">판달린으로 가는 길</a>
-      <a class="toc-item toc-l3" href="#sec-36">수레 몰기</a>
-      <a class="toc-item toc-l3" href="#sec-37">고블린의 매복</a>
-      <a class="toc-item toc-l3" href="#sec-39">크래그모들이 알고 있는 것</a>
-      <a class="toc-item toc-l3" href="#sec-40">고블린의 흔적</a>
-      <a class="toc-item toc-l2" href="#sec-43">크래그모 은신처(Cragmaw Hideout)</a>
-      <a class="toc-item toc-l3" href="#sec-44">일반적인 특징</a>
-      <a class="toc-item toc-l3" href="#sec-51">크래그모 은신처 위치</a>
-      <a class="toc-item toc-l3" href="#sec-60">다음 단계는 무엇인가요?</a>
-      <a class="toc-item toc-l1" href="#sec-61">제2장: 판달린의 문제</a>
-      <a class="toc-item toc-l2" href="#sec-62">이 챕터 진행하기</a>
-      <a class="toc-item toc-l3" href="#sec-63">캐릭터 성장</a>
-      <a class="toc-item toc-l2" href="#sec-64">판달린(Phandalin)에 오신 것을 환영합니다</a>
-      <a class="toc-item toc-l2" href="#sec-65">판달린에서의 조우들</a>
-      <a class="toc-item toc-l3" href="#sec-66">레드브랜드 무법자들이 나타납니다</a>
-      <a class="toc-item toc-l3" href="#sec-67">크래그모 성 찾기</a>
-      <a class="toc-item toc-l3" href="#sec-68">기이한 고블린들</a>
-      <a class="toc-item toc-l3" href="#sec-69">주요 NPC</a>
-      <a class="toc-item toc-l2" href="#sec-71">마을 설명</a>
-      <a class="toc-item toc-l3" href="#sec-72">스톤힐 여관(Stonehill Inn)</a>
-      <a class="toc-item toc-l3" href="#sec-74">바르텐의 식료품점(Barthen&#x27;s Provisions)</a>
-      <a class="toc-item toc-l3" href="#sec-77">에더마스 과수원</a>
-      <a class="toc-item toc-l3" href="#sec-80">라이온쉴드 코스터</a>
-      <a class="toc-item toc-l3" href="#sec-82">판달린 광부들의 교환소</a>
-      <a class="toc-item toc-l3" href="#sec-84">알더리프 농장</a>
-      <a class="toc-item toc-l3" href="#sec-87">행운의 신전</a>
-      <a class="toc-item toc-l3" href="#sec-89">잠자는 거인</a>
-      <a class="toc-item toc-l3" href="#sec-90">마을 관리인 회관</a>
-      <a class="toc-item toc-l3" href="#sec-94">트레센다르 저택(Tresendar Manor)</a>
-      <a class="toc-item toc-l2" href="#sec-95">레드브랜드 건달들</a>
-      <a class="toc-item toc-l3" href="#sec-96">전개</a>
-      <a class="toc-item toc-l2" href="#sec-97">레드브랜드의 은신처</a>
-      <a class="toc-item toc-l3" href="#sec-98">일반적인 특징</a>
-      <a class="toc-item toc-l3" href="#sec-103">레드브랜드들이 알고 있는 것</a>
-      <a class="toc-item toc-l3" href="#sec-104">레드브랜드 은신처 위치</a>
-      <a class="toc-item toc-l2" href="#sec-117">다음은 무엇인가요?</a>
-      <a class="toc-item toc-l1" href="#sec-118">챕터 3: 거미의 거미줄</a>
-      <a class="toc-item toc-l2" href="#sec-119">지금까지의 이야기</a>
-      <a class="toc-item toc-l2" href="#sec-120">이 챕터 진행하기</a>
-      <a class="toc-item toc-l3" href="#sec-121">캐릭터 성장</a>
-      <a class="toc-item toc-l3" href="#sec-122">지형 지도 사용하기</a>
-      <a class="toc-item toc-l3" href="#sec-124">야생 조우</a>
-      <a class="toc-item toc-l2" href="#sec-129">코니베리와 아가타의 은신처</a>
-      <a class="toc-item toc-l3" href="#sec-130">밴시(Banshee) 대처하기</a>
-      <a class="toc-item toc-l3" href="#sec-131">가라엘 자매의 임무</a>
-      <a class="toc-item toc-l2" href="#sec-132">오래된 올빼미 우물(Old Owl Well)</a>
-      <a class="toc-item toc-l3" href="#sec-133">보물</a>
-      <a class="toc-item toc-l3" href="#sec-134">다란 에더마스의 의뢰</a>
-      <a class="toc-item toc-l2" href="#sec-135">선더트리(Thundertree)의 폐허</a>
-      <a class="toc-item toc-l3" href="#sec-136">일반적인 특징</a>
-      <a class="toc-item toc-l3" href="#sec-139">유적지 위치</a>
-      <a class="toc-item toc-l2" href="#sec-153">와이번 바위산(Wyvern Tor)</a>
-      <a class="toc-item toc-l3" href="#sec-154">약탈자 캠프</a>
-      <a class="toc-item toc-l2" href="#sec-156">크래그모 성(Cragmaw Castle)</a>
-      <a class="toc-item toc-l3" href="#sec-157">일반적 특징</a>
-      <a class="toc-item toc-l3" href="#sec-163">크래그모 성(Cragmaw Castle) 위치</a>
-      <a class="toc-item toc-l2" href="#sec-178">다음은 무엇인가요?</a>
-      <a class="toc-item toc-l1" href="#sec-179">챕터 4: 파도 메아리 동굴(Wave Echo Cave)</a>
-      <a class="toc-item toc-l2" href="#sec-180">이 장 진행하기</a>
-      <a class="toc-item toc-l3" href="#sec-181">캐릭터 성장</a>
-      <a class="toc-item toc-l2" href="#sec-182">파도 메아리 동굴(Wave Echo Cave)</a>
-      <a class="toc-item toc-l3" href="#sec-183">배회하는 괴물들</a>
-      <a class="toc-item toc-l3" href="#sec-185">파도 메아리 동굴(Wave Echo Cave)의 특징</a>
-      <a class="toc-item toc-l3" href="#sec-192">동굴 위치</a>
-      <a class="toc-item toc-l2" href="#sec-213">다음은 무엇인가요?</a>
-      <a class="toc-item toc-l1" href="#sec-214">제5장: 위험의 길</a>
-      <a class="toc-item toc-l2" href="#sec-215">이 장 진행하기</a>
-      <a class="toc-item toc-l3" href="#sec-216">캐릭터 성장</a>
-      <a class="toc-item toc-l3" href="#sec-217">고블린들의 이야기</a>
-      <a class="toc-item toc-l2" href="#sec-218">마을 지도자의 곤경</a>
-      <a class="toc-item toc-l3" href="#sec-219">범죄와 혼란</a>
-      <a class="toc-item toc-l3" href="#sec-223">학술적 도움</a>
-      <a class="toc-item toc-l2" href="#sec-226">도난당한 파편들</a>
-      <a class="toc-item toc-l3" href="#sec-227">바르텐의 우물</a>
-      <a class="toc-item toc-l3" href="#sec-231">광부들의 교환소</a>
-      <a class="toc-item toc-l3" href="#sec-235">행운의 신전</a>
-      <a class="toc-item toc-l3" href="#sec-238">슬리핑 자이언트(Sleeping Giant)</a>
-      <a class="toc-item toc-l2" href="#sec-243">조르줄라의 안식처(Zorzula&#x27;s Rest)</a>
-      <a class="toc-item toc-l3" href="#sec-244">전초기지 접근</a>
-      <a class="toc-item toc-l3" href="#sec-245">조르줄라의 안식처(Zorzula&#x27;s Rest)의 특징</a>
-      <a class="toc-item toc-l3" href="#sec-250">조르줄라의 안식처 위치</a>
-      <a class="toc-item toc-l2" href="#sec-270">인디고 성소(Indigo Sanctum)</a>
-      <a class="toc-item toc-l3" href="#sec-271">성소 진입</a>
-      <a class="toc-item toc-l3" href="#sec-273">성소의 대결</a>
-      <a class="toc-item toc-l2" href="#sec-275">다음 단계는 무엇인가요?</a>
-      <a class="toc-item toc-l1" href="#sec-276">제6장: 부서진 오벨리스크</a>
-      <a class="toc-item toc-l2" href="#sec-277">사악한 진실</a>
-      <a class="toc-item toc-l3" href="#sec-278">의식</a>
-      <a class="toc-item toc-l3" href="#sec-279">지도로부터</a>
-      <a class="toc-item toc-l3" href="#sec-280">납치된 마을 사람들</a>
-      <a class="toc-item toc-l3" href="#sec-283">오벨리스크 조각들</a>
-      <a class="toc-item toc-l2" href="#sec-284">이 챕터 진행하기</a>
-      <a class="toc-item toc-l3" href="#sec-285">캐릭터 성장</a>
-      <a class="toc-item toc-l2" href="#sec-286">판달린(Phandalin)으로의 귀환</a>
-      <a class="toc-item toc-l3" href="#sec-287">판달린 임무</a>
-      <a class="toc-item toc-l2" href="#sec-291">탈훈데레스(Talhundereth)</a>
-      <a class="toc-item toc-l3" href="#sec-292">오벨리스크의 컬트</a>
-      <a class="toc-item toc-l3" href="#sec-293">사원 특징</a>
-      <a class="toc-item toc-l3" href="#sec-298">탈훈데레스(Talhundereth) 지역</a>
-      <a class="toc-item toc-l2" href="#sec-320">탈훈드의 지하 묘지(Crypt of the Talhund)</a>
-      <a class="toc-item toc-l3" href="#sec-321">탈훈드의 지하 묘지 특징</a>
-      <a class="toc-item toc-l2" href="#sec-330">두마토인의 축복</a>
-      <a class="toc-item toc-l3" href="#sec-331">탈훈드의 지하 묘지 위치</a>
-      <a class="toc-item toc-l1" href="#sec-351">교수대 교차로(Gibbet Crossing)</a>
-      <a class="toc-item toc-l3" href="#sec-352">교수대 교차로(Gibbet Crossing)의 특징</a>
-      <a class="toc-item toc-l3" href="#sec-356">교수대 교차로(Gibbet Crossing) 위치</a>
-      <a class="toc-item toc-l1" href="#sec-382">다음은 무엇인가요?</a>
-      <a class="toc-item toc-l1" href="#sec-383">제7장: 현실의 균열</a>
-      <a class="toc-item toc-l2" href="#sec-384">이 챕터 진행하기</a>
-      <a class="toc-item toc-l3" href="#sec-385">캐릭터 성장</a>
-      <a class="toc-item toc-l2" href="#sec-386">판달린 위의 그림자</a>
-      <a class="toc-item toc-l3" href="#sec-387">감염된 마을 사람들</a>
-      <a class="toc-item toc-l2" href="#sec-389">심연을 가로지르는 여정</a>
-      <a class="toc-item toc-l3" href="#sec-390">아이언퀼의 흔적</a>
-      <a class="toc-item toc-l3" href="#sec-391">터널 특징</a>
-      <a class="toc-item toc-l3" href="#sec-395">터널 통과하기</a>
-      <a class="toc-item toc-l3" href="#sec-398">여정 장소</a>
-      <a class="toc-item toc-l2" href="#sec-409">일리시노크(Illithinoch)</a>
-      <a class="toc-item toc-l3" href="#sec-410">마인드 플레이어 광신도들</a>
-      <a class="toc-item toc-l3" href="#sec-413">일리시노크의 특징</a>
-      <a class="toc-item toc-l3" href="#sec-421">일리시노크(Illithinoch)의 장소들</a>
-      <a class="toc-item toc-l2" href="#sec-439">먼 영역의 균열</a>
-      <a class="toc-item toc-l3" href="#sec-440">먼 영역 노출</a>
-      <a class="toc-item toc-l3" href="#sec-441">먼 영역 균열의 특징</a>
-      <a class="toc-item toc-l3" href="#sec-448">먹이 도랑 위치</a>
-      <a class="toc-item toc-l3" href="#sec-453">스폰 홀로우(Spawn Hollow) 지역</a>
-      <a class="toc-item toc-l3" href="#sec-458">눈의 미궁 위치</a>
-      <a class="toc-item toc-l2" href="#sec-466">다음은 무엇인가요?</a>
-      <a class="toc-item toc-l1" href="#sec-467">제8장: 빛 없는 별 너머로</a>
-      <a class="toc-item toc-l2" href="#sec-468">이 챕터 진행하기</a>
-      <a class="toc-item toc-l3" href="#sec-469">먼 영역(Far Realm)에서</a>
-      <a class="toc-item toc-l3" href="#sec-470">캐릭터 성장</a>
-      <a class="toc-item toc-l2" href="#sec-471">판달린(Phandalin)에 재앙이 닥치다</a>
-      <a class="toc-item toc-l3" href="#sec-472">터널을 통과하며</a>
-      <a class="toc-item toc-l3" href="#sec-473">서서히 진행되는 변화</a>
-      <a class="toc-item toc-l2" href="#sec-474">소금물 미궁(The Briny Maze)</a>
-      <a class="toc-item toc-l3" href="#sec-475">미궁의 침입자들</a>
-      <a class="toc-item toc-l3" href="#sec-476">소금물 미궁(Briny Maze)의 특징</a>
-      <a class="toc-item toc-l3" href="#sec-485">소금물 미궁(Briny Maze)의 장소들</a>
-      <a class="toc-item toc-l2" href="#sec-496">자기중심적 정신의 축복</a>
-      <a class="toc-item toc-l1" href="#sec-510">끝없는 공허</a>
-      <a class="toc-item toc-l3" href="#sec-511">끝없는 공허의 특징</a>
-      <a class="toc-item toc-l3" href="#sec-518">결절 이동하기</a>
-      <a class="toc-item toc-l3" href="#sec-520">수정 구체(Crystal Dome)</a>
-      <a class="toc-item toc-l3" href="#sec-521">빈 다리(Empty Bridge)</a>
-      <a class="toc-item toc-l3" href="#sec-522">의심의 늪 (Mire of Doubt)</a>
-      <a class="toc-item toc-l3" href="#sec-526">회충(The Nematode)</a>
-      <a class="toc-item toc-l3" href="#sec-531">차폐성 미아즈마 (Occluding Miasma)</a>
-      <a class="toc-item toc-l3" href="#sec-532">쓰러진 조각상</a>
-      <a class="toc-item toc-l3" href="#sec-533">울부짖는 전장(Wailing Battlefield)</a>
-      <a class="toc-item toc-l3" href="#sec-536">일바쉬의 아니마(Ilvaash&#x27;s Anima)</a>
-      <a class="toc-item toc-l1" href="#sec-542">일바쉬의 굴절(Ilvaash&#x27;s Refraction)</a>
-      <a class="toc-item toc-l1" href="#sec-543">마무리</a>
-      <a class="toc-item toc-l3" href="#sec-544">판달린(Phandalin)으로의 귀환</a>
-      <a class="toc-item toc-l3" href="#sec-545">만약 실패한다면?</a>
-      <a class="toc-item toc-l1" href="#sec-546">에필로그</a>
-      <a class="toc-item toc-l3" href="#sec-547">선충(Nematode)의 습격</a>
-      <a class="toc-item toc-l3" href="#sec-548">먼 영역 탐험가들</a>
-      <a class="toc-item toc-l3" href="#sec-550">광휘의 성채를 지나서</a>
-      <a class="toc-item toc-l1" href="#sec-551">네더릴의 오벨리스크</a>
-      <a class="toc-item toc-l3" href="#sec-552">추가 참고 자료</a>
-      <a class="toc-item toc-l1" href="#sec-553">부록 A: 생물 도감</a>
-      <a class="toc-item toc-l2" href="#sec-554">변이 광신도(Aberrant Zealot)</a>
-      <a class="toc-item toc-l2" href="#sec-555">변칙 광신도(Aberrant Zealot)</a>
-      <a class="toc-item toc-l1" href="#sec-559">변칙적인 광신도(촉수 달린)</a>
-      <a class="toc-item toc-l1" href="#sec-563">두뇌 파괴자</a>
-      <a class="toc-item toc-l2" href="#sec-564">브레인 브레이커(Brain Breaker)</a>
-      <a class="toc-item toc-l1" href="#sec-568">클로커 돌연변이</a>
-      <a class="toc-item toc-l2" href="#sec-569">클로커 변이(Cloaker Mutate)</a>
-      <a class="toc-item toc-l3" href="#sec-570">변이(Mutates)</a>
-      <a class="toc-item toc-l1" href="#sec-574">드워프 해골</a>
-      <a class="toc-item toc-l1" href="#sec-577">대뇌 피질 군집</a>
-      <a class="toc-item toc-l2" href="#sec-578">대뇌 피질 군집 (Encephalon Cluster)</a>
-      <a class="toc-item toc-l3" href="#sec-579">대뇌체(Encephalons)</a>
-      <a class="toc-item toc-l1" href="#sec-583">엔세팔론 젬뮬(Encephalon Gemmule)</a>
-      <a class="toc-item toc-l2" href="#sec-584">엔세팔론 게뮬(Encephalon Gemmule)</a>
-      <a class="toc-item toc-l3" href="#sec-585">엔세팔론(Encephalons)</a>
-      <a class="toc-item toc-l1" href="#sec-589">야수화된 재의 망령(Feral Ashenwight)</a>
-      <a class="toc-item toc-l2" href="#sec-590">야수형 재(Ashenwight)</a>
-      <a class="toc-item toc-l3" href="#sec-591">재(灰)의 망령(Ashenwights)</a>
-      <a class="toc-item toc-l1" href="#sec-594">악마적인 드릴</a>
-      <a class="toc-item toc-l2" href="#sec-595">악마의 드릴(Fiendish Auger)</a>
-      <a class="toc-item toc-l1" href="#sec-599">살점 융합</a>
-      <a class="toc-item toc-l2" href="#sec-600">살점 융합체 (Flesh Meld)</a>
-      <a class="toc-item toc-l1" href="#sec-604">고블린 보스 궁수</a>
-      <a class="toc-item toc-l1" href="#sec-608">고블린 사이킥 브롤러</a>
-      <a class="toc-item toc-l2" href="#sec-609">고블린 정신 격투가(Goblin Psi Brawler)</a>
-      <a class="toc-item toc-l3" href="#sec-610">정신 고블린(Psionic Goblins)</a>
-      <a class="toc-item toc-l1" href="#sec-614">고블린 사이킥 사령관</a>
-      <a class="toc-item toc-l2" href="#sec-615">고블린 정신 지휘관</a>
-      <a class="toc-item toc-l3" href="#sec-616">정신 고블린(Psionic Goblins)</a>
-      <a class="toc-item toc-l1" href="#sec-621">그렐 정신술사(Grell Psychic)</a>
-      <a class="toc-item toc-l1" href="#sec-624">인간형 돌연변이</a>
-      <a class="toc-item toc-l2" href="#sec-625">인간형 변이체(Humanoid Mutate)</a>
-      <a class="toc-item toc-l3" href="#sec-626">돌연변이(Mutates)</a>
-      <a class="toc-item toc-l1" href="#sec-630">이아르노 &quot;유리지팡이(Iarno &quot;Glasstaff&quot; Albrek)</a>
-      <a class="toc-item toc-l2" href="#sec-631">이아르노 &quot;유리지팡이(Iarno &quot;Glasstaff&quot; Albrek)&quot;</a>
-      <a class="toc-item toc-l1" href="#sec-635">감염된 고대 두뇌</a>
-      <a class="toc-item toc-l2" href="#sec-636">감염된 장로 두뇌(Infected Elder Brain)</a>
-      <a class="toc-item toc-l1" href="#sec-640">감염된 마을 주민</a>
-      <a class="toc-item toc-l3" href="#sec-642">행동</a>
-      <a class="toc-item toc-l1" href="#sec-643">지성 함정</a>
-      <a class="toc-item toc-l2" href="#sec-644">지성 올가미(Intellect Snare)</a>
-      <a class="toc-item toc-l1" href="#sec-648">로와르니젤(Lowarnizel)</a>
-      <a class="toc-item toc-l2" href="#sec-649">로와르니젤(Lowarnizel)</a>
-      <a class="toc-item toc-l1" href="#sec-653">마인드 플레이어의 예지자(Mind Flayer Clairvoyant)</a>
-      <a class="toc-item toc-l2" href="#sec-654">마인드 플레이어 예지자</a>
-      <a class="toc-item toc-l3" href="#sec-655">마인드 플레이어(Mind Flayers)</a>
-      <a class="toc-item toc-l1" href="#sec-659">마인드 플레이어 노틱</a>
-      <a class="toc-item toc-l2" href="#sec-660">마인드 플레이어 노틱(Mind Flayer Nothic)</a>
-      <a class="toc-item toc-l1" href="#sec-663">마인드 플레이어 예언자</a>
-      <a class="toc-item toc-l2" href="#sec-664">마인드 플레이어 예언자(Mind Flayer Prophet)</a>
-      <a class="toc-item toc-l3" href="#sec-665">마인드 플레이어(Mind Flayers)</a>
-      <a class="toc-item toc-l1" href="#sec-668">네링크(Nellik)</a>
-      <a class="toc-item toc-l1" href="#sec-671">네즈나르 거미(Nezznar the Spider)</a>
-      <a class="toc-item toc-l2" href="#sec-672">네즈나르(Nezznar) 거미(the Spider)</a>
-      <a class="toc-item toc-l1" href="#sec-675">오큘롭(Oculorb)</a>
-      <a class="toc-item toc-l2" href="#sec-676">오큘롭(Oculorb)</a>
-      <a class="toc-item toc-l1" href="#sec-680">오슌도 더 알훈(Oshundo the Alhoon)</a>
-      <a class="toc-item toc-l2" href="#sec-681">오슌도 더 알훈(Oshundo the Alhoon)</a>
-      <a class="toc-item toc-l1" href="#sec-685">오티우그 변이</a>
-      <a class="toc-item toc-l2" href="#sec-686">오티우그 변이체(Otyugh Mutate)</a>
-      <a class="toc-item toc-l3" href="#sec-687">변이(Mutates)</a>
-      <a class="toc-item toc-l1" href="#sec-690">사이오닉 애쉬엔와이트</a>
-      <a class="toc-item toc-l2" href="#sec-691">사이오닉 애쉬나이트 (Psionic Ashenwight)</a>
-      <a class="toc-item toc-l3" href="#sec-692">재(灰)의 망령들</a>
-      <a class="toc-item toc-l1" href="#sec-695">정신계 덤블링 마운드</a>
-      <a class="toc-item toc-l1" href="#sec-698">쿤브락셀(Qunbraxel)</a>
-      <a class="toc-item toc-l2" href="#sec-699">쿤브락셀(Qunbraxel)</a>
-      <a class="toc-item toc-l1" href="#sec-702">레드브랜드 건달</a>
-      <a class="toc-item toc-l2" href="#sec-703">레드브랜드 루피안(Redbrand Ruffian)</a>
-      <a class="toc-item toc-l1" href="#sec-706">일바쉬의 굴절</a>
-      <a class="toc-item toc-l2" href="#sec-707">일바쉬의 굴절(Refraction of Ilvaash)</a>
-      <a class="toc-item toc-l1" href="#sec-711">선택받은 자 룩시티드(Ruxithid the Chosen)</a>
-      <a class="toc-item toc-l2" href="#sec-712">선택받은 자 룩시티드(Ruxithid the Chosen)</a>
-      <a class="toc-item toc-l1" href="#sec-716">실다르 홀윈터(Sildar Hallwinter)</a>
-      <a class="toc-item toc-l2" href="#sec-717">실다르 홀윈터(Sildar Hallwinter)</a>
-      <a class="toc-item toc-l1" href="#sec-721">부록 B: 마법 아이템</a>
-      <a class="toc-item toc-l1" href="#sec-739">스토리 추적기</a>
-      <a class="toc-item toc-l1" href="#sec-740">제작진</a>
-    </nav>
+    <nav class="sidebar" id="sidebar">
+  <div class="sidebar-head-row">
+    <div class="sidebar-header" style="margin:0;">목차 (Chapters)</div>
+    <button type="button" class="toc-ctrl-btn" id="tocExpandAllBtn" onclick="toggleAllTocGroups()">전체 펼치기</button>
+  </div>
+  <details class="toc-group">
+    <summary class="toc-group-summary">
+      <span class="toc-chevron">▸</span>
+      <a class="toc-chapter-link" href="#sec-1" onclick="event.stopPropagation()">서문: 판달린에 오신 것을 환영합니다</a>
+    </summary>
+    <div class="toc-sublist">
+      <a class="toc-item toc-sub" href="#sec-2">지하의 위협</a>
+      <a class="toc-item toc-sub" href="#sec-3">이 책에 대하여</a>
+      <a class="toc-item toc-sub" href="#sec-4">모험 요약</a>
+      <a class="toc-item toc-sub" href="#sec-15">모험 진행하기</a>
+      <a class="toc-item toc-sub" href="#sec-22">캐릭터 생성</a>
+      <a class="toc-item toc-sub" href="#sec-25">모험의 계기</a>
+      <a class="toc-item toc-sub" href="#sec-27">먼 영역(Far Realm)의 영향</a>
+    </div>
+  </details>
+  <details class="toc-group" open>
+    <summary class="toc-group-summary">
+      <span class="toc-chevron">▸</span>
+      <a class="toc-chapter-link" href="#sec-32" onclick="event.stopPropagation()">1장: 위험한 여정</a>
+    </summary>
+    <div class="toc-sublist">
+      <a class="toc-item toc-sub" href="#sec-33">이 챕터 진행하기</a>
+      <a class="toc-item toc-sub" href="#sec-35">판달린으로 가는 길</a>
+      <a class="toc-item toc-sub" href="#sec-43">크래그모 은신처 (Cragmaw Hideout)</a>
+    </div>
+  </details>
+  <details class="toc-group">
+    <summary class="toc-group-summary">
+      <span class="toc-chevron">▸</span>
+      <a class="toc-chapter-link" href="#sec-61" onclick="event.stopPropagation()">2장: 판달린의 문제</a>
+    </summary>
+    <div class="toc-sublist">
+      <a class="toc-item toc-sub" href="#sec-62">이 챕터 진행하기</a>
+      <a class="toc-item toc-sub" href="#sec-64">판달린에 오신 것을 환영합니다</a>
+      <a class="toc-item toc-sub" href="#sec-65">판달린에서의 조우들</a>
+      <a class="toc-item toc-sub" href="#sec-71">마을 설명</a>
+      <a class="toc-item toc-sub" href="#sec-95">레드브랜드 건달들</a>
+      <a class="toc-item toc-sub" href="#sec-97">레드브랜드의 은신처</a>
+      <a class="toc-item toc-sub" href="#sec-117">다음은 무엇인가요?</a>
+    </div>
+  </details>
+  <details class="toc-group">
+    <summary class="toc-group-summary">
+      <span class="toc-chevron">▸</span>
+      <a class="toc-chapter-link" href="#sec-118" onclick="event.stopPropagation()">3장: 거미의 거미줄</a>
+    </summary>
+    <div class="toc-sublist">
+      <a class="toc-item toc-sub" href="#sec-119">지금까지의 이야기</a>
+      <a class="toc-item toc-sub" href="#sec-120">이 챕터 진행하기</a>
+      <a class="toc-item toc-sub" href="#sec-129">코니베리와 아가타의 은신처</a>
+      <a class="toc-item toc-sub" href="#sec-132">오래된 올빼미 우물</a>
+      <a class="toc-item toc-sub" href="#sec-135">선더트리의 폐허</a>
+      <a class="toc-item toc-sub" href="#sec-153">와이번 바위산</a>
+      <a class="toc-item toc-sub" href="#sec-156">크래그모 성 (Cragmaw Castle)</a>
+      <a class="toc-item toc-sub" href="#sec-178">다음은 무엇인가요?</a>
+    </div>
+  </details>
+  <details class="toc-group">
+    <summary class="toc-group-summary">
+      <span class="toc-chevron">▸</span>
+      <a class="toc-chapter-link" href="#sec-179" onclick="event.stopPropagation()">4장: 파도 메아리 동굴</a>
+    </summary>
+    <div class="toc-sublist">
+      <a class="toc-item toc-sub" href="#sec-180">이 장 진행하기</a>
+      <a class="toc-item toc-sub" href="#sec-182">파도 메아리 동굴 (Wave Echo Cave)</a>
+      <a class="toc-item toc-sub" href="#sec-213">다음은 무엇인가요?</a>
+    </div>
+  </details>
+  <details class="toc-group">
+    <summary class="toc-group-summary">
+      <span class="toc-chevron">▸</span>
+      <a class="toc-chapter-link" href="#sec-214" onclick="event.stopPropagation()">5장: 위험의 길</a>
+    </summary>
+    <div class="toc-sublist">
+      <a class="toc-item toc-sub" href="#sec-215">이 장 진행하기</a>
+      <a class="toc-item toc-sub" href="#sec-218">마을 지도자의 곤경</a>
+      <a class="toc-item toc-sub" href="#sec-226">도난당한 파편들</a>
+      <a class="toc-item toc-sub" href="#sec-243">조르줄라의 안식처 (Zorzula's Rest)</a>
+      <a class="toc-item toc-sub" href="#sec-270">인디고 성소 (Indigo Sanctum)</a>
+      <a class="toc-item toc-sub" href="#sec-275">다음 단계는 무엇인가요?</a>
+    </div>
+  </details>
+  <details class="toc-group">
+    <summary class="toc-group-summary">
+      <span class="toc-chevron">▸</span>
+      <a class="toc-chapter-link" href="#sec-276" onclick="event.stopPropagation()">6장: 부서진 오벨리스크</a>
+    </summary>
+    <div class="toc-sublist">
+      <a class="toc-item toc-sub" href="#sec-277">사악한 진실</a>
+      <a class="toc-item toc-sub" href="#sec-284">이 챕터 진행하기</a>
+      <a class="toc-item toc-sub" href="#sec-286">판달린으로의 귀환</a>
+      <a class="toc-item toc-sub" href="#sec-291">탈훈데레스 (Talhundereth)</a>
+      <a class="toc-item toc-sub" href="#sec-320">탈훈드의 지하 묘지</a>
+      <a class="toc-item toc-sub" href="#sec-330">두마토인의 축복</a>
+      <a class="toc-item toc-sub" href="#sec-351">교수대 교차로 (Gibbet Crossing)</a>
+      <a class="toc-item toc-sub" href="#sec-382">다음은 무엇인가요?</a>
+    </div>
+  </details>
+  <details class="toc-group">
+    <summary class="toc-group-summary">
+      <span class="toc-chevron">▸</span>
+      <a class="toc-chapter-link" href="#sec-383" onclick="event.stopPropagation()">7장: 현실의 균열</a>
+    </summary>
+    <div class="toc-sublist">
+      <a class="toc-item toc-sub" href="#sec-384">이 챕터 진행하기</a>
+      <a class="toc-item toc-sub" href="#sec-386">판달린 위의 그림자</a>
+      <a class="toc-item toc-sub" href="#sec-389">심연을 가로지르는 여정</a>
+      <a class="toc-item toc-sub" href="#sec-409">일리시노크 (Illithinoch)</a>
+      <a class="toc-item toc-sub" href="#sec-439">먼 영역의 균열</a>
+      <a class="toc-item toc-sub" href="#sec-466">다음은 무엇인가요?</a>
+    </div>
+  </details>
+  <details class="toc-group">
+    <summary class="toc-group-summary">
+      <span class="toc-chevron">▸</span>
+      <a class="toc-chapter-link" href="#sec-467" onclick="event.stopPropagation()">8장: 빛 없는 별 너머로</a>
+    </summary>
+    <div class="toc-sublist">
+      <a class="toc-item toc-sub" href="#sec-468">이 챕터 진행하기</a>
+      <a class="toc-item toc-sub" href="#sec-471">판달린에 재앙이 닥치다</a>
+      <a class="toc-item toc-sub" href="#sec-474">소금물 미궁 (The Briny Maze)</a>
+      <a class="toc-item toc-sub" href="#sec-496">자기중심적 정신의 축복</a>
+      <a class="toc-item toc-sub" href="#sec-510">끝없는 공허 (The Endless Void)</a>
+      <a class="toc-item toc-sub" href="#sec-542">일바쉬의 굴절 (Ilvaash's Refraction)</a>
+      <a class="toc-item toc-sub" href="#sec-543">마무리</a>
+      <a class="toc-item toc-sub" href="#sec-546">에필로그</a>
+      <a class="toc-item toc-sub" href="#sec-551">네더릴의 오벨리스크</a>
+    </div>
+  </details>
+  <details class="toc-group">
+    <summary class="toc-group-summary">
+      <span class="toc-chevron">▸</span>
+      <a class="toc-chapter-link" href="#sec-553" onclick="event.stopPropagation()">부록 A: 생물 도감 (35)</a>
+    </summary>
+    <div class="toc-sublist">
+      <a class="toc-item toc-sub" href="#sec-554">변이 광신도(Aberrant Zealot)</a>
+      <a class="toc-item toc-sub" href="#sec-559">변칙적인 광신도(촉수 달린)</a>
+      <a class="toc-item toc-sub" href="#sec-563">두뇌 파괴자</a>
+      <a class="toc-item toc-sub" href="#sec-568">클로커 돌연변이</a>
+      <a class="toc-item toc-sub" href="#sec-574">드워프 해골</a>
+      <a class="toc-item toc-sub" href="#sec-577">대뇌 피질 군집</a>
+      <a class="toc-item toc-sub" href="#sec-583">엔세팔론 젬뮬(Encephalon Gemmule)</a>
+      <a class="toc-item toc-sub" href="#sec-589">야수화된 재의 망령(Feral Ashenwight)</a>
+      <a class="toc-item toc-sub" href="#sec-594">악마적인 드릴</a>
+      <a class="toc-item toc-sub" href="#sec-599">살점 융합</a>
+      <a class="toc-item toc-sub" href="#sec-604">고블린 보스 궁수</a>
+      <a class="toc-item toc-sub" href="#sec-608">고블린 사이킥 브롤러</a>
+      <a class="toc-item toc-sub" href="#sec-614">고블린 사이킥 사령관</a>
+      <a class="toc-item toc-sub" href="#sec-621">그렐 정신술사(Grell Psychic)</a>
+      <a class="toc-item toc-sub" href="#sec-624">인간형 돌연변이</a>
+      <a class="toc-item toc-sub" href="#sec-630">이아르노 &quot;유리지팡이(Iarno &quot;Glasstaff&quot; Albrek)</a>
+      <a class="toc-item toc-sub" href="#sec-635">감염된 고대 두뇌</a>
+      <a class="toc-item toc-sub" href="#sec-640">감염된 마을 주민</a>
+      <a class="toc-item toc-sub" href="#sec-643">지성 함정</a>
+      <a class="toc-item toc-sub" href="#sec-648">로와르니젤(Lowarnizel)</a>
+      <a class="toc-item toc-sub" href="#sec-653">마인드 플레이어의 예지자(Mind Flayer Clairvoyant)</a>
+      <a class="toc-item toc-sub" href="#sec-659">마인드 플레이어 노틱</a>
+      <a class="toc-item toc-sub" href="#sec-663">마인드 플레이어 예언자</a>
+      <a class="toc-item toc-sub" href="#sec-668">네링크(Nellik)</a>
+      <a class="toc-item toc-sub" href="#sec-671">네즈나르 거미(Nezznar the Spider)</a>
+      <a class="toc-item toc-sub" href="#sec-675">오큘롭(Oculorb)</a>
+      <a class="toc-item toc-sub" href="#sec-680">오슌도 더 알훈(Oshundo the Alhoon)</a>
+      <a class="toc-item toc-sub" href="#sec-685">오티우그 변이</a>
+      <a class="toc-item toc-sub" href="#sec-690">사이오닉 애쉬엔와이트</a>
+      <a class="toc-item toc-sub" href="#sec-695">정신계 덤블링 마운드</a>
+      <a class="toc-item toc-sub" href="#sec-698">쿤브락셀(Qunbraxel)</a>
+      <a class="toc-item toc-sub" href="#sec-702">레드브랜드 건달</a>
+      <a class="toc-item toc-sub" href="#sec-706">일바쉬의 굴절</a>
+      <a class="toc-item toc-sub" href="#sec-711">선택받은 자 룩시티드(Ruxithid the Chosen)</a>
+      <a class="toc-item toc-sub" href="#sec-716">실다르 홀윈터(Sildar Hallwinter)</a>
+    </div>
+  </details>
+  <details class="toc-group">
+    <summary class="toc-group-summary">
+      <span class="toc-chevron">▸</span>
+      <a class="toc-chapter-link" href="#sec-721" onclick="event.stopPropagation()">부록 B: 마법 아이템 & 기타</a>
+    </summary>
+    <div class="toc-sublist">
+      <a class="toc-item toc-sub" href="#sec-721">부록 B: 마법 아이템</a>
+      <a class="toc-item toc-sub" href="#sec-739">스토리 추적기</a>
+      <a class="toc-item toc-sub" href="#sec-740">제작진</a>
+    </div>
+  </details>
+</nav>
     <main class="content" id="docContent">
       <div class="tip-banner">
         💡 <strong>사용 팁:</strong> 번역이 어색하거나 확인이 필요한 문단만 <strong>더블클릭</strong>하거나 우측 상단 <strong>원문 EN</strong> 버튼을 눌러 영어
@@ -918,7 +1538,19 @@
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h1 id="sec-1">판달린(Phandalin)에 오신 것을 환영합니다</h1>
+            <h1 id="sec-1">판달린(Phandalin)에 오신 것을 환영합니다 <button type="button" class="gm-link" data-gm-memo="gm-tip-intro" aria-expanded="false" onclick="toggleGmMemo(event, 'gm-tip-intro')" ondblclick="event.stopPropagation()">💡 GM 팁: 1~2부 연결 & 복선 <span class="gm-caret">▸</span></button></h1>
+<div class="gm-memo" id="gm-tip-intro" data-gm-title="서문 · 전반부(1~4장)와 후반부(5~8장) 자연스럽게 연결하기" data-gm-sec="#sec-1" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="gm-memo-header">
+    <span class="gm-memo-title">📌 서문 · 전반부(1~4장)와 후반부(5~8장) 자연스럽게 연결하기</span>
+    <button type="button" class="gm-memo-close" onclick="toggleGmMemo(event, 'gm-tip-intro', false)" aria-label="닫기">✕</button>
+  </div>
+  <div class="gm-memo-body">
+          <ul>
+            <li><strong>분위기 전환 복선:</strong> 1~4장은 클래식 판타지(판델버의 잃어버린 광산), 5~8장은 코즈믹 호러(마인드 플레이어·먼 영역)로 분위기가 크게 바뀝니다. 1~4장부터 판달린 곳곳에 <em>이상한 녹색 돌 파편, 마을 주민들의 악몽, 기이한 소플리 고블린의 흔적</em>을 슬쩍 뿌려두면 5장 진입이 훨씬 자연스럽습니다.</li>
+            <li><strong>변이(Mutation) 합의:</strong> 먼 영역의 영향으로 캐릭터 외형이 기괴하게 변할 수 있습니다. 세션 0에서 외형 변이에 대한 플레이어 선호도를 미리 확인해 두세요.</li>
+          </ul>
+        </div>
+</div>
             <p>네버윈터 숲(Neverwinter Wood)과 소드 산맥(Sword Mountains) 사이에 자리 잡은 북부 소드 코스트(Sword Coast)에 판달린(Phandalin)이라는 마을이
               있습니다. 수세기 전, 판달린은 주변 공동체들과 깊은 유대 관계를 맺고 번성하던 정착지였습니다. 하지만 도적들이 마을을 휩쓸고 지나가면서 판달린은 수세기 동안 버려진 채 방치되었습니다.
             </p>
@@ -2722,7 +3354,19 @@ For instance, the voices that whisper to a character might provide a useful clue
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h1 id="sec-32">제1장: 위험한 여정</h1>
+            <h1 id="sec-32">제1장: 위험한 여정 <button type="button" class="gm-link" data-gm-memo="gm-tip-ch1" aria-expanded="false" onclick="toggleGmMemo(event, 'gm-tip-ch1')" ondblclick="event.stopPropagation()">⚠️ GM 팁: 1레벨 전멸 방지 <span class="gm-caret">▸</span></button></h1>
+<div class="gm-memo" id="gm-tip-ch1" data-gm-title="1장 · 고블린 매복 & 클라그(Klarg) 1레벨 TPK 주의보" data-gm-sec="#sec-32" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="gm-memo-header">
+    <span class="gm-memo-title">📌 1장 · 고블린 매복 & 클라그(Klarg) 1레벨 TPK 주의보</span>
+    <button type="button" class="gm-memo-close" onclick="toggleGmMemo(event, 'gm-tip-ch1', false)" aria-label="닫기">✕</button>
+  </div>
+  <div class="gm-memo-body">
+          <ul>
+            <li><strong>고블린 매복:</strong> 1레벨 파티는 고블린의 기습과 치명타 한 방에 즉사할 수 있습니다. 파티가 쓰러지더라도 죽이지 말고 <strong>장비를 빼앗은 채 크래그모 은신처에 포로로 잡아두는 전개</strong>로 이어가세요.</li>
+            <li><strong>클라그(버그베어):</strong> 기습 공격 시 피해가 <code>2d8+2d6+2</code>로 1레벨 캐릭터 즉사 위험이 큽니다. 6번 방의 <strong>예믹(Yeemik)</strong>과 거래해 클라그를 함께 치는 루트를 열어주거나, 클라그가 기습하지 못하게 유도하세요.</li>
+          </ul>
+        </div>
+</div>
             <p>500여 년 전, 드워프와 노움 부족들은 파도 메아리 동굴(Wave Echo Cave)이라는 경이로운 동굴에 있는 풍부한 광산을 공유하기로 하는 판달린 협약(Phandelver Pact)을
               맺었습니다. 이 광산은 광물 자원 외에도 엄청난 마법적인 힘을 품고 있었습니다. 인간 마법사들은 드워프와 노움들과 동맹을 맺고 그 에너지를 주문의 대장간(Forge of Spells)이라는
               거대한 용광로에 집중시키고 묶어, 그곳에서 마법 아이템들을 제작했습니다. 당시에는 모든 것이 평화로웠고, 근처 마을인 판달린(Phandalin) 역시 번성하고 있었습니다. 하지만 북쪽을 휩쓴
@@ -2892,7 +3536,17 @@ The characters should be 1st level when the chapter begins. The characters gain 
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h2 id="sec-35">판달린으로 가는 길</h2>
+            <h2 id="sec-35">판달린으로 가는 길 <button type="button" class="scene-link" data-scene-id="scene-triboar" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-triboar')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h2>
+<div class="scene-box" id="scene-triboar" data-scene-chapter="1장" data-scene-title="트라이보어 길 (판달린으로 가는 길)" data-scene-sec="#sec-35" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 트라이보어 길 (판달린으로 가는 길)</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-triboar', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-triboar', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">네버윈터 숲의 가장자리를 따라 뻗은 흙길 위로 서늘한 숲 바람이 불어옵니다. 양옆의 빽빽한 관목과 키 큰 소나무들이 길 위로 깊은 그림자를 드리우고, 새소리마저 뚝 끊긴 고요함 속에 수레바퀴 삐걱거리는 소리만 울려 퍼집니다. 저 앞 굽이진 길목에서, 무언가 길 한가운데 쓰러져 있는 어두운 실루엣이 눈에 들어옵니다.</div>
+</div>
             <p>본 모험은 모든 캐릭터가 &quot;판달린에서 만나자(Meet Me in Phandalin)&quot; 모험 후크를 사용한다고 가정합니다(이 책의 서론을 참조하십시오). 영웅들은
               네버윈터(Neverwinter)에서 판달린(Phandalin)까지 식량을 가득 실은 수레를 호위하고 있습니다. 그들이 판달린에서 반나절 정도 거리를 이동했을 때, 크래그모(Cragmaw)
               무리의 고블린(Goblin) 약탈자들과 마주치며 곤경에 처하게 됩니다.</p>
@@ -3380,7 +4034,17 @@ The character in the lead must succeed on a DC 15 Wisdom (Perception) check to s
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h2 id="sec-43">크래그모 은신처(Cragmaw Hideout)</h2>
+            <h2 id="sec-43">크래그모 은신처(Cragmaw Hideout) <button type="button" class="scene-link" data-scene-id="scene-cragmaw-hideout" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-cragmaw-hideout')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h2>
+<div class="scene-box" id="scene-cragmaw-hideout" data-scene-chapter="1장" data-scene-title="크래그모 은신처 입구" data-scene-sec="#sec-43" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 크래그모 은신처 입구</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-cragmaw-hideout', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-cragmaw-hideout', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">가파른 언덕 기슭에 커다란 동굴 입구가 어두운 아가리처럼 벌어져 있습니다. 동굴 안에서 흘러나온 차가운 개울물이 자갈밭을 적시며 얕게 흐르고, 물소리에 섞여 젖은 흙냄새와 짐승의 비린내가 코끝을 찌릅니다. 입구 오른편의 덤불 뒤로는 누군가 밟고 지나간 좁은 오솔길이 은밀하게 이어져 있습니다.</div>
+</div>
             <p>크래그모(Cragmaw) 고블린들은 트라이보어 가도(Triboar Trail)나 판달린(Phandalin)으로 향하는 길을 오가는 통행을 쉽게 괴롭히고 약탈할 수 있는 은신처를 마련해
               두었습니다. 이들의 무리는 구성원들이 이빨을 뾰족하게 갈아 더욱 사납게 보이게 하기 때문에 크래그모라는 이름이 붙었습니다.</p>
             <p>크래그모(Cragmaw)의 우두머리는 클라르그(Klarg)라는 버그베어(Bugbear)이며, 그는 그롤 왕(King Grol)으로부터 이 길을 지나는 방어가 허술한 수레나 여행객들을
@@ -4621,7 +5285,20 @@ It&#x27;s also possible that players might decide to do something different, suc
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h1 id="sec-61">제2장: 판달린의 문제</h1>
+            <h1 id="sec-61">제2장: 판달린의 문제 <button type="button" class="gm-link" data-gm-memo="gm-tip-ch2" aria-expanded="false" onclick="toggleGmMemo(event, 'gm-tip-ch2')" ondblclick="event.stopPropagation()">🎭 GM 팁: 마을 애착 & 노틱 <span class="gm-caret">▸</span></button></h1>
+<div class="gm-memo" id="gm-tip-ch2" data-gm-title="2장 · 판달린 NPC 애착 쌓기 & 레드브랜드 은신처 팁" data-gm-sec="#sec-61" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="gm-memo-header">
+    <span class="gm-memo-title">📌 2장 · 판달린 NPC 애착 쌓기 & 레드브랜드 은신처 팁</span>
+    <button type="button" class="gm-memo-close" onclick="toggleGmMemo(event, 'gm-tip-ch2', false)" aria-label="닫기">✕</button>
+  </div>
+  <div class="gm-memo-body">
+          <ul>
+            <li><strong>판달린에 정 붙이기 (핵심!):</strong> 후반부(5~8장)에 판달린이 먼 영역에 침식될 때 감정이입이 되려면, 2장에서 <strong>토블렌(여관주인), 바르텐, 시스터 가라엘, 실다르</strong> 등과 따뜻한 교류를 쌓는 시간이 꼭 필요합니다.</li>
+            <li><strong>노틱(Nothic) 활용:</strong> 8번 방의 노틱은 무조건 싸우는 적이 아닙니다. 고기를 요구하며 거래하거나 PC의 비밀을 텔레파시로 꿰뚫어 보는 섬뜩한 NPC로 연기하면 후반부 마인드 플레이어 노틱의 훌륭한 복선이 됩니다.</li>
+            <li><strong>유리지팡이(이아르노):</strong> 사역마(쥐) 때문에 도주하기 쉽습니다. 도망쳤다면 3장 크래그모 성이나 4장 파도 메아리 동굴에서 재등장시켜 숙적 구도를 만드세요.</li>
+          </ul>
+        </div>
+</div>
             <p>개척 도시인 판달린(Phandalin)은 훨씬 더 오래된 정착지의 유적 위에 세워져 있습니다. 수백 년 전, 옛 판달린은 판델버 협약(Phandelver Pact)의 드워프와 노움들과
               확고하게 동맹을 맺었던 번성하는 마을이었습니다. 하지만 파도 메아리 동굴(Wave Echo Cave)의 광산들을 약탈했던 바로 그 산적들이 이 정착지를 공격했고, 판달린은 수세기 동안
               버려지게 되었습니다.</p>
@@ -4754,7 +5431,17 @@ The characters should be 2nd level when the chapter begins. The characters gain 
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h2 id="sec-64">판달린(Phandalin)에 오신 것을 환영합니다</h2>
+            <h2 id="sec-64">판달린(Phandalin)에 오신 것을 환영합니다 <button type="button" class="scene-link" data-scene-id="scene-phandalin" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-phandalin')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h2>
+<div class="scene-box" id="scene-phandalin" data-scene-chapter="2장" data-scene-title="판달린 마을 (평화로운 첫인상)" data-scene-sec="#sec-64" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 판달린 마을 (평화로운 첫인상)</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-phandalin', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-phandalin', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">언덕 너머로 마침내 개척 마을 판달린이 모습을 드러냅니다. 오래전 무너진 옛 석조 폐허 사이사이에 통나무와 판자로 새로 지은 마흔 채 남짓한 집들이 옹기종기 모여 있습니다. 굴뚝에서 피어오르는 장작 연기, 대장간의 망치 소리, 흙길을 오가는 광부들과 상인들의 활기가 느껴지지만—거리 모퉁이에 서성이는 붉은 망토 사내들을 스쳐 지날 때면 주민들의 시선이 황급히 땅으로 떨어집니다.</div>
+</div>
             <p>캐릭터들이 판달린(Phandalin)에 처음 도착했을 때, 다음 내용을 읽어주십시오.</p>
             <blockquote class="dnd-readaloud">
               <p>울퉁불퉁한 오솔길이 숲으로 된 언덕에서 나타나며, 여러분은 판달린(Phandalin)을 처음으로 목격하게 됩니다. 이 마을은 마흔 개에서 쉰 개 정도의 소박한 통나무 건물들로 이루어져
@@ -5229,7 +5916,17 @@ The following sections detail specific locations in town, as shown on map 2.1.
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h3 id="sec-72">스톤힐 여관(Stonehill Inn)</h3>
+            <h3 id="sec-72">스톤힐 여관(Stonehill Inn) <button type="button" class="scene-link" data-scene-id="scene-stonehill" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-stonehill')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h3>
+<div class="scene-box" id="scene-stonehill" data-scene-chapter="2장" data-scene-title="스톤힐 여관" data-scene-sec="#sec-72" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 스톤힐 여관</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-stonehill', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-stonehill', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">묵직한 참나무 문을 밀고 들어서자 구운 빵과 스튜 냄새, 그리고 쌉싸름한 에일 향이 따뜻한 온기와 함께 밀려옵니다. 잘 닦인 나무 탁자마다 흙먼지를 뒤집어쓴 광부들과 여행자들이 모여 낮은 목소리로 이야기를 나누고, 난로 앞에서는 붉은 불꽃이 타닥거리며 타오릅니다. 카운터 너머의 친절한 인상을 한 여관 주인이 환한 미소로 여러분을 맞이합니다.</div>
+</div>
             <blockquote class="dnd-readaloud">
               <p>마을 중앙, 마을 광장 맞은편에 돌과 거친 통나무로 지어진 크고 새로 지은 역참이 서 있습니다. 공용 홀에는 현지 주민들이 에일이나 사이다를 마시며 앉아 있으며, 그들 모두 당신을
                 호기심 어린 눈빛으로 바라보고 있습니다.</p>
@@ -6412,7 +7109,17 @@ In reality, Iarno created the Redbrands, installed himself as their leader, and 
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h3 id="sec-94">트레센다르 저택(Tresendar Manor)</h3>
+            <h3 id="sec-94">트레센다르 저택(Tresendar Manor) <button type="button" class="scene-link" data-scene-id="scene-tresendar" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-tresendar')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h3>
+<div class="scene-box" id="scene-tresendar" data-scene-chapter="2장" data-scene-title="트레센다르 저택 폐허" data-scene-sec="#sec-94" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 트레센다르 저택 폐허</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-tresendar', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-tresendar', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">마을 동쪽 언덕 꼭대기에 앙상한 뼈대처럼 남은 석조 저택의 폐허가 우뚝 서 있습니다. 덩굴과 잡초가 무너진 벽을 감싸고, 지붕이 날아간 빈 창틀 사이로 바람이 스산하게 휘파람을 붑니다. 폐허 한쪽, 부서진 돌계단이 어두운 지하실로 이어지는 입구 주변에는 최근 누군가 드나든 듯한 부츠 자국이 선명하게 찍혀 있습니다.</div>
+</div>
             <p>트레센다르 저택(Tresendar Manor)은 집이라기보다는 성에 가까우며, 숲과 관목이 우거진 낮은 언덕의 동쪽 가장자리에 자리하고 있습니다. 이 고대의 저택은 오랫동안 버려져 왔지만,
               그 지하실은 레드브랜드(Redbrand)의 거점으로 개조되었습니다. 만약 등장인물들이 이곳을 조사한다면, 레드브랜드 은신처로 통하는 입구(아래에 설명됨)를 발견하게 됩니다.</p>
           </div>
@@ -6632,7 +7339,17 @@ If the characters kill the ruffians, the townmaster expresses his fear of retali
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h2 id="sec-97">레드브랜드의 은신처</h2>
+            <h2 id="sec-97">레드브랜드의 은신처 <button type="button" class="scene-link" data-scene-id="scene-redbrand-hideout" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-redbrand-hideout')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h2>
+<div class="scene-box" id="scene-redbrand-hideout" data-scene-chapter="2장" data-scene-title="레드브랜드의 은신처 (지하실)" data-scene-sec="#sec-97" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 레드브랜드의 은신처 (지하실)</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-redbrand-hideout', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-redbrand-hideout', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">돌계단을 내려오자 축축한 곰팡내와 오래된 술 냄새가 뒤섞인 서늘한 공기가 감돕니다. 벽에 꽂힌 횃불이 울퉁불퉁한 석조 벽면에 긴 그림자를 드리우고, 저 안쪽 복도에서는 주사위 구르는 소리와 거친 웃음소리가 희미하게 울려옵니다. 바닥의 낡은 돌판 사이로 은은한 냉기가 스며 올라옵니다.</div>
+</div>
             <p>판달린(Phandalin)에 있는 레드브랜드(Redbrands)의 본거지는 트레센다르 저택(Tresendar Manor) 지하에 있는 던전 복합체입니다. 저택이 파괴되기 전에는, 그
               지하실들이 영지가 공격받을 경우 식량과 물을 안전하게 보관하는 장소로 사용되었으며, 인접한 납골당은 트레센다르 가문의 사망자들을 위한 안식처를 제공했습니다. 레드브랜드는 자신들의 목적에 맞게
               지하실을 확장하여 구금실, 작업장, 막사를 추가했습니다.</p>
@@ -8280,7 +8997,19 @@ At this point, it should be clear to the characters that they must find Wave Ech
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h1 id="sec-118">챕터 3: 거미의 거미줄</h1>
+            <h1 id="sec-118">챕터 3: 거미의 거미줄 <button type="button" class="gm-link" data-gm-memo="gm-tip-ch3" aria-expanded="false" onclick="toggleGmMemo(event, 'gm-tip-ch3')" ondblclick="event.stopPropagation()">🧭 GM 팁: 샌드박스 & 그린 드래곤 <span class="gm-caret">▸</span></button></h1>
+<div class="gm-memo" id="gm-tip-ch3" data-gm-title="3장 · 사이드 퀘스트 페이스 조절 & 베놈팽(Venomfang) 주의" data-gm-sec="#sec-118" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="gm-memo-header">
+    <span class="gm-memo-title">📌 3장 · 사이드 퀘스트 페이스 조절 & 베놈팽(Venomfang) 주의</span>
+    <button type="button" class="gm-memo-close" onclick="toggleGmMemo(event, 'gm-tip-ch3', false)" aria-label="닫기">✕</button>
+  </div>
+  <div class="gm-memo-body">
+          <ul>
+            <li><strong>선택과 집중:</strong> 3장은 퀘스트가 한꺼번에 열립니다. 모든 장소를 억지로 다 돌 필요는 없으며, <strong>크래그모 성 위치 단서</strong>를 얻으면 자연스럽게 성으로 향하게 유도하세요.</li>
+            <li><strong>선더트리의 베놈팽 (영 그린 드래곤):</strong> 3~4레벨 파티가 정면 승부하면 독 브레스 한 방에 전멸합니다! 드루이드 <strong>리도스</strong>를 통해 위험성을 강하게 경고하고, 드래곤은 HP가 절반 이하로 떨어지면 도망친다는 규칙을 꼭 지켜주세요.</li>
+          </ul>
+        </div>
+</div>
             <p>캐릭터들이 이아르노 &quot;유리지팡이(Iarno &quot;Glasstaff&quot; Albrek)&quot;를 처리한 후에는 파도 메아리 동굴(Wave Echo Cave)을 찾아
               거미(the Spider)와 대면하고 싶어 할 것입니다. 지금까지 캐릭터들은 동굴의 위치를 알지 못하지만, 판달린(Phandalin) 외곽의 황야를 가리키는 몇 가지 단서를 가지고 있습니다.
               캐릭터들은 또한 판달린의 마을 주민들로부터 받은 퀘스트를 완료할 수도 있습니다.</p>
@@ -8848,7 +9577,17 @@ These two **bugbears** are part of the band based at Wyvern Tor. As they roam, t
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h2 id="sec-129">코니베리와 아가타의 은신처</h2>
+            <h2 id="sec-129">코니베리와 아가타의 은신처 <button type="button" class="scene-link" data-scene-id="scene-agatha" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-agatha')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h2>
+<div class="scene-box" id="scene-agatha" data-scene-chapter="3장" data-scene-title="코니베리와 아가타의 은신처" data-scene-sec="#sec-129" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 코니베리와 아가타의 은신처</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-agatha', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-agatha', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">불타 무너진 코니베리 마을의 잔해를 지나 숲 깊숙이 들어서자, 나뭇가지들이 기괴하게 뒤엉켜 하늘을 가린 돔 모양의 덤불 둥지가 나타납니다. 안쪽에는 낡은 가구와 먼지 쌓인 은거울, 빛바랜 태피스트리가 기묘한 정적을 이루고 있습니다. 순간, 공기가 얼음장처럼 차가워지며 은은한 푸른빛과 함께 서늘한 여인의 형상이 어둠 속에서 스르르 피어오릅니다.</div>
+</div>
             <p>코니베리(Conyberry) 마을은 수년 동안 버려져 폐허가 되었습니다. 트라이보어 가도(Triboar Trail)는 이 버려진 마을을 관통하며, 밴시(Banshee)
               아가타(Agatha)의 은신처를 찾는 쉬운 지표 역할을 합니다. 코니베리(Conyberry)의 폐허에서 오래된 오솔길이 북서쪽으로 네버윈터 숲(Neverwinter Wood)으로 이어집니다.
               아가타(Agatha)의 은신처는 마을에서 몇 마일 떨어진 곳에 있습니다.</p>
@@ -9282,7 +10021,17 @@ Learning about the Red Wizard&#x27;s presence at Old Owl Well completes a quest 
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h2 id="sec-135">선더트리(Thundertree)의 폐허</h2>
+            <h2 id="sec-135">선더트리(Thundertree)의 폐허 <button type="button" class="scene-link" data-scene-id="scene-thundertree" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-thundertree')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h2>
+<div class="scene-box" id="scene-thundertree" data-scene-chapter="3장" data-scene-title="선더트리의 폐허" data-scene-sec="#sec-135" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 선더트리의 폐허</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-thundertree', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-thundertree', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">화산재가 덮였던 옛 마을 선더트리는 이제 잿빛 침묵 속에 잠겨 있습니다. 지붕이 내려앉은 돌집들 사이로 검붉은 덩굴과 기괴한 잡초가 자라나 있고, 바람이 불 때마다 메마른 재 냄새와 함께 시큼한 독기 비슷한 냄새가 스쳐 지나갑니다. 마을 북동쪽 언덕 위, 반쯤 무너진 둥근 석탑 꼭대기에서 거대한 무언가가 날개를 접는 듯한 그림자가 얼핏 스칩니다.</div>
+</div>
             <p>네버윈터 숲(Neverwinter Wood)에서 네버윈터 강(Neverwinter River)이 흘러나오는 근처에 버려진 마을 선더트리(Thundertree)가 자리하고 있습니다. 이곳은
               한때 목수와 사냥꾼들의 노동으로 부유했던 번성하는 공동체였습니다. 30년 전, 북쪽의 호테노우 산(Mount Hotenow) 폭발로 인해 선더트리가 황폐해졌습니다. 이 자연재해의 여파로
               기이한 좀비 역병이 지역을 휩쓸었고, 폭발에서 살아남은 사람들을 죽이거나 쫓아냈습니다.</p>
@@ -10640,7 +11389,17 @@ Defeating the marauders at Wyvern Tor completes a quest given to the party by To
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h2 id="sec-156">크래그모 성(Cragmaw Castle)</h2>
+            <h2 id="sec-156">크래그모 성(Cragmaw Castle) <button type="button" class="scene-link" data-scene-id="scene-cragmaw-castle" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-cragmaw-castle')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h2>
+<div class="scene-box" id="scene-cragmaw-castle" data-scene-chapter="3장" data-scene-title="크래그모 성" data-scene-sec="#sec-156" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 크래그모 성</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-cragmaw-castle', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-cragmaw-castle', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">울창한 숲의 빈터 한가운데, 일곱 개의 탑이 부서지고 기울어진 고대 석조 성채가 이끼를 뒤집어쓴 채 서 있습니다. 무너진 성벽 틈새는 거친 통나무와 바리케이드로 대충 막혀 있고, 어두운 화살구멍 너머에서 누군가 지켜보는 듯한 불쾌한 시선이 느껴집니다. 성 안쪽에서는 쇠그릇 부딪히는 소리와 고블린들의 날카로운 고함 소리가 간간이 새어 나옵니다.</div>
+</div>
             <p>크래그모(Cragmaw) 고블린들은 트라이보어 가도(Triboar Trail)와 네버윈터 숲(Neverwinter Wood) 지역 전역에 흩어져 있는 여러 약탈 집단으로 구성되어 있습니다.
               하지만, 모든 다른 이들이 마지못해 인정하는 한 명의 지도자가 있습니다. 바로 크래그모 성(Cragmaw Castle)의 그롤 왕(King Grol)입니다.</p>
             <p>크래그모 성(Cragmaw Castle)은 고블린들의 건축물이 아니며, 이 구조물의 원래 이름도 아닙니다. 이 성은 옛 팔로름(Phalorm)의 재능 있는 마법사에 의해 지어졌는데,
@@ -11913,7 +12672,19 @@ Whether the characters sought the information from Agatha or Reidoth, negotiated
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h1 id="sec-179">챕터 4: 파도 메아리 동굴(Wave Echo Cave)</h1>
+            <h1 id="sec-179">챕터 4: 파도 메아리 동굴(Wave Echo Cave) <button type="button" class="gm-link" data-gm-memo="gm-tip-ch4" aria-expanded="false" onclick="toggleGmMemo(event, 'gm-tip-ch4')" ondblclick="event.stopPropagation()">⚔️ GM 팁: 블랙 스파이더 보강 <span class="gm-caret">▸</span></button></h1>
+<div class="gm-memo" id="gm-tip-ch4" data-gm-title="4장 · 파도 메아리 동굴 & 네즈나르 보스전 팁" data-gm-sec="#sec-179" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="gm-memo-header">
+    <span class="gm-memo-title">📌 4장 · 파도 메아리 동굴 & 네즈나르 보스전 팁</span>
+    <button type="button" class="gm-memo-close" onclick="toggleGmMemo(event, 'gm-tip-ch4', false)" aria-label="닫기">✕</button>
+  </div>
+  <div class="gm-memo-body">
+          <ul>
+            <li><strong>네즈나르(블랙 스파이더) 난이도 보정:</strong> 공식 스탯의 네즈나르는 HP가 낮아 4~5레벨 파티에게 1~2라운드 만에 허무하게 쓰러질 수 있습니다. 거대 거미들과 함께 <em>어둠/거미줄</em>로 거리를 벌리거나, HP를 소폭 상향해 1부 최종 보스다운 긴장감을 주세요.</li>
+            <li><strong>1부 → 2부 브리지:</strong> 동굴을 정복하고 마을로 돌아와 짧은 승전 축하를 즐긴 직후, 5장의 기이한 소플리 고블린 습격이 터지면 대비 효과가 극대화됩니다.</li>
+          </ul>
+        </div>
+</div>
             <p>판달린(Phandalin)에서 동쪽으로 15마일 떨어진 곳에 소드 산맥(Sword Mountains)의 깊은 계곡 속에 파도 메아리 동굴(Wave Echo Cave)이 자리하고 있습니다.
               판델버 협약(Phandelver Pact)의 풍부한 광산은 500년 전 이 지역을 황폐화시킨 산적들의 공격으로 사라졌습니다.</p>
             <p>수세기 동안 수많은 광부와 모험가들이 사라진 광산을 찾아다녔지만, 한 달 전 세 명의 록시커 형제가 입구를 발견하기 전까지는 아무도 성공하지 못했습니다. 불행하게도 드워프들은
@@ -12066,7 +12837,17 @@ The characters should be 4th level when the chapter begins. The characters gain 
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h2 id="sec-182">파도 메아리 동굴(Wave Echo Cave)</h2>
+            <h2 id="sec-182">파도 메아리 동굴(Wave Echo Cave) <button type="button" class="scene-link" data-scene-id="scene-wave-echo" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-wave-echo')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h2>
+<div class="scene-box" id="scene-wave-echo" data-scene-chapter="4장" data-scene-title="파도 메아리 동굴" data-scene-sec="#sec-182" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 파도 메아리 동굴</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-wave-echo', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-wave-echo', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">좁은 협곡 끝의 동굴 안으로 발을 들이자, 깊은 땅속에서부터 울려 퍼지는 묵직하고 리드미컬한 파도 소리가 발바닥까지 전해집니다—마치 거대한 심장이 숨 쉬듯, 물결이 동굴 벽을 때리고 물러나는 울림이 몇 초 간격으로 반복됩니다. 젖은 암벽 너머 어둠 속에는 수백 년 전 전쟁의 흔적과 함께 고대 마법의 희미한 잔향이 공기 중에 맴돌고 있습니다.</div>
+</div>
             <p>한때 활기 넘치던 광산이었던 파도 메아리 동굴(Wave Echo Cave)은 이제 괴물들로 가득 찬 위험한 장소가 되었습니다.</p>
             <p>캐릭터들이 군드렌(Gundren)의 지도를 따르든 다른 경로를 통해 파도 메아리 동굴(Wave Echo Cave)로 향하든, 그들의 초기 접근 경로는 검의 산맥(Sword Mountain)
               기슭에 숨겨진 좁은 터널(구역 W1)로 이어집니다.</p>
@@ -14136,7 +14917,19 @@ If you are playing subsequent chapters, the characters likely want to escort Nun
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h1 id="sec-214">제5장: 위험의 길</h1>
+            <h1 id="sec-214">제5장: 위험의 길 <button type="button" class="gm-link" data-gm-memo="gm-tip-ch5" aria-expanded="false" onclick="toggleGmMemo(event, 'gm-tip-ch5')" ondblclick="event.stopPropagation()">🧠 GM 팁: 코즈믹 호러 전환 <span class="gm-caret">▸</span></button></h1>
+<div class="gm-memo" id="gm-tip-ch5" data-gm-title="5장 · 소플리 고블린 연출 & 오벨리스크 파편 지도" data-gm-sec="#sec-214" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="gm-memo-header">
+    <span class="gm-memo-title">📌 5장 · 소플리 고블린 연출 & 오벨리스크 파편 지도</span>
+    <button type="button" class="gm-memo-close" onclick="toggleGmMemo(event, 'gm-tip-ch5', false)" aria-label="닫기">✕</button>
+  </div>
+  <div class="gm-memo-body">
+          <ul>
+            <li><strong>익숙함의 배신:</strong> 1장에서 쉽게 상대했던 고블린과 달리, 소플리 고블린들이 염동력과 정신 공격을 쓰며 기괴하게 변이한 모습을 강조해 주세요. 2부 공포 분위기의 시작점입니다.</li>
+            <li><strong>룩시티드의 지도 챙기기:</strong> 인디고 성소에서 얻는 <strong>오벨리스크 파편 지도</strong>가 6장 진행의 핵심이므로, 전투 후 플레이어들이 놓치지 않도록 확실히 핸드아웃으로 넘겨주세요.</li>
+          </ul>
+        </div>
+</div>
             <p>캐릭터들이 파도 메아리 동굴(Wave Echo Cave)에서의 모험을 마치고 판달린(Phandalin)으로 돌아왔을 때, 그들은 마을이 혼란에 빠져 있는 것을 발견합니다. 절도, 기물
               파손, 폭력이 판달린을 휩쓸고 있는데, 이 모든 것은 이상한 정신 능력(psionic powers)을 보여주는 일부 고블린(Goblin) 무리에 의해 저질러지고 있습니다. 이 고블린들은 이전
               장들에서 그들의 목표를 추구해 왔으며(아래 &quot;고블린들의 이야기&quot; 참조), 이제 그들의 노력이 이번 모험의 주요 이야기가 되었습니다.</p>
@@ -16287,7 +17080,17 @@ Once one of the goblins has been defeated, the remaining goblins flee, ditching 
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h2 id="sec-243">조르줄라의 안식처(Zorzula&#x27;s Rest)</h2>
+            <h2 id="sec-243">조르줄라의 안식처(Zorzula&#x27;s Rest) <button type="button" class="scene-link" data-scene-id="scene-zorzula" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-zorzula')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h2>
+<div class="scene-box" id="scene-zorzula" data-scene-chapter="5장" data-scene-title="조르줄라의 안식처" data-scene-sec="#sec-243" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 조르줄라의 안식처</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-zorzula', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-zorzula', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">험준한 바위 절벽 아래, 한때 드워프들이 사용했던 낡은 광산 기지가 기묘한 정적 속에 놓여 있습니다. 녹슨 광산 레일과 무너진 작업장 사이로 은은한 보랏빛 수정 가루가 흙먼지처럼 흩날리고, 바람이 지나갈 때마다 귀 뒤쪽에서 미세하게 윙윙거리는 불쾌한 진동이 느껴집니다. 익숙하던 고블린들의 낙서 옆에는 이해할 수 없는 기하학적 촉수 문양이 붉게 칠해져 있습니다.</div>
+</div>
             <p>조르줄라의 안식처(Zorzula&#x27;s Rest)는 판달린(Phandalin) 동쪽에 위치한 소드 산맥(Sword Mountains)에 자리 잡은 고대의 듀에르가(Duergar) 광산
               전초기지입니다. 이 이름의 의미는 시간이 지나면서 잊혔지만, 일부 역사서에는 소드 산맥 전체의 광산 작업을 지휘했던 강력한 듀에르가 지도자인 조르줄라(Zorzula)라는 인물이 언급되어
               있습니다. 하지만 수 세기 전에 조르줄라의 안식처(Zorzula&#x27;s Rest)가 마인드 플레이어(Mind Flayer)들에게 점령되면서 듀에르가들의 통제는 중단되었습니다.</p>
@@ -18114,7 +18917,17 @@ The lock and doors can be easily opened from the inside. The doors lead to a 15-
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h2 id="sec-270">인디고 성소(Indigo Sanctum)</h2>
+            <h2 id="sec-270">인디고 성소(Indigo Sanctum) <button type="button" class="scene-link" data-scene-id="scene-indigo" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-indigo')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h2>
+<div class="scene-box" id="scene-indigo" data-scene-chapter="5장" data-scene-title="인디고 성소" data-scene-sec="#sec-270" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 인디고 성소</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-indigo', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-indigo', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">지하 깊은 곳으로 내려오자 동굴 벽면이 짙은 남빛(인디고) 광채를 띠는 수정들로 뒤덮여 있습니다. 차가운 보랏빛 조명이 기괴한 그림자를 길게 늘어뜨리고, 공기 중에는 오존 냄새와 함께 머릿속을 긁는 듯한 정체불명의 속삭임이 맴돕니다. 성소 중앙에서는 부서진 검은 돌 파편들이 기이한 공명을 일으키며 미세하게 떨리고 있습니다.</div>
+</div>
             <p>듀에르가(Duergar) 광산 운영 시절, 조르줄라의 안식처(Zorzula&#x27;s Rest)의 인디고 성소는 신성한 홀 역할을 하였습니다. 산속 깊은 곳에 숨겨진 인디고 성소는
               듀에르가와 그 동맹들에게 휴식, 재충전, 그리고 안전을 제공하는 장소였습니다.</p>
             <p>하지만 마인드 플레이어(Mind Flayer)들이 광산 전초 기지를 점령하면서, 그들은 이 성소를 자신들의 사악한 계획을 위해 타락시켰습니다. 한때 축복받았던 홀은 식민지의 대뇌가 머무는
@@ -18642,7 +19455,19 @@ Regardless of the characters&#x27; choices during this part of the adventure, th
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h1 id="sec-276">제6장: 부서진 오벨리스크</h1>
+            <h1 id="sec-276">제6장: 부서진 오벨리스크 <button type="button" class="gm-link" data-gm-memo="gm-tip-ch6" aria-expanded="false" onclick="toggleGmMemo(event, 'gm-tip-ch6')" ondblclick="event.stopPropagation()">🗺️ GM 팁: 3연속 던전 & 마을 변화 <span class="gm-caret">▸</span></button></h1>
+<div class="gm-memo" id="gm-tip-ch6" data-gm-title="6장 · 던전 피로도 관리 & 교수대 교차로" data-gm-sec="#sec-276" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="gm-memo-header">
+    <span class="gm-memo-title">📌 6장 · 던전 피로도 관리 & 교수대 교차로</span>
+    <button type="button" class="gm-memo-close" onclick="toggleGmMemo(event, 'gm-tip-ch6', false)" aria-label="닫기">✕</button>
+  </div>
+  <div class="gm-memo-body">
+          <ul>
+            <li><strong>마을의 점진적 변이 보여주기:</strong> 탈훈데레스·지하 묘지·교수대 교차로로 이어지는 긴 던전 탐험 사이에 파티가 판달린에 들를 때마다, 마을의 하늘빛과 주민들의 증상이 점점 심해지는 모습을 묘사해 긴박감을 유지하세요.</li>
+            <li><strong>교수대 교차로(Gibbet Crossing):</strong> 모든 세력과 싸우기보다 그림락·듀에르가·일리시드 사이의 갈등을 이용해 외교나 잠입으로 돌파할 여지가 많다는 점을 힌트로 주세요.</li>
+          </ul>
+        </div>
+</div>
             <p>플레이어 캐릭터들은 네더릴의(Netherese) 오벨리스크 조각들을 수집했던 소플리(Sawplee) 고블린 두목인 룩시티드(Ruxithid)를 물리쳤습니다. 하지만 불안한 진실이
               드러났습니다. 룩시티드는 마을에 끔찍한 운명을 강요하려는 훨씬 더 강력한 지배자들의 명령을 받고 행동했던 것입니다.</p>
             <p>플레이어 캐릭터들은 남아있는 오벨리스크 조각들의 위치가 표시된 룩시티드의 지도를 발견했습니다. (이 지도는 이 페이지에 나와 있으니, 플레이어들에게 핸드아웃으로 배포하셔도 좋습니다.)
@@ -19763,7 +20588,17 @@ Karthim isn&#x27;t a follower of Dumathoin, but he&#x27;s heard of great treasur
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h2 id="sec-291">탈훈데레스(Talhundereth)</h2>
+            <h2 id="sec-291">탈훈데레스(Talhundereth) <button type="button" class="scene-link" data-scene-id="scene-talhundereth" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-talhundereth')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h2>
+<div class="scene-box" id="scene-talhundereth" data-scene-chapter="6장" data-scene-title="탈훈데레스 (두마토인의 사원)" data-scene-sec="#sec-291" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 탈훈데레스 (두마토인의 사원)</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-talhundereth', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-talhundereth', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">오래전 잊힌 드워프 신전의 거대한 석조 회랑이 눈앞에 펼쳐집니다. 한때 비밀의 수호자 두마토인을 기리던 정교한 부조와 보석 세공은 세월 속에 마모되었고, 그 위로 기괴한 점액질과 보랏빛 균사체가 불경하게 번져 있습니다. 높은 천장 어둠 속에서 무언가 미끄러지는 소리가 메아리치며, 사원 깊은 곳에서 차가운 심연의 냉기가 불어옵니다.</div>
+</div>
             <p>탈훈데레스(Talhundereth)는 묻힌 비밀의 드워프 신인 두마토인(Dumathoin)에게 바쳐진 지하 사원입니다. 수천 년 전, 탈훈데레스는 두마토인의 많은 신도들이 방문하던 활기차고
               인구 밀집된 사원이었습니다. 탈훈데레스는 가장 열렬한 두마토인 사제들이 안치되어 있는 신성한 탈훈드의 지하 묘지(Crypt of the Talhund) 위에 지어졌습니다.</p>
             <p>탈훈데레스는 탈훈드의 지하 묘지가 평화로웠던 것만큼이나 분주했습니다. 광부, 상인, 사제들 모두 지혜, 정치적 동맹, 비밀 무술 훈련, 그리고 부를 찾을 단서들을 얻기 위해 탈훈데레스를
@@ -23543,7 +24378,17 @@ The specters attack the characters on sight. If a character spends an action, in
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h1 id="sec-351">교수대 교차로(Gibbet Crossing)</h1>
+            <h1 id="sec-351">교수대 교차로(Gibbet Crossing) <button type="button" class="scene-link" data-scene-id="scene-gibbet" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-gibbet')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h1>
+<div class="scene-box" id="scene-gibbet" data-scene-chapter="6장" data-scene-title="교수대 교차로 (Gibbet Crossing)" data-scene-sec="#sec-351" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 교수대 교차로 (Gibbet Crossing)</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-gibbet', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-gibbet', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">언더다크의 어두운 통로들이 거대한 공동에서 교차하며, 천장 높은 곳에서 쇠사슬에 매달린 녹슨 철제 교수대들이 음산하게 흔들리고 있습니다. 빛 없는 공간 여기저기서 발광 버섯들이 창백한 청록빛을 뿜어내고, 저 멀리 동굴 너머에서는 쇠망치 소리와 알 수 없는 웅얼거림이 메아리칩니다. 길목마다 누가 언제 함정을 파놓았을지 모를 팽팽한 긴장감이 흐릅니다.</div>
+</div>
             <p>교수대 교차로(Gibbet Crossing)는 황량한 장소입니다. 이곳은 한때 언더다크(Underdark)의 교차로였으며, 드로우(Drow), 듀에르가(Duergar),
               스비르프네블린(Svirfneblin) 공동체가 불안정한 평화 속에서 살아가던 곳이었습니다. 듀에르가는 접이식 우리를 만드는 수익성 있는 사업을 운영했는데(그들의 정교하게 제작된 교수용 우리가
               이 교차로의 이름을 낳았습니다), 듀에르가는 스비르프네블린이 공급하는 미스라(mithral)에 의존하게 되었습니다. 드로우는 스비르프네블린 무역 계약에 포함되는 대가로 듀에르가에게 보안을
@@ -25515,7 +26360,19 @@ In any case, the characters&#x27; next step is to return to Phandalin to rest an
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h1 id="sec-383">제7장: 현실의 균열</h1>
+            <h1 id="sec-383">제7장: 현실의 균열 <button type="button" class="gm-link" data-gm-memo="gm-tip-ch7" aria-expanded="false" onclick="toggleGmMemo(event, 'gm-tip-ch7')" ondblclick="event.stopPropagation()">🐙 GM 팁: 일리시노크 & 기절 주의 <span class="gm-caret">▸</span></button></h1>
+<div class="gm-memo" id="gm-tip-ch7" data-gm-title="7장 · 마인드 플레이어 도시 생존 & 균열 연출" data-gm-sec="#sec-383" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="gm-memo-header">
+    <span class="gm-memo-title">📌 7장 · 마인드 플레이어 도시 생존 & 균열 연출</span>
+    <button type="button" class="gm-memo-close" onclick="toggleGmMemo(event, 'gm-tip-ch7', false)" aria-label="닫기">✕</button>
+  </div>
+  <div class="gm-memo-body">
+          <ul>
+            <li><strong>정신 폭발(Mind Blast) 연쇄 기절 주의:</strong> 마인드 플레이어 여러 마리가 동시에 광역 지능 내성(기절)을 쓰면 파티가 아무것도 못 하고 쓰러질 수 있습니다. 적들이 한꺼번에 몰리지 않게 구역별 경보를 조절하세요.</li>
+            <li><strong>먼 영역 균열 연출:</strong> 균열 근처에서는 중력 왜곡, 들리지 않는 속삭임, 그림자가 반대로 움직이는 등 초현실적인 감각 묘사를 곁들이면 몰입도가 크게 올라갑니다.</li>
+          </ul>
+        </div>
+</div>
             <p>이전 장에서 오벨리스크 파편을 추적하던 중, 캐릭터들은 광신도들의 본거지인 판달린(Phandalin) 아래 언더다크(Underdark) 깊숙한 곳에 위치한 마인드 플레이어(Mind
               Flayer) 은신처인 일리시노크(Illithinoch)에 대해 알게 되었습니다. 이 장에서 캐릭터들은 광신도들에 대해 더 많이 배우고 판달린(Phandalin)에서 납치된 희생자들을
               구출하게 됩니다. 하지만 그렇게 하는 것—그리고 판달린(Phandalin)의 마을 사람들을 마인드 플레이어로 변모시키려는 의식을 저지하는 것—은 캐릭터들이 예상하는 것보다 훨씬 더 끔찍한
@@ -25667,7 +26524,17 @@ The characters should be 9th level when the chapter begins. The characters gain 
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h2 id="sec-386">판달린 위의 그림자</h2>
+            <h2 id="sec-386">판달린 위의 그림자 <button type="button" class="scene-link" data-scene-id="scene-shadow-phandalin" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-shadow-phandalin')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h2>
+<div class="scene-box" id="scene-shadow-phandalin" data-scene-chapter="7장" data-scene-title="변모해 가는 판달린 (마을 위의 그림자)" data-scene-sec="#sec-386" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 변모해 가는 판달린 (마을 위의 그림자)</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-shadow-phandalin', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-shadow-phandalin', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">다시 돌아온 판달린은 더 이상 예전의 평화로운 개척 마을이 아닙니다. 하늘에는 불길한 자줏빛 구름이 낮게 깔려 있고, 익숙했던 스톤힐 여관과 거리의 집들 벽면에는 미세한 보랏빛 균열이 뻗어 있습니다. 거리를 오가는 주민들의 눈빛은 멍하고 초점이 흐리며, 몇몇은 들리지 않는 목소리에 대답하듯 허공에 대고 중얼거리고 있습니다.</div>
+</div>
             <p>마인드 플레이어(Mind Flayer) 광신도들은 아직 의식을 본격적으로 시작하지 않았지만, 먼 영역(Far Realm)의 에너지가 판달린(Phandalin) 주민들 일부에게 스며들기
               시작했습니다. 오벨리스크 파편 근처에서 상당한 시간을 보낸 사람들은 잠재된 네더릴의(Netherese) 마법을 흡수했으며 이상한 병에 시달리고 있습니다. 이들 중 세 명인 가라엘레
               수녀(Sister Garaele), 안더(Ander), 그리고 할리아 손턴(Halia Thornton)은 분노하고 폭력적으로 변했으며, 더 이상 예전의 모습이 아닙니다. 네 번째인
@@ -27182,7 +28049,17 @@ The cloaker mutate&#x27;s mind has become muddled with Thorgran&#x27;s residual 
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h2 id="sec-409">일리시노크(Illithinoch)</h2>
+            <h2 id="sec-409">일리시노크(Illithinoch) <button type="button" class="scene-link" data-scene-id="scene-illithinoch" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-illithinoch')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h2>
+<div class="scene-box" id="scene-illithinoch" data-scene-chapter="7장" data-scene-title="일리시노크 (마인드 플레이어 도시)" data-scene-sec="#sec-409" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 일리시노크 (마인드 플레이어 도시)</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-illithinoch', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-illithinoch', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">지하 깊은 거대한 공동 안에, 자연의 법칙을 거스르는 듯한 나선형 탑과 유기적인 곡선으로 빚어진 일리시드의 도시 일리시노크가 펼쳐집니다. 벽면은 살아 숨 쉬는 듯 미세하게 맥동하고, 도시 곳곳의 염수 웅덩이에서는 비릿한 바다 냄새와 쇠비린내가 섞여 올라옵니다. 발걸음을 옮길 때마다 수십 개의 차가운 지성이 여러분의 정신을 훑고 지나가는 듯한 압박감이 관자놀이를 조여 옵니다.</div>
+</div>
             <p>일리시노크(Illithinoch)는 본래 언더다크(Underdark) 전역에서 세력을 떨쳤던 마인드 플레이어(Mind Flayer) 제국의 요새였으나, 수세기 전에 잊힌 곳이 되었습니다.
               몇 안 되는 약해진 마인드 플레이어들만이 남아 있을 때, 이 요새는 황폐하게 방치되었습니다. 남아 있던 마인드 플레이어들은 일리시노크(Illithinoch)의 장로 두뇌(elder
               brain)에게 봉사를 계속했지만, 그 장로 두뇌는 잃어버린 영광을 되찾는 데 집착하게 되었고, 많은 마인드 플레이어들이 노틱(Nothic)이라는 고통받는 괴물로 변이했습니다. 정신과
@@ -30910,7 +31787,19 @@ The characters might want to return to Phandalin or press on through the gate in
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h1 id="sec-467">제8장: 빛 없는 별 너머로</h1>
+            <h1 id="sec-467">제8장: 빛 없는 별 너머로 <button type="button" class="gm-link" data-gm-memo="gm-tip-ch8" aria-expanded="false" onclick="toggleGmMemo(event, 'gm-tip-ch8')" ondblclick="event.stopPropagation()">🏆 GM 팁: 최종전 & 축복 상기 <span class="gm-caret">▸</span></button></h1>
+<div class="gm-memo" id="gm-tip-ch8" data-gm-title="8장 · 소금물 미궁 길 안내 & 일바쉬 최종전 팁" data-gm-sec="#sec-467" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="gm-memo-header">
+    <span class="gm-memo-title">📌 8장 · 소금물 미궁 길 안내 & 일바쉬 최종전 팁</span>
+    <button type="button" class="gm-memo-close" onclick="toggleGmMemo(event, 'gm-tip-ch8', false)" aria-label="닫기">✕</button>
+  </div>
+  <div class="gm-memo-body">
+          <ul>
+            <li><strong>소금물 미궁(The Briny Maze):</strong> 비선형 미궁이라 플레이어들이 길을 잃고 지칠 수 있습니다. 기괴한 분위기는 유지하되, 보랏빛 맥동이나 소금 냄새 같은 감각적 단서로 진행 방향을 자연스럽게 알려주세요.</li>
+            <li><strong>축복(Blessing) 잊지 않기:</strong> 최종전(일바쉬의 굴절 / 감염된 장로 두뇌) 직전에 파티가 6장·8장에서 얻은 <strong>두마토인의 축복</strong>과 <strong>자기중심적 정신의 축복</strong> 효과를 한 번 상기시켜 주면 훨씬 멋진 피날레 전투가 됩니다.</li>
+          </ul>
+        </div>
+</div>
             <p>마인드 플레이어(Mind Flayer) 광신도들은 지하 요새 일리시노크(Illithinoch)를 떠나 먼 영역(Far Realm)으로 도망쳤습니다. 그곳에서 광신도들은 사악한 신
               일바쉬(Ilvaash)와 직접 교감하며, 판달린(Phandalin) 주변의 인간형 생물들을 마인드 플레이어로 변모시킬 사악한 의식을 시작합니다. 일바쉬의 숨겨진 영역 중심부에서, 광신도들은
               네더릴의(Netherese) 오벨리스크의 고대 마법을 사용하여 그들의 의식을 완성시키고 있습니다. 이 끔찍한 계획을 막을 수 있는 것은 캐릭터들뿐입니다!</p>
@@ -31259,7 +32148,17 @@ During this chapter, specific townspeople the characters might consult and locat
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h2 id="sec-474">소금물 미궁(The Briny Maze)</h2>
+            <h2 id="sec-474">소금물 미궁(The Briny Maze) <button type="button" class="scene-link" data-scene-id="scene-briny-maze" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-briny-maze')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h2>
+<div class="scene-box" id="scene-briny-maze" data-scene-chapter="8장" data-scene-title="소금물 미궁 (The Briny Maze)" data-scene-sec="#sec-474" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 소금물 미궁 (The Briny Maze)</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-briny-maze', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-briny-maze', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">현실의 경계를 넘어선 순간, 발목까지 차오르는 미지근한 소금물과 끝없이 뒤틀린 산호·살점 같은 벽면이 미궁처럼 이어집니다. 위와 아래의 감각이 흐려지고, 벽 너머에서는 거대한 심장 박동 같은 저주파가 울려 퍼집니다. 수면 위로 비친 여러분의 그림자는 때때로 본체보다 반 박자 늦게 움직이며, 미궁 깊은 곳에서 눈부시도록 차가운 보랏빛 광채가 맥동하고 있습니다.</div>
+</div>
             <p>먼 영역(Far Realm)에 있는 일바쉬(Ilvaash)의 영역은 섬뜩할 정도로 유기적인 터널과 방들이 뒤엉킨 혼란스러운 곳입니다. 그 안에 갇힌 이들은 전체적인 형태가 거대한 뇌를
               연상시킨다는 사실을 영원히 깨닫지 못할지도 모릅니다.</p>
             <p>소금물 미궁(The Briny Maze)에는 미궁의 전두엽에 고여 있는 뇌척수액이 축적되어 있습니다. 캐릭터들은 끝없는 공허(Endless Void)에 도달하기 위해 이 액체를 헤엄쳐
@@ -33707,7 +34606,17 @@ The purple worm doesn&#x27;t understand the significance of the hole and doesn&#
         </div>
         <div class="tr-grid">
           <div class="ko-pane" ondblclick="toggleSourceFromPane(this)">
-            <h1 id="sec-510">끝없는 공허</h1>
+            <h1 id="sec-510">끝없는 공허 <button type="button" class="scene-link" data-scene-id="scene-endless-void" aria-expanded="false" onclick="toggleSceneBox(event, 'scene-endless-void')" ondblclick="event.stopPropagation()">📜 장소 묘사 <span class="scene-caret">▸</span></button></h1>
+<div class="scene-box" id="scene-endless-void" data-scene-chapter="8장" data-scene-title="끝없는 공허 (최종 결전의 장)" data-scene-sec="#sec-510" onclick="event.stopPropagation()" ondblclick="event.stopPropagation()">
+  <div class="scene-box-header">
+    <span class="scene-box-title">📜 낭독용 장소 묘사 · 끝없는 공허 (최종 결전의 장)</span>
+    <div class="scene-box-actions">
+      <button type="button" class="scene-mini-btn" onclick="copySceneText(event, 'scene-endless-void', this)">📋 복사</button>
+      <button type="button" class="scene-mini-btn" onclick="toggleSceneBox(event, 'scene-endless-void', false)" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="scene-box-body">별빛 하나 없는 칠흑 같은 심연 위로 부서진 암석과 네더릴 오벨리스크의 거대한 파편들이 중력을 잃은 채 떠다니고 있습니다. 허공을 가로지르는 자줏빛 에너지의 폭풍이 현실을 찢어발기듯 번쩍이고, 그 중심에서 형언할 수 없는 고대 신격의 의지와 감염된 장로 두뇌의 끔찍한 맥동이 여러분의 정신을 뒤흔듭니다. 판달린과 이 세계의 운명을 건 최후의 결전이 지금 시작됩니다.</div>
+</div>
             <p>일바쉬(Ilvaash)의 영역의 중심부는 거대한 결절들이 기이한 섬들처럼 떠다니는 광활한 공허입니다. 이 느리게 굴러다니는 섬들 외에는, 끝없는 공허에는 단단한 땅이나 일관된 방향성이
               없습니다.</p>
           </div>
@@ -47516,19 +48425,201 @@ Special thanks to T. Alexander Stangroom and to the hundreds of playtesters whos
       document.documentElement.style.setProperty("--font-size", currentFont + "px");
     }
 
+    let searchHits = [];
+    let searchHitIdx = -1;
+
     function runSearch(q) {
       const term = q.trim().toLowerCase();
-      let firstHit = null;
+      searchHits = [];
+      searchHitIdx = -1;
+      const countEl = document.getElementById("searchCount");
+      const prevBtn = document.getElementById("searchPrevBtn");
+      const nextBtn = document.getElementById("searchNextBtn");
+
       document.querySelectorAll(".tr-block").forEach(block => {
-        block.classList.remove("search-hit");
+        block.classList.remove("search-hit", "search-current");
         if (!term) return;
-        if (block.textContent.toLowerCase().includes(term)) {
+        const koText = (block.querySelector(".ko-pane")?.textContent || "").toLowerCase();
+        const enPane = block.querySelector(".en-pane");
+        const enText = (enPane?.textContent || "").toLowerCase();
+        const hitKo = koText.includes(term);
+        const hitEn = enText.includes(term);
+        if (hitKo || hitEn) {
           block.classList.add("search-hit");
-          if (!firstHit) firstHit = block;
+          searchHits.push({ block, hitKo, hitEn });
         }
       });
-      if (firstHit) firstHit.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (!term) {
+        if (countEl) countEl.hidden = true;
+        if (prevBtn) prevBtn.hidden = true;
+        if (nextBtn) nextBtn.hidden = true;
+        return;
+      }
+
+      if (countEl) {
+        countEl.hidden = false;
+        countEl.textContent = searchHits.length ? `1/${searchHits.length}` : "0/0";
+      }
+      if (prevBtn) prevBtn.hidden = searchHits.length === 0;
+      if (nextBtn) nextBtn.hidden = searchHits.length === 0;
+
+      if (searchHits.length) {
+        focusSearchHit(0);
+      }
     }
+
+    function focusSearchHit(idx) {
+      if (!searchHits.length) return;
+      document.querySelectorAll(".tr-block.search-current").forEach(b => b.classList.remove("search-current"));
+      searchHitIdx = (idx + searchHits.length) % searchHits.length;
+      const { block, hitKo, hitEn } = searchHits[searchHitIdx];
+      block.classList.add("search-current");
+      const countEl = document.getElementById("searchCount");
+      if (countEl) countEl.textContent = `${searchHitIdx + 1}/${searchHits.length}`;
+
+      // Automatically open Original English pane when match is found in English text
+      const enPane = block.querySelector(".en-pane");
+      if (hitEn && enPane && enPane.hidden) {
+        const btn = block.querySelector(".en-toggle-btn");
+        if (btn) toggleSource(btn);
+      }
+      block.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function stepSearchHit(delta) {
+      if (!searchHits.length) return;
+      focusSearchHit(searchHitIdx + delta);
+    }
+
+    document.getElementById("searchInput")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && searchHits.length) {
+        e.preventDefault();
+        stepSearchHit(e.shiftKey ? -1 : 1);
+      }
+    });
+
+    // === Quick Original English Lookup Modal ===
+    let enIndexCache = null;
+
+    function buildEnIndex() {
+      if (enIndexCache) return enIndexCache;
+      let lastHeading = "서문";
+      enIndexCache = Array.from(document.querySelectorAll(".tr-block")).map((block, i) => {
+        const h = block.querySelector(".ko-pane h1, .ko-pane h2, .ko-pane h3");
+        if (h) {
+          // Strip inline GM pill text from heading label
+          const clone = h.cloneNode(true);
+          clone.querySelectorAll(".gm-link").forEach(el => el.remove());
+          const t = clone.textContent.trim();
+          if (t) lastHeading = t;
+        }
+        const enRaw = block.querySelector(".en-raw")?.textContent || block.querySelector(".en-rendered")?.textContent || "";
+        const koText = block.querySelector(".ko-pane")?.textContent || "";
+        return {
+          idx: i,
+          block,
+          heading: lastHeading,
+          enRaw,
+          enLower: enRaw.toLowerCase(),
+          koLower: koText.toLowerCase(),
+        };
+      });
+      return enIndexCache;
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function makeSnippet(text, term) {
+      const lower = text.toLowerCase();
+      const pos = lower.indexOf(term);
+      let start = pos >= 0 ? Math.max(0, pos - 70) : 0;
+      let end = pos >= 0 ? Math.min(text.length, pos + term.length + 140) : Math.min(text.length, 200);
+      let raw = text.slice(start, end).replace(/\s+/g, " ");
+      if (start > 0) raw = "…" + raw;
+      if (end < text.length) raw = raw + "…";
+      const safe = escapeHtml(raw);
+      const safeTerm = escapeHtml(term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return safe.replace(new RegExp(`(${safeTerm})`, "gi"), "<mark>$1</mark>");
+    }
+
+    function openEnLookupModal() {
+      const modal = document.getElementById("enLookupModal");
+      if (!modal) return;
+      modal.hidden = false;
+      const input = document.getElementById("enLookupInput");
+      if (input) {
+        input.focus();
+        if (input.value.trim()) runEnLookup(input.value);
+      }
+    }
+
+    function closeEnLookupModal() {
+      const modal = document.getElementById("enLookupModal");
+      if (modal) modal.hidden = true;
+    }
+
+    function runEnLookup(q) {
+      const term = q.trim().toLowerCase();
+      const resultsEl = document.getElementById("enLookupResults");
+      const metaEl = document.getElementById("enLookupMeta");
+      if (!resultsEl || !metaEl) return;
+
+      if (!term) {
+        metaEl.textContent = "검색어를 입력하면 일치하는 원문 블록이 바로 표시됩니다.";
+        resultsEl.innerHTML = "";
+        return;
+      }
+
+      const index = buildEnIndex();
+      const matches = [];
+      for (const item of index) {
+        const inEn = item.enLower.includes(term);
+        const inKo = item.koLower.includes(term);
+        if (inEn || inKo) {
+          matches.push({ item, inEn, inKo });
+        }
+      }
+
+      const shown = matches.slice(0, 60);
+      metaEl.textContent = matches.length
+        ? `총 ${matches.length}개 블록 발견${matches.length > 60 ? " (상위 60개 표시)" : ""} — 클릭하면 본문으로 이동해 원문을 바로 엽니다.`
+        : "일치하는 원문 또는 번역 내용이 없습니다.";
+
+      resultsEl.innerHTML = "";
+      shown.forEach(({ item, inEn }) => {
+        const card = document.createElement("div");
+        card.className = "en-result-card";
+        const snippet = inEn
+          ? makeSnippet(item.enRaw, term)
+          : makeSnippet(item.enRaw.slice(0, 220), term);
+        card.innerHTML = `
+          <div class="en-result-head">
+            <span class="en-result-title">${escapeHtml(item.heading)}</span>
+            <span class="en-result-badge">${inEn ? "EN 원문 일치" : "KO 일치 → 원문 보기"}</span>
+          </div>
+          <div class="en-result-snippet">${snippet}</div>
+        `;
+        card.addEventListener("click", () => {
+          closeEnLookupModal();
+          const enPane = item.block.querySelector(".en-pane");
+          if (enPane && enPane.hidden) {
+            const btn = item.block.querySelector(".en-toggle-btn");
+            if (btn) toggleSource(btn);
+          }
+          document.querySelectorAll(".tr-block.search-current").forEach(b => b.classList.remove("search-current"));
+          item.block.classList.add("search-current");
+          item.block.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        resultsEl.appendChild(card);
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeEnLookupModal();
+    });
 
     function jumpNextWarning() {
       const warns = Array.from(document.querySelectorAll(".tr-block.has-warning"));
@@ -47584,7 +48675,238 @@ Special thanks to T. Alexander Stangroom and to the hundreds of playtesters whos
       const saved = localStorage.getItem("dnd_tr_theme");
       if (saved && THEMES.includes(saved)) document.documentElement.setAttribute("data-theme", saved);
     } catch (e) { }
+  
+    // === Clean TOC Expand/Collapse ===
+    function toggleAllTocGroups() {
+      const groups = Array.from(document.querySelectorAll(".toc-group"));
+      const btn = document.getElementById("tocExpandAllBtn");
+      const allOpen = groups.every(g => g.open);
+      groups.forEach(g => g.open = !allOpen);
+      if (btn) btn.textContent = allOpen ? "전체 펼치기" : "전체 접기";
+    }
+
+    // === Inline GM Tips & Drawer ===
+    function toggleGmMemo(ev, memoId, forceState) {
+      if (ev) ev.stopPropagation();
+      const memo = document.getElementById(memoId);
+      const link = document.querySelector(`.gm-link[data-gm-memo="${memoId}"]`);
+      if (!memo) return;
+      const willOpen = typeof forceState === "boolean" ? forceState : !memo.classList.contains("open");
+      memo.classList.toggle("open", willOpen);
+      if (link) link.setAttribute("aria-expanded", String(willOpen));
+      syncAllGmBtn();
+    }
+
+    function syncAllGmBtn() {
+      const memos = Array.from(document.querySelectorAll(".gm-memo"));
+      const btn = document.getElementById("toggleAllGmBtn");
+      if (!btn || memos.length === 0) return;
+      const allOpen = memos.every(m => m.classList.contains("open"));
+      btn.textContent = allOpen ? "본문 메모 전체 접기" : "본문 메모 전체 열기";
+    }
+
+    function toggleAllGmMemos() {
+      const memos = Array.from(document.querySelectorAll(".gm-memo"));
+      const allOpen = memos.every(m => m.classList.contains("open"));
+      memos.forEach(m => toggleGmMemo(null, m.id, !allOpen));
+    }
+
+    function buildGmDrawer() {
+      const body = document.getElementById("gmDrawerBody");
+      if (!body) return;
+      body.innerHTML = "";
+      document.querySelectorAll(".gm-memo").forEach(memo => {
+        const title = memo.getAttribute("data-gm-title") || "GM 도움말";
+        const sec = memo.getAttribute("data-gm-sec") || "";
+        const content = memo.querySelector(".gm-memo-body")?.innerHTML || "";
+        const card = document.createElement("div");
+        card.className = "gm-drawer-card";
+        card.innerHTML = `
+          <div class="gm-drawer-card-head">
+            <span class="gm-drawer-card-title">📌 ${title}</span>
+            <button type="button" class="gm-jump-btn" onclick="jumpToGmMemo('${memo.id}', '${sec}')">위치 이동 ↗</button>
+          </div>
+          <div>${content}</div>
+        `;
+        body.appendChild(card);
+      });
+    }
+
+    function jumpToGmMemo(memoId, secHref) {
+      closeGmDrawer();
+      toggleGmMemo(null, memoId, true);
+      const target = document.querySelector(secHref) || document.getElementById(memoId);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function toggleGmDrawer() {
+      const drawer = document.getElementById("gmDrawer");
+      if (!drawer) return;
+      if (drawer.classList.contains("open")) closeGmDrawer();
+      else openGmDrawer();
+    }
+
+    function openGmDrawer() {
+      buildGmDrawer();
+      document.getElementById("gmDrawer")?.classList.add("open");
+      document.getElementById("gmDrawerBackdrop")?.classList.add("open");
+      document.getElementById("gmDrawerBtn")?.classList.add("active");
+    }
+
+    function closeGmDrawer() {
+      document.getElementById("gmDrawer")?.classList.remove("open");
+      document.getElementById("gmDrawerBackdrop")?.classList.remove("open");
+      document.getElementById("gmDrawerBtn")?.classList.remove("active");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeGmDrawer();
+    });
+
+  
+    // === Location Scene Descriptions (장소 묘사) ===
+    function toggleSceneBox(ev, sceneId, forceState) {
+      if (ev) ev.stopPropagation();
+      const box = document.getElementById(sceneId);
+      const link = document.querySelector(`.scene-link[data-scene-id="${sceneId}"]`);
+      if (!box) return;
+      const willOpen = typeof forceState === "boolean" ? forceState : !box.classList.contains("open");
+      box.classList.toggle("open", willOpen);
+      if (link) link.setAttribute("aria-expanded", String(willOpen));
+      syncAllSceneBtn();
+    }
+
+    function syncAllSceneBtn() {
+      const boxes = Array.from(document.querySelectorAll(".scene-box"));
+      const btn = document.getElementById("toggleAllSceneBtn");
+      if (!btn || boxes.length === 0) return;
+      const allOpen = boxes.every(b => b.classList.contains("open"));
+      btn.textContent = allOpen ? "본문 묘사 전체 접기" : "본문 묘사 전체 열기";
+    }
+
+    function toggleAllSceneBoxes() {
+      const boxes = Array.from(document.querySelectorAll(".scene-box"));
+      const allOpen = boxes.every(b => b.classList.contains("open"));
+      boxes.forEach(b => toggleSceneBox(null, b.id, !allOpen));
+    }
+
+    function copySceneText(ev, sceneId, btn) {
+      if (ev) ev.stopPropagation();
+      const text = document.getElementById(sceneId)?.querySelector(".scene-box-body")?.textContent?.trim() || "";
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        if (!btn) return;
+        const prev = btn.textContent;
+        btn.textContent = "복사됨!";
+        setTimeout(() => btn.textContent = prev, 1100);
+      });
+    }
+
+    function buildSceneDrawer() {
+      const body = document.getElementById("sceneDrawerBody");
+      if (!body) return;
+      body.innerHTML = "";
+      document.querySelectorAll(".scene-box").forEach(box => {
+        const ch = box.getAttribute("data-scene-chapter") || "";
+        const title = box.getAttribute("data-scene-title") || "장소 묘사";
+        const sec = box.getAttribute("data-scene-sec") || "";
+        const text = box.querySelector(".scene-box-body")?.textContent?.trim() || "";
+        const card = document.createElement("div");
+        card.className = "scene-drawer-card";
+        card.innerHTML = `
+          <div class="scene-drawer-card-head">
+            <span class="scene-drawer-card-title">[${ch}] ${title}</span>
+            <div style="display:flex;gap:4px;">
+              <button type="button" class="gm-jump-btn" onclick="copySceneText(event, '${box.id}', this)">복사</button>
+              <button type="button" class="gm-jump-btn" onclick="jumpToSceneBox('${box.id}', '${sec}')">이동 ↗</button>
+            </div>
+          </div>
+          <div class="scene-drawer-card-text">${text}</div>
+        `;
+        body.appendChild(card);
+      });
+    }
+
+    function jumpToSceneBox(sceneId, secHref) {
+      closeSceneDrawer();
+      toggleSceneBox(null, sceneId, true);
+      const target = document.querySelector(secHref) || document.getElementById(sceneId);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function toggleSceneDrawer() {
+      const drawer = document.getElementById("sceneDrawer");
+      if (!drawer) return;
+      if (drawer.classList.contains("open")) closeSceneDrawer();
+      else openSceneDrawer();
+    }
+
+    function openSceneDrawer() {
+      closeGmDrawer();
+      buildSceneDrawer();
+      document.getElementById("sceneDrawer")?.classList.add("open");
+      document.getElementById("sceneDrawerBackdrop")?.classList.add("open");
+      document.getElementById("sceneDrawerBtn")?.classList.add("active");
+    }
+
+    function closeSceneDrawer() {
+      document.getElementById("sceneDrawer")?.classList.remove("open");
+      document.getElementById("sceneDrawerBackdrop")?.classList.remove("open");
+      document.getElementById("sceneDrawerBtn")?.classList.remove("active");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeSceneDrawer();
+    });
+
   </script>
+
+  <!-- GM Tips Drawer -->
+  <div class="gm-drawer-backdrop" id="gmDrawerBackdrop" onclick="closeGmDrawer()"></div>
+  <aside class="gm-drawer" id="gmDrawer" aria-label="GM 도움말 모음">
+    <div class="gm-drawer-head">
+      <h3>💡 판델버 &amp; 지하: GM 도움말 모음</h3>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" class="tb-btn" id="toggleAllGmBtn" onclick="toggleAllGmMemos()" style="font-size:0.78rem;padding:4px 8px;">본문 메모 전체 열기</button>
+        <button type="button" class="tb-btn" onclick="closeGmDrawer()" style="font-size:0.78rem;padding:4px 8px;">닫기 ✕</button>
+      </div>
+    </div>
+    <div class="gm-drawer-body" id="gmDrawerBody"></div>
+  </aside>
+
+
+  <!-- Quick Original English Lookup Modal -->
+  <div id="enLookupModal" class="en-modal-backdrop" hidden onclick="if(event.target===this) closeEnLookupModal()">
+    <div class="en-modal" role="dialog" aria-label="영어 원문 빠른 찾기">
+      <div class="en-modal-head">
+        <h3>📖 영어 원문 빠른 찾기 (Original English Lookup)</h3>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <a class="tb-btn" href="./Phandelver%20and%20Below_%20The%20Shattered%20Obelisk.md" target="_blank" style="text-decoration:none;font-size:0.78rem;padding:4px 8px;" title="원본 마크다운 파일 열기">📄 원본 MD 열기 ↗</a>
+          <button type="button" class="tb-btn" onclick="closeEnLookupModal()" style="font-size:0.78rem;padding:4px 8px;">닫기 ✕</button>
+        </div>
+      </div>
+      <div class="en-modal-search">
+        <input type="search" id="enLookupInput" placeholder="영어 원문 또는 한국어 키워드 입력 (예: Cragmaw, Venomfang, Mind Blast, Obelisk)..." oninput="runEnLookup(this.value)">
+        <span id="enLookupMeta" class="en-lookup-meta">검색어를 입력하면 일치하는 원문 블록이 바로 표시됩니다.</span>
+      </div>
+      <div class="en-modal-results" id="enLookupResults"></div>
+    </div>
+  </div>
+
+
+  <!-- Location Scene Descriptions Drawer -->
+  <div class="gm-drawer-backdrop" id="sceneDrawerBackdrop" onclick="closeSceneDrawer()"></div>
+  <aside class="gm-drawer scene-drawer" id="sceneDrawer" aria-label="장소 묘사 모음">
+    <div class="gm-drawer-head scene-drawer-head">
+      <h3>📜 낭독용 장소 묘사 모음 (18곳)</h3>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" class="tb-btn" id="toggleAllSceneBtn" onclick="toggleAllSceneBoxes()" style="font-size:0.78rem;padding:4px 8px;">본문 묘사 전체 열기</button>
+        <button type="button" class="tb-btn" onclick="closeSceneDrawer()" style="font-size:0.78rem;padding:4px 8px;">닫기 ✕</button>
+      </div>
+    </div>
+    <div class="gm-drawer-body" id="sceneDrawerBody"></div>
+  </aside>
+
 </body>
 
 </html>
