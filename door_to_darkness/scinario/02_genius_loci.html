@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="parchment" data-lang="ko" data-view="story">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>02. 토지신 (Genius Loci) — CoC 7판 시나리오</title>
+  <style>
+    :root {
+      --bg: #f6f1e7; --surface: #fbf8f1; --surface-alt: #f0e8d8;
+      --text: #221d17; --muted: #6c6153; --accent: #7a1f24;
+      --accent-soft: rgba(122, 31, 36, 0.09); --gold: #b88a3e; --border: #ddd2bc;
+      --handout-bg: #f3ead7; --handout-border: #b89f74;
+      --keeper-bg: #eaf0eb; --keeper-border: #4d7558;
+      --en-bg: #eef2f7; --en-border: #b8c7dc;
+      --shadow: 0 2px 12px rgba(34, 29, 23, 0.07);
+      --font-size: 16.5px;
+    }
+    html[data-theme="dark"] {
+      --bg: #14161a; --surface: #1c1f25; --surface-alt: #242832;
+      --text: #e6e2da; --muted: #98a1b0; --accent: #df6d64;
+      --accent-soft: rgba(223, 109, 100, 0.14); --gold: #d4a654; --border: #303542;
+      --handout-bg: #221f19; --handout-border: #7a6848;
+      --keeper-bg: #1a251f; --keeper-border: #4f8c64;
+      --en-bg: #18202c; --en-border: #364963;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+    }
+    html[data-theme="light"] {
+      --bg: #f5f6f8; --surface: #ffffff; --surface-alt: #eef1f5;
+      --text: #1b1f24; --muted: #5c6672; --accent: #8b1e24;
+      --accent-soft: rgba(139, 30, 36, 0.08); --gold: #a97c2e; --border: #dfe3ea;
+      --handout-bg: #faf7ef; --handout-border: #c5b089;
+      --keeper-bg: #eef6f0; --keeper-border: #4a7c59;
+      --en-bg: #f1f5fb; --en-border: #bfd0e8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: var(--font-size); line-height: 1.82; word-break: keep-all; overflow-wrap: break-word;
+    }
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--gold)); z-index: 200;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 7px;
+      flex-wrap: wrap; padding: 10px 16px; background: var(--surface);
+      border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .topbar-title {
+      font-weight: 700; font-size: 0.96rem; color: var(--accent); margin-right: auto;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px;
+    }
+    .view-tabs { display: inline-flex; gap: 4px; background: var(--bg); padding: 3px; border-radius: 8px; border: 1px solid var(--border); }
+    .tab-btn {
+      padding: 5px 11px; border-radius: 6px; border: none; background: transparent;
+      color: var(--muted); cursor: pointer; font-size: 0.82rem; font-weight: 700; transition: 0.14s;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; }
+    .tab-btn.keeper-tab.active { background: var(--keeper-border); color: #fff; }
+    .search-box {
+      padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.84rem; width: 170px;
+    }
+    .tb-btn {
+      padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--text); cursor: pointer;
+      font-size: 0.81rem; font-weight: 600; transition: 0.14s;
+    }
+    .tb-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tb-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: calc(100vh - 54px); }
+    body.toc-hidden .layout { grid-template-columns: 1fr; }
+    body.toc-hidden .sidebar { display: none; }
+    .sidebar {
+      position: sticky; top: 54px; height: calc(100vh - 54px); overflow-y: auto;
+      padding: 16px 12px 48px; background: var(--surface); border-right: 1px solid var(--border);
+    }
+    .sidebar-header {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); margin: 0 8px 10px;
+    }
+    .sidebar-divider { border: none; border-top: 1px solid var(--border); margin: 16px 6px; }
+    .toc-item {
+      display: block; padding: 4px 8px; border-radius: 6px; text-decoration: none;
+      color: var(--text); font-size: 0.83rem; line-height: 1.38; margin-bottom: 2px;
+    }
+    .toc-item:hover { background: var(--accent-soft); color: var(--accent); }
+    .toc-l1 { font-weight: 700; color: var(--accent); margin-top: 8px; }
+    .toc-l2 { padding-left: 14px; font-weight: 600; margin-top: 4px; }
+    .toc-l3 { padding-left: 26px; color: var(--muted); font-size: 0.79rem; }
+    .handout-list { display: flex; flex-direction: column; gap: 5px; padding: 0 4px; }
+    .handout-link {
+      display: block; padding: 6px 9px; border-radius: 6px; text-decoration: none;
+      background: var(--handout-bg); border: 1px solid var(--handout-border);
+      color: var(--text); font-size: 0.8rem; line-height: 1.35; font-weight: 600;
+    }
+    .handout-link:hover { border-color: var(--accent); color: var(--accent); }
+    .content { max-width: 880px; width: 100%; margin: 0 auto; padding: 28px 36px 100px; }
+    html[data-lang="side"] .content { max-width: 1380px; }
+
+    /* Language visibility */
+    #enPanel, #enToc { display: none; }
+    html[data-lang="en"] #koPanel, html[data-lang="en"] #koToc { display: none; }
+    html[data-lang="en"] #enPanel, html[data-lang="en"] #enToc { display: block; }
+    html[data-lang="side"] #storyView {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; align-items: start;
+    }
+    html[data-lang="side"] #koPanel, html[data-lang="side"] #enPanel { display: block; }
+    html[data-lang="side"] #enPanel {
+      background: var(--en-bg); border: 1px solid var(--en-border); border-radius: 10px; padding: 18px 22px;
+    }
+    .lang-banner {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--border);
+    }
+
+    /* View Tabs (Story vs Keeper Notes) */
+    #keeperView { display: none; }
+    html[data-view="keeper"] #storyView { display: none !important; }
+    html[data-view="keeper"] #keeperView { display: block; }
+
+    /* Keeper Notes Tab Styling */
+    .kn-hero {
+      background: var(--keeper-bg); border: 1px solid var(--keeper-border); border-left: 5px solid var(--keeper-border);
+      border-radius: 10px; padding: 20px 24px; margin-bottom: 20px;
+    }
+    .kn-hero h2 { margin: 0 0 8px; border: none; padding: 0; color: var(--keeper-border); font-size: 1.4rem; }
+    .kn-meta { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+    .kn-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 18px 22px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .kn-card h3 { margin: 0 0 12px; color: var(--accent); font-size: 1.12rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .kn-card ol, .kn-card ul { margin: 0; padding-left: 1.4em; }
+    .kn-card li { margin-bottom: 8px; line-height: 1.72; }
+    .kn-handout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+
+    h1, h2, h3, h4, h5 {
+      color: var(--accent); line-height: 1.34; margin: 1.45em 0 0.55em;
+      font-family: "Noto Serif KR", "Batang", Georgia, serif; scroll-margin-top: 72px;
+    }
+    h1 { font-size: 1.88em; border-bottom: 2px solid var(--gold); padding-bottom: 8px; margin-top: 0.2em; }
+    h2 { font-size: 1.42em; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
+    h3 { font-size: 1.16em; }
+    h4 { font-size: 1.03em; color: var(--text); }
+    p { margin: 0.65em 0; }
+    ul { margin: 0.55em 0; padding-left: 1.5em; }
+    li { margin-bottom: 0.3em; }
+    .keeper-note {
+      margin: 14px 0; padding: 12px 16px; border-radius: 7px;
+      background: var(--keeper-bg); border: 1px solid var(--keeper-border); border-left: 4px solid var(--keeper-border);
+    }
+    .handout-callout {
+      margin: 14px 0; padding: 12px 16px; border-radius: 7px;
+      background: var(--handout-bg); border: 1px solid var(--handout-border); border-left: 4px solid var(--gold);
+    }
+    .table-wrap { overflow-x: auto; margin: 16px 0; }
+    .doc-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+    .doc-table th, .doc-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    .doc-table th { background: var(--surface-alt); color: var(--accent); font-weight: 700; }
+    .doc-img-wrap { margin: 18px 0; text-align: center; }
+    .doc-img-wrap img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .search-hit { background: rgba(250, 204, 21, 0.25); border-radius: 4px; outline: 2px solid var(--gold); }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .content { padding: 20px 18px 80px; }
+      html[data-lang="side"] #storyView { grid-template-columns: 1fr; }
+    }
+  
+    .kn-npc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .kn-npc-card {
+      background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--gold);
+      border-radius: 8px; padding: 12px 14px; font-size: 0.88rem; line-height: 1.65;
+    }
+    .kn-npc-card.role-ally { border-left-color: var(--keeper-border); }
+    .kn-npc-card.role-enemy { border-left-color: var(--accent); }
+    .kn-npc-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
+    .kn-npc-name { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+    .kn-role-badge {
+      font-size: 0.7rem; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+      background: rgba(184, 138, 62, 0.18); color: var(--gold);
+    }
+    .role-ally .kn-role-badge { background: rgba(77, 117, 88, 0.18); color: var(--keeper-border); }
+    .role-enemy .kn-role-badge { background: var(--accent-soft); color: var(--accent); }
+    .kn-npc-sub { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+    .kn-npc-desc { margin: 0 0 6px; }
+    .kn-npc-tip {
+      margin: 0; padding: 6px 9px; border-radius: 6px;
+      background: var(--surface); border: 1px dashed var(--border);
+      font-size: 0.82rem; color: var(--muted);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <header class="topbar">
+    <button type="button" class="tb-btn" onclick="document.body.classList.toggle('toc-hidden')">☰ 목차</button>
+    <div class="topbar-title">🕯️ 02. 토지신 (Genius Loci)</div>
+    <div class="view-tabs">
+      <button type="button" class="tab-btn active" id="tabStory" onclick="setView('story')">📖 시나리오 본문</button>
+      <button type="button" class="tab-btn keeper-tab" id="tabKeeper" onclick="setView('keeper')">🕯️ 키퍼 노트</button>
+    </div>
+    <button type="button" class="tb-btn" id="enToggleBtn" onclick="toggleOriginal()" title="한글 ↔ 영어 원문 전환">🌐 원문 보기 (EN)</button>
+    <button type="button" class="tb-btn" id="sideToggleBtn" onclick="toggleSide()" title="한글·영어 좌우 비교">좌우 비교</button>
+    <input type="search" id="searchInput" class="search-box" placeholder="본문 검색..." oninput="runSearch(this.value)">
+    <button type="button" class="tb-btn" onclick="adjustFont(-1)">A-</button>
+    <button type="button" class="tb-btn" onclick="adjustFont(1)">A+</button>
+    <button type="button" class="tb-btn" onclick="cycleTheme()">🎨 테마</button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div id="koToc">
+        <div class="sidebar-header">목차 · 한글 (32)</div>
+        <a class="toc-item toc-l1" href="#ko-1">지니어스 로키 (GENIUS LOCI, 토지신)</a>
+<a class="toc-item toc-l2" href="#ko-2">소개</a>
+<a class="toc-item toc-l2" href="#ko-3">수호자(키퍼) 정보</a>
+<a class="toc-item toc-l3" href="#ko-4">키퍼 팁: 탐사자들을 끌어들이는 법 (도입부 훅)</a>
+<a class="toc-item toc-l2" href="#ko-5">탐사자 끌어들이기</a>
+<a class="toc-item toc-l3" href="#ko-6">댄버스 주립 병원의 실제 역사에 대하여</a>
+<a class="toc-item toc-l2" href="#ko-9">댄버스 주립 병원 방문</a>
+<a class="toc-item toc-l3" href="#ko-10">키퍼 팁: 미쳐버릴 것 같은 공간</a>
+<a class="toc-item toc-l3" href="#ko-11">키퍼 팁: 모든 것을 지켜보고 있다</a>
+<a class="toc-item toc-l2" href="#ko-12">주의를 기울이는 로이고르</a>
+<a class="toc-item toc-l2" href="#ko-13">조사와 고찰</a>
+<a class="toc-item toc-l3" href="#ko-14">댄버스 주립 정신병원에 대하여</a>
+<a class="toc-item toc-l3" href="#ko-16">샤인 박사 조사하기</a>
+<a class="toc-item toc-l3" href="#ko-18">세일럼 병원의 샤인 문서</a>
+<a class="toc-item toc-l3" href="#ko-20">버거 박사 조사하기</a>
+<a class="toc-item toc-l3" href="#ko-21">존 해서른 치안판사 조사하기</a>
+<a class="toc-item toc-l2" href="#ko-22">원치 않는 시선</a>
+<a class="toc-item toc-l3" href="#ko-23">키퍼 팁: 사건을 계속 진전시켜라</a>
+<a class="toc-item toc-l3" href="#ko-24">앤드루 맥브라이드의 방문</a>
+<a class="toc-item toc-l2" href="#ko-26">래리 크로스웰 탈출 작전</a>
+<a class="toc-item toc-l2" href="#ko-27">그믐달 (삭망의 밤)</a>
+<a class="toc-item toc-l2" href="#ko-28">결말</a>
+<a class="toc-item toc-l3" href="#ko-29">보상</a>
+<a class="toc-item toc-l2" href="#ko-30">부록 A: 등장인물 및 괴물</a>
+<a class="toc-item toc-l3" href="#ko-31">로렌스 &amp;quot;래리&amp;quot; 크로스웰 (나이 52세, 작가이자 병원 수용자)</a>
+<a class="toc-item toc-l3" href="#ko-34">제임스 버거 박사 (나이 39세, 홀린 병원장)</a>
+<a class="toc-item toc-l3" href="#ko-37">앤드루 맥브라이드 (나이 56세, 병원 환자)</a>
+<a class="toc-item toc-l3" href="#ko-40">병원 소속 의사 (로이고르의 노예)</a>
+<a class="toc-item toc-l3" href="#ko-43">병원 조무사/보호사 (로이고르의 노예)</a>
+<a class="toc-item toc-l3" href="#ko-46">병원 간호사 (로이고르의 노예)</a>
+<a class="toc-item toc-l3" href="#ko-49">병원 환자</a>
+<a class="toc-item toc-l3" href="#ko-52">로이고르 (Lloigor, 물밑에서 포식하는 자)</a>
+      </div>
+      <div id="enToc">
+        <div class="sidebar-header">TOC · English (32)</div>
+        <a class="toc-item toc-l1" href="#en-1">GENIUS LOCI</a>
+<a class="toc-item toc-l2" href="#en-2">INTRODUCTION</a>
+<a class="toc-item toc-l2" href="#en-3">KEEPER INFORMATION</a>
+<a class="toc-item toc-l3" href="#en-4">KEEPER SUGGESTION: HOOKING THE INVESTIGATORS</a>
+<a class="toc-item toc-l2" href="#en-5">INVOLVING THE INVESTIGATORS</a>
+<a class="toc-item toc-l3" href="#en-6">ON THE ACTUAL HISTORY OF THE DANVERS STATE HOSPITAL</a>
+<a class="toc-item toc-l2" href="#en-9">VISITING DANVERS STATE HOSPITAL</a>
+<a class="toc-item toc-l3" href="#en-10">KEEPER SUGGESTION: THIS PLACE DRIVES ME CRAZY</a>
+<a class="toc-item toc-l3" href="#en-11">KEEPER SUGGESTION: HERE&amp;#x27;S LOOKING AT YOU</a>
+<a class="toc-item toc-l2" href="#en-12">THE LLOIGOR TAKES NOTICE</a>
+<a class="toc-item toc-l2" href="#en-13">RESEARCH AND RUMINATION</a>
+<a class="toc-item toc-l3" href="#en-14">Concerning the Danvers State Lunatic Asylum</a>
+<a class="toc-item toc-l3" href="#en-16">Researching Doctor Shine</a>
+<a class="toc-item toc-l3" href="#en-18">Shine&amp;#x27;s Papers At Salem Hospital</a>
+<a class="toc-item toc-l3" href="#en-20">Researching Doctor Berger</a>
+<a class="toc-item toc-l3" href="#en-21">RESEARCHING MAGISTRATE JUDGE JOHN HATHORNE</a>
+<a class="toc-item toc-l2" href="#en-22">UNWANTED ATTENTION</a>
+<a class="toc-item toc-l3" href="#en-23">KEEPER SUGGESTION: KEEP IT MOVING</a>
+<a class="toc-item toc-l3" href="#en-24">A Visit From Andrew MacBride</a>
+<a class="toc-item toc-l2" href="#en-26">BUSTING OUT LARRY CROSWELL</a>
+<a class="toc-item toc-l2" href="#en-27">THE DARK OF THE MOON</a>
+<a class="toc-item toc-l2" href="#en-28">CONCLUSION</a>
+<a class="toc-item toc-l3" href="#en-29">Rewards</a>
+<a class="toc-item toc-l2" href="#en-30">APPENDIX A: CHARACTERS AND MONSTERS</a>
+<a class="toc-item toc-l3" href="#en-31">LAWRENCE &amp;quot;LARRY&amp;quot; CROSWELL, age 52, writer and asylum captive</a>
+<a class="toc-item toc-l3" href="#en-34">DR. JAMES BERGER, age 39, possessed asylum superintendent</a>
+<a class="toc-item toc-l3" href="#en-37">ANDREW MACBRIDE, age 56, asylum patient</a>
+<a class="toc-item toc-l3" href="#en-40">STAFF PHYSICIAN, thrall to lloigor</a>
+<a class="toc-item toc-l3" href="#en-43">ASYLUM ORDERLIES, thralls to lloigor</a>
+<a class="toc-item toc-l3" href="#en-46">STAFF NURSE, thrall to lloigor</a>
+<a class="toc-item toc-l3" href="#en-49">ASYLUM PATIENTS</a>
+<a class="toc-item toc-l3" href="#en-52">THE LLOIGOR, the feaster under the water</a>
+      </div>
+      
+        <hr class="sidebar-divider">
+        <div class="sidebar-header">핸드아웃 (6)</div>
+        <div class="handout-list"><a class="handout-link" href="../02_genius_loci/h01_genius1_croswell_letter.html" target="_blank">📄 래리 크로스웰의 편지 ↗</a>
+<a class="handout-link" href="../02_genius_loci/h02_genius2_hospital_letter.html" target="_blank">📄 댄버스 주립 병원 공식 서신 ↗</a>
+<a class="handout-link" href="../02_genius_loci/h03_genius3_salem_news_amphitheater.html" target="_blank">📄 세일럼 뉴스 - 댄버스 병원 야외 원형극장 건립 ↗</a>
+<a class="handout-link" href="../02_genius_loci/h04_genius4_salem_news_shine_retires.html" target="_blank">📄 세일럼 뉴스 - 샤인 박사, 댄버스 병원에서 은퇴하다 ↗</a>
+<a class="handout-link" href="../02_genius_loci/h05_genius5_shine_papers.html" target="_blank">📄 세일럼 병원 기록보관소 - 윌리엄 샤인 박사의 문서 ↗</a>
+<a class="handout-link" href="../02_genius_loci/h06_genius6_danvers_herald_macbride.html" target="_blank">📄 댄버스 헤럴드 - 댄버스 정신병원에서 사망 사건 발생 ↗</a></div>
+    </aside>
+
+    <main class="content" id="mainContent">
+      <!-- 시나리오 본문 탭 -->
+      <div id="storyView">
+        <section id="koPanel">
+          <div class="lang-banner">🇰🇷 한국어 번역본 (상단 [원문 보기]로 영어 전환 가능)</div>
+          <h1 id="ko-1">지니어스 로키 (GENIUS LOCI, 토지신)</h1>
+<p><strong>브라이언 코트만쉬(Brian Courtemanche) 작</strong></p>
+<h2 id="ko-2">소개</h2>
+<p>이 시나리오는 2~6명의 플레이어에게 적합하지만, 약간의 수정을 거치면 1인 플레이어로도 진행할 수 있습니다. 배경은 보스턴에서 북쪽으로 18마일 떨어진, 아컴 및 세일럼과 그리 멀지 않은 매사추세츠주 댄버스입니다. 시대적 배경은 명목상 1925년이지만, 1920년대 중 어느 시점으로든 유연하게 조정할 수 있습니다.</p>
+<h2 id="ko-3">수호자(키퍼) 정보</h2>
+<p>댄버스 주립 정신병원(댄버스 주립 병원으로도 알려짐)은 해서른 언덕(Hathorne Hill) 꼭대기에 중세 성곽 수도원처럼 우뚝 솟아 있습니다. 붉은 벽돌과 슬레이트 지붕, 날카로운 모서리들, 그리고 시골 풍경을 내려다보는 영혼 없는 눈동자처럼 박힌 창문들로 이루어진 거대한 고딕 양식의 건축물입니다. 광활한 건물과 부지에는 환자 병동, 기숙사, 사무실, 진료실, 실험실, 주방, 작업실, 서비스 설비실, 온실, 차고, 예배당 등이 포함되어 있습니다. 이 모든 것은 미치광이들의 작은 도시가 바깥세상과의 접촉을 최소화하며 굴러가도록 갖추어져 있으며, 심지어 내세에 이르기까지 그러합니다. 언덕 비탈에는 연고 없는 외로운 환자들을 묻기 위한 빈민 묘지(무연고자 묘지)가 따로 자리 잡고 있습니다.</p>
+<p>병원 부지가 해서른 언덕 위에 자리 잡고 있다는 사실 자체가 이 시나리오에서 일어나는 모든 문제의 근원입니다. 수 세기 동안 이 언덕에는 로이고르(lloigor)가 웅크리고 있었으며, 이곳의 고립된 환경은 녀석의 우주적 염세주의에 안성맞춤이었습니다. 실체가 없고 눈에 보이지 않는 지성체이자 이 행성의 일시적 체류자인 로이고르 종족은, 흔들림 없는 명료함으로 우주의 진정한 본질을 직시합니다. 그들은 이 행성의 미숙한 구성도, 그 위의 모든 피조물이 지닌 타고난 역동성도 견뎌내지 못합니다.</p>
+<p>따라서 해서른 언덕은 언제나 저주받은 곳이었습니다. 식민지 시대에 로이고르는 이 언덕 꼭대기에 저택을 두고 살았던 세일럼의 치안판사 존 해서른(Judge John Hathorne)에게 사악한 영향력을 행사했습니다. 해서른은 무언가에 씐 사람처럼 의기양양한 광기에 차서 이른바 &#x27;세일럼 마녀&#x27;들을 기소하고 박해했습니다. 150년 후 바로 그 부지에 댄버스 주립 정신병원이 설립되자 로이고르는 다시금 요동치기 시작했습니다. 먹잇감으로 삼을 정신적으로 취약한 인간들이 모인 거대한 마을을 발견하고 깨어난 것입니다.</p>
+<p>댄버스 주립 정신병원은 오랫동안 로이고르의 지배 아래 놓여 있었습니다. 지역 주민들은 병원에서 일어나는 수많은 사고와 사망 사건을 한곳에 너무 많은 광인들이 수용된 데서 비롯된 불가피한 결과라고 여겼습니다. 하지만 1890년부터 1915년까지 병원장으로 재직한 윌리엄 샤인 박사(Dr. William Shine)가 부임하면서 모든 것이 바뀌었습니다. 세계를 여행하며 크툴루 신화에 대해 조예가 깊었던 샤인 박사는 댄버스의 진정한 상황을 꿰뚫어 보았습니다. 신화의 전형적인 징후를 알아챈 그는 언덕 비탈에 옛 지배자의 징표(엘더 사인)가 새겨진 커다란 화강암 원반을 신속하고 은밀하게 설치했습니다. 표식의 힘에 구속된 로이고르는 갇힌 몸이 되었고, 언덕의 거주자들에게 미치던 사악한 영향력도 저지되었습니다.</p>
+<p>시간이 흐르며 변화가 찾아왔습니다. 샤인 박사는 병원에서 은퇴했고, 제임스 버거 박사(Dr. James Berger)가 그 뒤를 이었습니다. 크툴루 신화도, 발밑에 도사린 공포도 알지 못했던 새 병원장은 환자들이 저수지를 내려다보는 웅장한 전망을 감상할 수 있도록 언덕에 야외 원형극장을 짓게 했습니다. 단순한 장식물로 여겨졌던 샤인 박사의 엘더 사인 원반은 철거되었습니다. 마침내 풀려난 로이고르는 맹렬한 복수심을 품고 돌아왔습니다.</p>
+<p>이 시나리오가 시작될 무렵, 한때 친절하고 총명했던 정신과 의사 버거 박사는 로이고르에 의해 잔혹하고 교활한 존재로 뒤틀려 버렸습니다. 버거는 댄버스 주립 정신병원을 자신의 사유 영지처럼 운영하며 수용된 환자들에게 고통을 안겨주고 있습니다. 삭망(그믐달)의 밤마다 로이고르의 변태적인 변덕을 만족시키기 위한 광포한 의식이 거행되며, 참가자들은 굴종의 희열 속에서 춤추며 서로의 몸을 훼손합니다. 버거는 병원의 물리적·사회적 고립과 자신의 높은 전문적 명망 덕분에 어떠한 처벌이나 의혹도 피해 가고 있습니다.</p>
+<h3 id="ko-4">키퍼 팁: 탐사자들을 끌어들이는 법 (도입부 훅)</h3>
+<p>플레이어들과 탐사자들의 흥미를 단숨에 사로잡는 한 가지 방법은, 로렌스 크로스웰을 이전 시나리오에서 부정기 광기에 빠졌던 &#x27;은퇴한&#x27; 이전 플레이어 탐사자로 변경하는 것입니다. 또는 끔찍한 부상을 입어 장기간의 요양이 필요했던 캐릭터가, 육체적인 치료를 마친 뒤 정신적인 상처를 회복하기 위해 댄버스에 입원한 것으로 설정할 수도 있습니다. 이 방식을 택하면 키퍼가 크로스웰을 은퇴한 탐사자로 바꾸는 약간의 수정이 필요하지만, 탐사자들이 옛 동료의 구조 요청에 반드시 주목해야 할 매우 강력한 동기를 부여해 줍니다.</p>
+<h2 id="ko-5">탐사자 끌어들이기</h2>
+<p>로렌스 &quot;래리&quot; 크로스웰(Lawrence &quot;Larry&quot; Croswell)은 뉴잉글랜드의 민담, 미신, 초자연적 현상을 전문으로 다루는 작가입니다. 언제나 새로운 전설이나 유령 이야기를 찾아다니는 크로스웰은 평생 독신으로 살며, 기괴한 취향을 공유하는 수많은 사람들을 포함해 뉴잉글랜드 전역에 걸친 폭넓은 인맥과 교우 관계를 유지해 왔습니다.</p>
+<p>크로스웰은 최근의 기행과 취재로 인해 영혼과 정신이 심하게 망가졌고, 결국 스스로 댄버스 주립 병원에 입원했습니다. 하지만 안식처를 찾기는커녕, 병원이 로이고르의 사악한 주술과 사디스트적인 폭군인 버거 병원장의 손아귀에 놓여 있음을 깨닫게 됩니다. 크로스웰은 동료 환자들과의 대화와 관찰을 통해 병원의 문제 배후에 무언가 초자연적인 존재가 도사리고 있다고 믿게 되었습니다. 작가의 이러한 탐색은 크로스웰을 감금하고자 하는 로이고르의 주의를 끌었습니다. 결국 (로이고르의 지배를 받는) 버거는 크로스웰의 댄버스 체류 기간을 무기한 연장하도록 손을 썼습니다. 온순하던 크로스웰에게는 &#x27;극도로 흥분 상태임&#x27;이라는 꼬리표가 붙었고, 가장 폭력적인 남성 환자들을 격리하는 병원의 J병동으로 이송되었습니다.</p>
+<p>J병동에 갇히기 직전, 크로스웰은 탐사자 친구 중 한 명에게 댄버스 병원에서 자신을 구해달라는 구원 요청 편지를 몰래 빼돌려 보낼 수 있었습니다. 키퍼는 탐사자 중 한 명을 골라 크로스웰의 편지를 받게 해야 합니다. 탐사자가 작가와 잘 아는 사이이거나, 과거에 서신을 주고받은 적이 있는 인물이어도 좋습니다. 혹은 크로스웰이 먼 친척 관계일 수도 있습니다. 선택된 탐사자에게 크로스웰의 편지(핸드아웃: 지니어스 1)를 건네주십시오. 편지는 줄이 쳐진 구겨진 종이에 연필로 급히 휘갈겨 쓴 뒤 접힌 봉투에 대충 쑤셔 넣어져 있습니다.</p>
+<h3 id="ko-6">댄버스 주립 병원의 실제 역사에 대하여</h3>
+<p>1878년에 설립된 댄버스 주립 병원은 시골의 반고립된 부지에 자리 잡고 있었습니다. 초기에는 환자들을 정상화하기 위해 &#x27;도덕 치료(Moral therapy)&#x27;가 사용되었습니다. 수용자들은 농사를 짓고, 온실을 짓고, 시설들을 잇는 터널을 파고, 공공설비를 보수하고, 지역 시장에 내다 팔 공예품을 만들었습니다. 그러나 설립 후 불과 수십 년 만에 병원은 과밀 수용과 인력 부족에 시달리게 되었습니다. 건강 회복을 위한 온건한 접근법은 전기충격 치료, 수치료, 인슐린 충격 요법, 뇌엽 절제술과 같은 거칠고 편의주의적인 시술로 대체되었습니다. 환자들은 약물에 취해 복종 상태가 된 채 병동 밖으로 거의 나오지 못했습니다.</p>
+<p>1990년대에 이르러 댄버스 병원은 과거의 흔적만 남은 황폐한 유령 시설로 전락했습니다. 수십 년간 이어진 예산 삭감과 수용 인원 감소로 인해 결국 1992년에 폐쇄되었습니다. 이후 15년 동안 버려진 채 방치되었습니다. 전해지는 바에 따르면 병원의 수많은 장비와 가구, 환자 기록들이 철조망 뒤에서 그대로 녹슬고 썩어갔다고 합니다. 마침내 불도저가 밀고 들어와 부지에 아파트 단지가 들어섰습니다. 본관 행정동의 전면 외벽만이 철거를 면했습니다. 인근의 빈민 묘지는 여전히 남아 있으며, 병원의 과거를 증언하는 마지막 유령들처럼 이름 없는 수많은 무덤으로 가득 차 있습니다.</p>
+<p>키퍼들은 폐쇄된 댄버스 주립 정신병원을 배경으로 한 공포 영화 《세션 나인》(Session 9, 2001, 브래드 앤더슨 감독)을 찾아보는 것이 도움이 될 수 있습니다. 이 영화를 보면 병원의 막대한 규모와 극도로 쇠락한 공간이 자아내는 기괴한 분위기를 체감할 수 있습니다.</p>
+<p>다음 날, 동일한 탐사자에게 또 다른 편지(핸드아웃: 지니어스 2)가 도착합니다. 이번 편지는 댄버스 주립 병원의 공식 레터헤드가 인쇄된 종이에 타자기로 작성되어 있습니다. 두 번째 편지를 읽고 [지식] 판정에 성공하면, 크로스웰이 격식 차린 본명인 &#x27;로렌스(Lawrence)&#x27;를 거의 쓰지 않고 대개 &#x27;래리(Larry)&#x27;로 통한다는 점을 떠올릴 수 있습니다. 또한 래리는 타자기를 절대 사용하지 않으며, 자필 원고를 고용한 타이피스트에게 구두로 불러주어 작성한다는 사실도 기억해 냅니다.</p>
+<h4 id="ko-7">핸드아웃: 지니어스 1</h4>
+<p>친애하는 이에게,</p>
+<p>자네도 알다시피, 나는 최근 초자연적인 현상을 탐사하다 겪은 일 때문에 정신적인 휴식을 취하고자 댄버스 주립 병원에 자진 입원했네. 하지만 댄버스를 선택한 것은 끔찍한 실수였어. 나는 지금 이곳에서 심각한 육체적, 정신적, 영적인 위험에 처해 있네. 이 장소에는 무언가 &#x27;그릇된 것&#x27;이 도사리고 있어. 그들은 나를 내보내 주지 않으려 하네. 이곳에선 우편물을 모두 검열하기에 이 편지를 몰래 빼돌려 보낼 수밖에 없었네.</p>
+<p>부디 와서 나를 이 끔찍한 곳에서 꺼내주게. 혼자 오는 것은 실수일 테니 동행을 데려오는 것이 현명할 걸세.</p>
+<p>자네의 친구,<br>래리 크로스웰</p>
+<h4 id="ko-8">핸드아웃: 지니어스 2</h4>
+<p>댄버스 주립 병원<br>매사추세츠주 댄버스 메이플가 450</p>
+<p>친애하는 이에게,</p>
+<p>이전에 보낸 제 편지는 부디 신경 쓰지 마십시오.</p>
+<p>잠시 불안 발작을 겪었던 것뿐입니다.</p>
+<p>이곳의 모든 것은 평안합니다. 찾아오지 마십시오.</p>
+<p>제게는 더 많은 휴식과 상담이 필요합니다.</p>
+<p>감사합니다.</p>
+<p>로렌스 크로스웰 올림</p>
+<h2 id="ko-9">댄버스 주립 병원 방문</h2>
+<p>&quot;그 건물을 처음 마주한 순간, 참을 수 없는 음울함이 내 영혼을 사로잡았다.&quot;<br>— 에드거 앨런 포, 《어셔가의 몰락》</p>
+<p>높다란 철문을 지나 시골 언덕길을 구불구불 올라가면 댄버스의 거대한 병원에 다다릅니다. 전면 탑이 있는 중앙 본관을 중심으로 양옆에 날개처럼 꺾여 배치된 병동들의 구조는 마치 날개를 펼친 박쥐를 연상시킵니다. 수많은 별채가 본관 단지를 둘러싸고 있으며, 활엽수와 상록수 숲도 우거져 있습니다. 풀밭과 숲이 언덕을 에워싸고 있습니다. 본래라면 아름다웠을 풍경이지만, 어딘가 납빛의 둔탁하고 생기 없는 기운이 감돌고 있습니다.</p>
+<p>해서른 언덕의 서쪽 비탈에는 거대한 타원형 저수지가 파여 있으며, 삼면이 나무로 둘러싸여 있고 동쪽 기슭은 병원을 마주보고 있습니다. 저수지 표면은 기묘하게도 거의 금속성의 청회색 광택을 띱니다. 언덕 동쪽 비탈에는 반원형의 야외 원형극장이 자리 잡고 있으며, 저수지 기슭을 배경으로 삼고 있습니다. 원형극장은 비교적 최근에 지어진 건축물로 보입니다.</p>
+<p>병원 부지에 발을 들인 탐사자가 [POW(정신력)] 판정에 성공하면, 피부로 와닿는 극심한 공포를 생생하게 느끼며 이성(Sanity) 포인트를 1점 잃습니다. [POW] 판정에서 대성공(Extreme success)을 거둔 탐사자는 더욱 불안한 기운을 감지합니다. 병원이 그들의 존재를 어떻게든 &#x27;인지&#x27;하고 있으며, 자신들의 방문을 적대시하고 있다는 섬뜩한 생각이 드는 것입니다. 텅 빈 채 응시하는 창문 하나하나가 마치 탐사자의 가장 은밀한 생각까지 꿰뚫어 보는 차갑고 영혼 없는 눈동자처럼 느껴집니다. 납빛의 짙은 어둠이 공간 전체를 집어삼키며 행복과 희망을 갉아먹습니다.</p>
+<p>중앙 행정동의 황량한 내부로 들어서면 탐사자들은 강한 소독약 냄새와 갓 닦아낸 축축한 바닥을 알아차립니다. 모든 창문에는 쇠창살이 덧대어져 있습니다. 환자복을 입은 무기력한 환자들은 나무 의자에 푹 쓰러져 있거나 목적 없이 비틀거리며 배회합니다. 험상궂은 인상의 접수 간호사가 방문객들을 병원장 제임스 버거 박사의 집무실로 퉁명스럽게 안내합니다. [관찰력(Spot Hidden)] 판정에 성공하면 간호사의 왼쪽 귀 절반이 씹히거나 뜯겨 나간 듯한 흔적을 포착할 수 있습니다.</p>
+<p>버거 박사는 30대 후반의 냉담하고 불친절한 남자로, 흰 가운을 입고 권위적인 클립보드를 들고 있습니다. 그의 집무실에는 액자에 담긴 수많은 학위증과 자격증, 커다란 책상, 서류로 넘쳐나는 캐비닛 몇 개, 그리고 성 조지와 용을 묘사한 기묘한 그림이 걸려 있습니다. 이 그림 속에서는 용이 성 조지를 물어뜯고 있으며, 내장이 파헤쳐진 그의 말이 근처에 쓰러져 있습니다. 그림은 대단히 정밀하며 매우 끔찍합니다. 그림에 대해 묻는다면 버거 박사는 병원을 성심껏 보살펴준 데 대해 환자들이 선물로 준 것이라고 퉁명스럽게 설명합니다.</p>
+<h3 id="ko-10">키퍼 팁: 미쳐버릴 것 같은 공간</h3>
+<p>이성 포인트 손실이 언제나 점액으로 뒤덮인 괴물의 출현이나 유혈이 낭자한 폭력 사태에서만 비롯되는 것은 아닙니다. 초자연적인 기운이 가득 찬 분위기 역시, 해당 장소에 무언가 근본적인 이상이 있다는 잠재의식적 경고로서 때때로 이성 판정을 요구할 수 있습니다. 이러한 판정은 예리한 플레이어들에게 해당 지역을 더 자세히 조사해야 한다는 경각심을 일깨워 줍니다. 단, 이러한 연출을 지나치게 남발하여 으스스한 장소마다 이성 포인트를 소진시키고 플레이어들의 인내심을 바닥내지 않도록 주의해야 합니다.</p>
+<p>벽에는 또한 《세일럼 뉴스》에 실렸던 사진이 액자에 걸려 있습니다. 병원 중앙 행정동 앞에서 젊고 행복해 보이는 버거 박사가 안경을 쓰고 미소 짓는 노신사와 악수를 나누는 모습입니다. 사진 아래 캡션에는 다음과 같이 적혀 있습니다. &#x27;제임스 버거 박사, 윌리엄 샤인 박사로부터 댄버스 주립 정신병원을 인계받다.&#x27;</p>
+<p>래리 크로스웰의 면회를 요청하면, 버거 박사는 환자가 극도로 흥분 상태여서 가장 난폭한 남성 환자들을 격리하는 J병동에 수용되어 있다고 알려줍니다. 현재로서는 면회가 일체 불가능하다는 것입니다. 만약 탐사자들이 ([법률], [의학], [위협], 또는 [설득] 판정에 성공하여) 강력히 밀어붙인다면, 버거 박사는 마지못해 짧은 면회를 허락합니다. 험악하고 과묵한 두 명의 간호조무사(보호사)가 잠긴 병동들을 지나 크로스웰에게로 탐사자들을 안내합니다. [심리학] 판정에 성공하면 병동의 모든 환자가 이 두 간호조무사를 극도로 두려워하고 있음을 감지할 수 있습니다.</p>
+<p>병동 안쪽으로 깊숙이 들어갈수록 환자들의 상태는 눈에 띄게 악화됩니다. 마침내 J병동에 도달했을 때, 탐사자들의 감각은 무자비하게 난타당합니다. 비명, 흐느낌, 기괴한 웃음소리가 복도를 타고 메아리치고, 강한 소독약 냄새조차 대소변의 악취를 가리지 못합니다. 문들은 육중한 철문으로 바뀝니다. 손가락, 손, 심지어 팔다리가 잘려 나간 충격적인 모습의 환자들이 수두룩합니다. 철문 뒤의 한 인물은 살점이 드러나 피고름이 흐르는 텅 빈 눈구멍으로 탐사자들을 응시합니다. 덜 훼손된 환자들조차 피부 곳곳에 긴 흉터와 깊이 파인 상처 자국이 가득합니다. 이에 대해 물으면 직원들은 &quot;감염이나 자해의 결과&quot;라며 퉁명스럽게 둘러댑니다. [관찰력] 판정에 성공하면 조무사 중 한 명의 손목에 부풀어 오른 붉은 흉터가 코트 소매 속으로 이어져 있는 것을 발견할 수 있습니다. 탐사자들이 직원들을 유심히 뜯어볼수록 반쯤 가려진 흉터와 신체 절단 흔적이 더 많이 드러나지만, 누구도 이에 대해 설명해주지 않습니다. J병동을 처음 방문하는 것만으로도 이성 판정이 필요합니다(성공 시 0점, 실패 시 1D2점 손실).</p>
+<p>크로스웰은 쇠약해진 몰골로 J-12호실 안에 갇혀 있습니다. 그는 (아직까지는) J병동의 다른 많은 환자들처럼 끔찍하게 신체가 훼손되지는 않았습니다. 크로스웰은 친구들을 보고 힘을 얻지만 근처에서 서성거리는 험악한 간수들의 눈치를 봅니다. 탐사자들이 조무사들에게 잠시 자리를 비켜달라고 요구하지 않는다면 크로스웰이 직접 요청할 것입니다. 조무사들은 환자를 말없이 노려보며 마지못해 물러납니다.</p>
+<p>감시의 눈길에서 잠시 벗어나자 크로스웰은 솔직하게 털어놓습니다.</p>
+<ul>
+<li>댄버스 주립 병원에는 무언가 끔찍하게 잘못된 일이 벌어지고 있다. 환자들은 죄수처럼 갇혀 지내며 직원들, 특히 버거 박사를 극도로 두려워한다.</li>
+<li>병원을 나가고 싶다는 의사를 밝히자마자 크로스웰은 J병동으로 유폐되었다. 본인이 스스로 걸어 들어와 입원했음에도 불구하고 지금은 사실상 죄수 신세다.</li>
+<li>J병동으로 쫓겨나기 전, 크로스웰은 H병동에 수용된 앤드루 맥브라이드(Andrew MacBride)라는 환자와 친해졌다. 크로스웰의 말에 따르면 &quot;맥브라이드 역시 다른 이들처럼 온전치 못하지만, 이곳에서 진짜 무슨 일이 벌어지고 있는지 알고 있는 유일한 사람 같다&quot;고 한다.</li>
+<li>버거 박사는 크로스웰에게 &quot;하늘이 그믐달을 맞이할 준비를 마칠 때 아주 특별한 경험을 하게 될 것&quot;이라고 협박했다. 이 말은 크로스웰을 깊은 공포로 몰아넣고 있다.</li>
+</ul>
+<p>잠시 후 조무사들이 돌아와 탐사자들을 원장실로 다시 호송합니다. 버거 박사는 크로스웰이 망상증에 걸린 위험인물이라는 핑계를 대며 어떤 상황에서도 퇴원을 허락하지 않습니다. 로이고르의 완벽한 노예가 된 버거(다른 직원들도 마찬가지)는 어떤 설득도 통하지 않는 상태입니다. 버거의 높은 사회적 지위와 권위 때문에, 높은 신용 등급이나 법적 연줄, 기타 사회적 이점을 가진 탐사자라 할지라도 버거가 계획한 운명으로부터 크로스웰을 제시간에 구해낼 만큼 빠르게 의사의 결정을 뒤집을 수는 없습니다.</p>
+<p>달력을 확인한 탐사자들은 밤하늘이 가장 어두워지는 삭망(신월/그믐달)이 불과 며칠 남지 않았음을 알게 됩니다. 이 남은 시간은 키퍼가 시나리오의 템포를 극적이고 긴박하게 조절할 수 있도록 유연하게 남겨져 있습니다. 탐사자들에게는 조사를 진행하고, 대책을 고민하며, 로이고르의 기괴한 위협을 체감할 수 있는 3일 정도의 시간이 주어져야 하지만, 촉박한 위기감은 유지되어야 합니다.</p>
+<p>이제 탐사자들은 딜레마에 직면합니다. 의사의 지시에 순응하여 친구를 정신병원에 갇히도록 내버려 둘 것인가, 아니면 실정법을 위반하는 한이 있더라도 친구를 탈출시킬 방법을 찾아낼 것인가?</p>
+<p>버거 박사와 병원 조무사들의 능력치는 &#x27;부록 A: 등장인물 및 괴물&#x27;에서 확인할 수 있습니다.</p>
+<h3 id="ko-11">키퍼 팁: 모든 것을 지켜보고 있다</h3>
+<p>해서른 언덕 근처에서 탐사자들이 말하고 행동하는 모든 것은 언덕 전체에 편재하는 로이고르에 의해 100% 관찰될 수 있음을 명심하십시오. 이 괴물은 버거 박사에게 텔레파시로 소통할 수 있으므로, 버거 역시 탐사자들의 행동과 의도를 초자연적으로 미리 감지하고 대처할 수 있습니다.</p>
+<h2 id="ko-12">주의를 기울이는 로이고르</h2>
+<p>해서른 언덕에 머무는 로이고르의 지각력은 언덕 전체에 스며들어 있습니다. 탐사자들이 현장에 도착한 순간부터 그들을 감지한 로이고르는 이들의 침입을 달가워하지 않습니다. 긴장감과 위험을 고조시키기 위해, 키퍼는 적절한 순간에 로이고르의 반응을 나타내는 다음 사건 중 일부를 발생시킬 수 있습니다.</p>
+<ul>
+<li>거구의 환자 하나가 탐사자 중 한 명을 기습하여 벽이나 탁자로 거칠게 밀쳐붙입니다. 그는 무쇠 같은 손으로 희생자의 어깨를 쥐어뜯듯 붙잡고 분노에 차 소리칩니다. &quot;너희가 뭘 알아? 도대체 뭘 아느냐고!&quot; 조무사들이 재빨리 개입하여 환자를 난폭하게 끌고 사라집니다. 음침한 직원들은 어떠한 사과나 해명도 내놓지 않습니다.</li>
+<li>썩은 물이 괸 얕은 웅덩이(물웅덩이, 세면대, 욕조 등) 속에서, 그렇게 얕은 물에는 도저히 들어갈 수 없을 만큼 거대한 파충류 형체의 무언가가 미끄러지듯 기어 나와 시야 밖으로 잠겨 사라집니다. 찰나의 환영에 불과하며, 얕은 웅덩이를 살펴보면 그 광경이 얼마나 터무니없는지 알 수 있습니다. 하지만 수면은 무언가가 물을 휘저어 놓은 것처럼 분명히 물결치고 있습니다. 이성 판정을 요구하십시오(성공 시 0점, 실패 시 1점 손실). 물 자체는 과학적 설명이나 화학 분석을 거부하는 기묘한 청회색 빛을 띱니다.</li>
+<li>무작위 탐사자(혹은 두 명)가 갑작스러운 독감 증세처럼 극심한 무력감과 오한에 휩싸입니다. 영향을 받은 탐사자는 [CON(건강)] 판정을 해야 하며, 실패 시 CON 5점을 잃습니다. 이렇게 잃은 능력치는 일시적으로 체력(HP)을 감소시킬 수 있습니다. 손실된 CON 수치는 병원을 벗어나 하룻밤 동안 휴식을 취하면 회복됩니다.</li>
+<li>계단을 내려가던 탐사자가 보이지 않는 힘에 의해 뒤에서 밀쳐집니다. 탐사자는 [DEX(민첩)] 판정에 성공해야 하며, 실패 시 험하게 굴러떨어져 1D4의 피해를 입습니다.</li>
+<li>탐사자들은 벽 타일에 분필로 무언가를 끼적이고 있는 환자 옆을 지나칩니다. 그 그림은 눈이 무수히 많이 달린 용을 닮은 두꺼비 형태의 흉측한 괴물입니다. 잠시 후, 탐사자들은 스케치북에 소름 끼칠 정도로 똑같은 생물을 그리고 있는 또 다른 환자를 지나치게 됩니다. 더 나아가자, 한 조무사가 문에 묻은 핏자국을 닦아내고 있는 모습이 목격됩니다. 그 핏자국 역시 동일한 괴물을 연상시키는 형태로 칠해져 있어, 이성 판정을 유발합니다(성공 시 0점, 실패 시 1D2점 손실).</li>
+<li>병원 내부나 부지에서 촬영한 모든 사진은 새까맣게 현상되며, 나침반은 자성을 잃고 먹통이 됩니다.</li>
+</ul>
+<h2 id="ko-13">조사와 고찰</h2>
+<h3 id="ko-14">댄버스 주립 정신병원에 대하여</h3>
+<p>댄버스 병원의 역사를 조사하려는 탐사자들은 현지의 여러 도서관과 역사 학회를 이용할 수 있습니다. 가까운 곳으로는 댄버스의 피바디 인스티튜트 도서관(시립 도서관), 인근 세일럼에 있는 피바디 에식스 박물관 부속 필립스 도서관, 댄버스 역사 학회, 그리고 댄버스 시청의 공공기록 보관소가 있습니다. 또한 지역 신문사인 《댄버스 헤럴드》와 《세일럼 뉴스》의 기사 아카이브도 존재합니다. 아래에 나열된 각 단서 뒤의 이탤릭체 괄호에는 단서를 발견할 수 있는 장소와 추천 기능 판정이 명시되어 있습니다.</p>
+<ul>
+<li>댄버스 주립 정신병원 자체에 대해 조사하면 기본적인 설립 사실이 밝혀집니다. 1876년에 당시로서는 천문학적인 금액인 150만 달러를 들여 건설되었으며, 부지 면적은 200에이커에 달하고, 환자 수(1925년 기준 약 2,775명), 직원 명부, 재정 보고서 등 일상적인 행정 내역들이 나옵니다. (<em>발견 장소: 시청 또는 지역 도서관. 기능: 회계 또는 자료 조사</em>)</li>
+<li>병원 단지가 들어선 땅은 과거 세일럼 마녀 재판의 수석 치안판사이자 약 20여 명의 &#x27;마녀&#x27;들을 재판에 넘겨 투옥하고 사형에 처하게 만든 장본인, 존 해서른 판사의 저택이 있던 곳입니다. 해서른은 자신의 행동을 단 한 번도 회개하지 않은 유일한 집행관이었습니다. (<em>발견 장소: 지역 도서관 또는 역사 학회. 기능: 역사, 법률, 자료 조사, 또는 오컬트</em>)</li>
+<li>신문 기사들에 따르면 이 병원은 만성적인 과밀 수용 상태이며, 매사추세츠주의 불안정하고 극빈한 시민들을 위한 최후의 수용소 역할을 하고 있다고 합니다. (<em>발견 장소: 지역 도서관 또는 신문사. 기능: 자료 조사</em>)</li>
+<li>완공 직후부터 병원에는 불길한 악명이 따라붙었는데, 수많은 사고와 환자 사망 사건이 끊이지 않았기 때문입니다. 이 불안했던 초창기 시절에 대해 공식적이고 결론적인 조사가 이루어진 기록은 없습니다. (<em>발견 장소: 지역 도서관, 역사 학회 또는 신문사. 기능: 역사, 법률, 자료 조사</em>)</li>
+<li>댄버스의 초대 병원장이었던 워런 A. 헤릭 의학박사(Warren A. Herrick, M.D.)는 1890년 병원 계단에서 굴러떨어져 재직 중 사망했습니다. 같은 해 윌리엄 샤인 박사가 후임 원장으로 임명되었습니다. 샤인 박사가 부임한 직후 병원의 사고와 사망률은 극적으로 급감했습니다. (<em>발견 장소: 지역 도서관, 역사 학회, 신문사, 시청. 기능: 자료 조사</em>)</li>
+</ul>
+<p>신문사, 시청, 지역 도서관 중 어디에서든 [자료 조사] 판정에 성공하면 3년 전의 《세일럼 뉴스》 기사(핸드아웃: 지니어스 3 참조)를 발굴해 낼 수 있습니다. 기사 옆에는 인부들이 물가에 무릎을 꿇고 커다란 돌 원반의 파편들을 들고 있는 사진이 실려 있습니다. 그 파편들은 별의 윤곽선 안에 불꽃이 갇혀 있는 형태의 상징을 나타내고 있습니다. [크툴루 신화] 판정에 성공하면 이 상징이 &#x27;엘더 사인&#x27;임을 알아봅니다. 실패하더라도 [오컬트] 판정에 성공하면 파편에 신비주의적 표식이 새겨져 있음을 알 수 있으나, 구체적인 의미나 목적까지는 파악하지 못합니다.</p>
+<p>만약 탐사자들이 단서를 찾는 데 실패한다면, 자비로운 키퍼는 말이 많은 사서, 친절한 서기, 혹은 이야기보따리를 풀어놓기 좋아하는 붙임성 좋은 기자를 등장시킬 수 있습니다. 이들은 [설득], [매혹], [말재주] 판정에 성공하거나 술 한잔을 대접받는 대가로 몇 가지 세부 정보를 들려줄 수 있습니다.</p>
+<p>샤인 박사, 버거 박사, 존 해서른 판사를 특정하여 심층 조사함으로써 추가 단서를 발견할 수도 있습니다.</p>
+<h4 id="ko-15">핸드아웃: 지니어스 3</h4>
+<p><strong>댄버스 병원장, 환자들을 위한 야외 원형극장 건립</strong></p>
+<p>댄버스 주립 정신병원의 인부들이 오늘 환자들을 위한 소규모 원형극장 건립을 위해 첫 삽을 떴다. 수용자들은 병원 저수지 옆의 목가적인 야외 환경에서 조용한 대화 공간, 시 낭독회, 음악 공연을 즐길 수 있게 될 전망이다. 제임스 버거 병원장은 &quot;물과 흙이 만나는 아름다운 장소가 될 것&quot;이라고 밝혔다.</p>
+<p>환자이자 수석 인부로 참여한 앤드루 맥브라이드는 원형극장이 들어설 언덕 비탈에 박혀 있던 예술적 문양이 새겨진 커다란 화강암 원반을 부수고 제거하는 데 자신의 팀이 다소 애를 먹었다고 덧붙였다. 병원의 전임 원장이었던 윌리엄 샤인 박사는 해서른 언덕 비탈에 이 원반을 설치한 바 있다. 세계 여행가였던 샤인 박사는 이 화강암 원반이 병원에 행운을 가져다주는 상징이라고 믿었던 것으로 알려졌다.</p>
+<p>지역 주민들은 정신질환자들을 위해 원형극장을 짓는 데 드는 비용에 의문을 제기하고 있다. 그러나 버거 박사는 &quot;우리는 모든 시민, 특히 너무나 취약하거나 상처를 입어 더 넓은 세상의 흐름에 동참할 수 없다고 여겨지는 이들의 복지를 위해 힘써야 한다는 점을 기억해야 합니다&quot;라고 밝히며 원형극장 건립을 옹호했다.</p>
+<h3 id="ko-16">샤인 박사 조사하기</h3>
+<p>전임 댄버스 병원장 윌리엄 샤인의 행적을 조사하던 탐사자들은 [자료 조사] 판정에 성공하여 《세일럼 뉴스》 기사 하나(핸드아웃: 지니어스 4 참조)를 찾아냅니다.</p>
+<p>지역 주민들과 직접 어울리는 방식을 선호하는 탐사자들은 세일럼과 댄버스 지역 사회를 돌아다니며 샤인 박사에 대해 수소문할 수 있습니다. 전직 동료, 상점 주인, 지역 주민들에게 샤인 박사에 대한 기억을 털어놓게 하려면 필요에 따라 [설득], [말재주], [매혹], 또는 [위협] 판정을 요구하십시오.</p>
+<ul>
+<li>세일럼 토박이인 샤인 박사는 1890년부터 1915년까지 댄버스 병원을 운영했습니다. 평생 독신이었으며, 자신이 돌보는 환자들과 주변 사람들을 진심으로 아끼는 듯했습니다. 그는 은퇴 직후인 1916년에 노환(자연사)으로 세상을 떠났습니다.</li>
+<li>댄버스에 부임하기 전, 샤인 박사는 의사이자 세계 여행가였습니다. 그는 아프리카와 아시아 같은 전 세계 이국적인 지역을 탐험했습니다. 그 시대 사람으로서는 드물게, 샤인 박사는 자신이 만난 원주민들이 현대 세계에 유익을 줄 수 있는 귀중한 지식을 지니고 있다고 인정했습니다.</li>
+<li>샤인 박사가 부임하기 전 병원의 평판은 암담했습니다. 사고가 끊이지 않았고, 규율은 해이했으며, 환자 회복률은 바닥을 쳤습니다. 샤인 박사가 이 모든 것을 바꾸어 놓았습니다. 그의 25년 재임 기간 동안 병원은 모범적인 치료 센터로 다시 태어났습니다.</li>
+<li>은퇴할 당시 샤인 박사는 자신의 개인 문서와 연구 기록을 세일럼 병원의 기록보관소에 기증했습니다.</li>
+</ul>
+<h4 id="ko-17">핸드아웃: 지니어스 4</h4>
+<p><strong>샤인 박사, 댄버스 병원에서 은퇴하다</strong></p>
+<p>세일럼 출신의 윌리엄 샤인 박사가 25년간 몸담았던 댄버스 주립 정신병원 원장직에서 물러난다. 뛰어난 학식과 온화한 성품, 진보적인 치료법으로 명망 높은 샤인 박사는 환자 복지를 위해 시설을 쇄신한 공로를 인정받고 있다. 그가 부임했던 1890년 이전만 해도 병원은 악명에 시달렸고 직원들의 사기는 바닥이었으며, 환자 사고율과 사망률은 전국 최고 수준에 달했었다.</p>
+<p>샤인 원장은 자신이 성공적으로 이끌었던 병원만큼이나 때때로 별난 면모를 보이기도 했다. 오랜 독자들은 샤인 박사가 부임한 지 1년도 채 되지 않았을 때, 납세자들의 세금을 들여 부지 내 저수지 가장자리에 조각된 화강암 원반을 설치해 불만을 샀던 일을 기억할 것이다. 샤인 박사는 원장직에서 물러나는 지금도 그 장식용 원반을 절대 건드리지 말고 그대로 둘 것을 완강히 요구하고 있다. 이러한 기벽에도 불구하고, 오랜 재임 기간 동안 병원을 성공 신화로 탈바꿈시킨 그의 역량은 길이 남을 유산이 될 것이다.</p>
+<p>젊은 시절 이국적인 세계 각지를 누빈 여행가였던 샤인 박사는 이제 고향인 세일럼에서 조용한 은퇴 생활을 고대하고 있다고 밝혔다. 박사는 자신의 개인 문서와 연구 기록을 세일럼 병원에 기증하겠다는 뜻을 전했다.</p>
+<p>자신의 후임자인 제임스 버거 박사에 대해 샤인 박사는 아낌없는 찬사를 보냈다. &quot;버거 박사는 의심할 여지 없이 고통받는 이들의 진정한 보호자이자 기관의 훌륭한 주인이 되어줄 것입니다.&quot; 샤인 박사는 덧붙였다. &quot;버거 박사가 오래된 돌들은 그대로 묻어두고, 대신 병원의 밝은 미래에 온 신경을 집중해 주기를 진심으로 바랍니다.&quot; 본지는 샤인 박사의 길고 행복한 은퇴 생활을 기원한다.</p>
+<h3 id="ko-18">세일럼 병원의 샤인 문서</h3>
+<p>샤인 박사의 기록물은 기증된 이래 병원 기록보관소의 먼지 쌓인 구석에 방치되어 있었습니다. 보관소는 [법률], [설득], [매혹], 또는 [말재주] 판정에 성공해야 출입할 수 있습니다. 안으로 들어가 [자료 조사] 판정에 성공하면 문서를 찾아낼 수 있습니다.</p>
+<p>기록의 대부분은 전 세계를 누빈 여행기를 포함하여 샤인 박사의 개인적·직업적 삶에 대한 일상적인 내용들입니다. 그러나 끈기 있게 서류를 살펴보면 가치 있는 수확(핸드아웃: 지니어스 5 참조)을 얻을 수 있습니다.</p>
+<h4 id="ko-19">핸드아웃: 지니어스 5</h4>
+<p><strong>1890년 6월 2일</strong><br>병원을 괴롭히는 재앙의 뿌리는 깊으며, 내 존경하는 동료들이라면 결코 이성적이고 질서 정연한 우주의 일부로 받아들이지 못할 부류의 것이다. 진실로 내가 품은 확신을 동료들에게 털어놓는다면, 나는 관리자가 아니라 바로 이 벽 안에 갇힌 환자 신세가 되고 말 것이다. 그러나 나는 과거 여행길에서 이러한 참상을 목격한 적이 있기에 신속히 행동해야만 한다. 내 의심을 눈치챈 그 존재가 나를 향해 움직이기 시작했다. 하지만 나는 머나먼 옛날 그 기묘한 고대 도시에서 배운 수호의 주문을 읊었고, 지금까지는 무사할 수 있었다. 나는 서둘러 해서른의 원반을 찾아내야 한다. 그리하여 이곳의 모든 이를 괴롭히고 가뜩이나 상처 입고 취약한 정신들을 뒤틀어 놓는 그 괴물을 잠재워야 한다. 해서른은 그 원반을 이교도의 악령 숭배 상징이라 여겨 치워버렸다. 광신적인 설교자가 저지른 얼마나 끔찍한 실수인가. 하늘이 도와 부디 내가 그 원반을 찾을 수 있기를, 그리고 찾아낸다면 그것이 해서른 언덕 위에서 우리 모두를 옥죄어 오는 그 존재를 억누를 수 있기를 간절히 기도한다.</p>
+<p><strong>1890년 11월 12일</strong><br>해서른의 원반을 찾아냈다. 짐작했던 대로, 그것은 언덕의 대지와 공기 속에 똬리를 튼 존재를 막아서는 아득한 옛 시대의 고대 표식(Elder Sign)이었다. 다행스럽게도 원반은 오랜 세월과 방치 속에서도 놀라울 만큼 온전하게 보존되어 있었다. 표면에 새겨진 문양은 처음 놓였던 그날처럼 선명하다. 대체 누구의 손으로 새겨진 것일까? 그런 아득한 태고의 신비는 깊이 파고들지 않는 편이 현명하리라. 이제 내 과업은 그것을 언덕 위에 다시 설치하여, 그 족속들이 늘 그러하듯 이 세계를 물려받은 우리 인간들에게 적의를 품은 그 괴물을 굴복시키는 것이다.</p>
+<p><strong>1890년 12월 3일</strong><br>마침내 해냈다. 표식이 대지 위에 놓였고, 언덕에 웅크리고 있던 존재는 불안정한 혼수 상태로 억눌려 들어갔다. 납세자들은 병원에 그런 &#x27;쓸모없는 장식품&#x27;을 설치하는 데 든 비용을 따져 묻고 있지만, 그들이 철거를 강제할 만큼 심각한 위협은 되지 못하며 그 진짜 목적 또한 천만다행으로 까맣게 모르고 있다. 그러나 진실을 아는 자들에게 이 표식은 현재와 미래를 지켜줄 결계가 되어줄 것이다. 벌써 환자들과 직원들에게서 회복의 기미가 보인다. 마치 길고 긴 생시의 악몽에서 깨어나는 것처럼.</p>
+<p><strong>1915년 5월 7일</strong><br>내 후임자를 만났다. 제임스 버거 박사는 쾌활하고 유능한 젊은이로 보인다. 적극적인 성품을 지닌 그 젊은 의사에게, 나는 언덕 위 저수지 가장자리에 놓인 원반을 절대로 치우지 말라고 신신당부했다. 과연 그가 내 경고에 귀를 기울일까? 그 먼 옛날 내가 왜 그 원반을 심어두었는지에 대한 진짜 이유를 그에게 털어놓을 수는 없었다. 그저 원반을 건드리지 않고 두는 것이 얼마나 중요한지 강조하기 위해 개인적인 감상이라는 핑계를 꾸며대야만 했다. 그가 원반을 방치해 두겠다는 약속을 부디 기억해 주기를 기도할 뿐이다.</p>
+<h3 id="ko-20">버거 박사 조사하기</h3>
+<p>댄버스 시청에서 몇 시간 동안 서류를 뒤적이며 [자료 조사] 판정에 성공하면, 탐사자들은 버거 박사가 댄버스에 부임하기 전 맡았던 직책들을 밝혀낼 수 있습니다. 또는 의학적 배경을 가진 탐사자라면 [어려운 지식(Hard Know)] 판정 성공으로 아래 사실들을 기억해 낼 수 있습니다.</p>
+<ul>
+<li>댄버스 주립 정신병원장이 되기 전, 버거 박사는 텍사스주 오스틴에 있는 주립 정신병원에서 성공적인 경력을 쌓았습니다. 그곳에서 그는 상냥하고 철저히 전문적인 의사로 알려져 있었습니다.</li>
+<li>버거 박사의 경력은 흠잡을 데 없이 완벽하지만, 최근 몇 년 동안은 학술지 기고나 학회 참석이 눈에 띄게 뜸해졌습니다. 동료들은 그가 과밀 수용된 댄버스 시설의 과중한 업무에 짓눌려 있기 때문일 것이라 짐작했습니다.</li>
+<li>버거 박사는 약 10년 동안 댄버스 병원을 총괄해 왔습니다. 최근 몇 년간 그는 동료들과의 연락을 끊었고, 영문을 몰라 어리둥절해하는 동료들의 접근조차 노골적으로 꺼려왔습니다.</li>
+<li>버거 박사는 미혼이며 인근에 직계 가족도 없습니다. 그는 병원 내에 개인 용도로 마련된 관사에서 생활하고 있습니다.</li>
+</ul>
+<h3 id="ko-21">존 해서른 치안판사 조사하기</h3>
+<p>지역 도서관이나 댄버스 역사 학회에서 해서른 언덕 또는 그 이름의 기원이 된 존 해서른 판사에 대해 조사하면, [자료 조사] 또는 [역사] 판정 성공 시 다음 사실들이 드러납니다.</p>
+<ul>
+<li>병원이 들어선 땅은 세일럼 마녀 재판의 수석 치안판사였던 존 해서른 판사의 저택이 있던 곳입니다. 해서른은 20명에 가까운 마녀들을 재판에 넘겨 투옥하고 처형한 장본인입니다. 해서른은 자신의 행동을 회개하지 않은 유일한 집행관이었습니다.</li>
+<li>본래 세일럼 출신이었던 해서른은 1690년에 이 언덕으로 거처를 옮겼습니다. 언덕은 지역 내에서 &#x27;마녀들의 땅&#x27;이자 과거 원주민들이 악마나 정령들과 거래하던 장소로 알려져 있었습니다. 과거 언덕 꼭대기에는 이교도 문양이 새겨진 고대 석제 원반이 놓여 있었습니다. 원주민들은 그 원반을 숭배하며 &quot;하늘에서 내려온 자&quot;가 돌을 놓아 언덕을 배회하던 악령을 짓밟아 봉인했다고 전했습니다.</li>
+<li>독실한 청교도였던 해서른은 원반을 치워버리고 이 땅을 신의 이름으로 차지하겠다 선언하며 그 자리에 저택을 지었습니다. 원반의 행방(그리고 문양에 대한 상세한 묘사)은 역사적 기록에서 사라졌습니다.</li>
+<li>붙임성 있는 인물은 아니었지만, 해서른은 세일럼에서 공정하고 공평무사한 판사로 명성을 쌓았습니다. 그러나 언덕에 집을 지은 직후 그의 성격은 극적으로 변했습니다. 판사는 공사(公私) 양면에서 대단히 앙심 깊고 잔혹해져 수많은 원수를 만들었습니다. 해서른은 마녀로 의심되는 자들을 잔혹하게 박해하고 충격적인 광기로 마녀사냥의 불길을 지폈으며, 그 끔찍한 결과는 오늘날까지도 이 지역에 깊은 상흔으로 남아 있습니다.</li>
+</ul>
+<h2 id="ko-22">원치 않는 시선</h2>
+<p>&quot;그대가 심연을 들여다볼 때, 심연 역시 그대를 들여다본다.&quot;<br>— 프리드리히 니체</p>
+<p>조사를 진행하는 과정에서 탐사자들은 누군가 자신을 감시하고 미행하고 있음을 깨닫게 됩니다. 도서관, 신문사 등에서 [관찰력] 판정에 성공하면, 탐사자의 지각 경계선 언저리를 맴돌고 있는 수상한 인물을 발견합니다. 그를 똑바로 쳐다보거나 다가가려 하면 그는 재빨리 인파 속으로 숨어 사라집니다. [INT(지능)] 판정에 성공하면 이 &#x27;스파이&#x27;들의 얼굴 중 하나가 평상복을 입은 병원 직원임을 기억해 냅니다. 만약 어떻게든 그를 구석에 몰아넣는다면(키퍼는 룰북의 추격 규칙을 활용해도 좋습니다), 그는 혐의를 완강히 부인하지만 [심리학] 판정에 성공하면 그것이 거짓말임을 간파할 수 있습니다. 계속 추궁당하면 이들은 험악한 태도로 돌변하여 &quot;그냥 내버려 두라&quot;, &quot;몸 성히 살고 싶으면 댄버스에서 손을 떼라&quot;며 은근한 협박을 가합니다. 틈만 나면 스파이는 지나가는 버스에 뛰어오르거나 대기 중인 차를 타고 달아나려 할 것입니다. 이들은 버거 박사의 명령을 받아 탐사자들을 감시하고 동태를 살피고 있는 중입니다. 그들 역시 버거를 두려워하므로 목숨이 위태로운 지경에 이르지 않는 한([어려운 위협] 판정 성공) 배후가 누구인지 자백하지 않습니다.</p>
+<p>병원 직원들의 능력치는 &#x27;부록 A: 등장인물 및 괴물&#x27;에 나와 있습니다.</p>
+<h3 id="ko-23">키퍼 팁: 사건을 계속 진전시켜라</h3>
+<p>크툴루의 부름은 조사, 탐정 활동, 정보 수집을 중시한다는 점에서 다른 많은 롤플레잉 게임과 차별화됩니다. 뛰어난 [자료 조사] 기능이나 라틴어 독해 능력을 갖춘 캐릭터가, 사격술이 뛰어나거나 육체적 위력을 과시하는 다른 캐릭터들보다 궁극적으로 상황을 타개하는 데 훨씬 큰 활약을 펼칠 수도 있습니다. 하지만 [자료 조사]나 [관찰력] 등의 판정에 실패했다고 해서 조사가 완전히 교착 상태에 빠지게 내버려 두어서는 안 됩니다. 탐사자들은 실패하기 마련이며, 때로는 처참하게 실패할 것입니다. 긴장 재판정(Pushed roll)을 허용하고(선택 규칙인 행운 포인트 소모를 사용하는 경우 이를 포함하여), 시나리오의 맥락 안에서 그 결과를 적절히 해석해 주십시오. 모험이 계속 앞으로 나아가도록 유용한 정보를 제공할 창의적이고 대안적인 방안을 고민해야 합니다. 비록 재판정에 실패하더라도 정보 자체는 얻어낼 수 있지만, 그 발견의 대가가 훨씬 가혹해질 뿐이라는 점을 잊지 마십시오!</p>
+<p>예를 들어, 사건을 진행시키기 위해 어지러운 도서관에 숨겨진 일기를 반드시 찾아내야만 하는 상황이라면, 플레이어들에게 일기를 찾을 기회를 여러 번 제공하십시오. 재판정 실패는 정보를 즉시 찾지 못해 도서관에서 너무 많은 시간을 허비하게 됨을 의미할 수 있습니다. 혹은 실패한 판정 때문에 탐사자들이 노련한 NPC에게 도움을 청해야 하는 상황이 발생할 수도 있습니다. (키퍼가 즉흥적으로 만들어낸) 그 NPC는 협조의 대가로 뇌물이나 부탁을 요구하며 탐사자들의 처지를 곤란하게 만들 수 있습니다. 때로는 판정에 실패했더라도 특정 정보가 빠진 채 사건을 그대로 밀고 나가야 할 수도 있습니다. 애초에 그 단서가 절대적이지 않은 경우도 있기 때문입니다. 키퍼는 필요할 때 플레이어들에게 또 다른 진행 경로를 제공할 준비가 되어 있어야 합니다. 요컨대, 주사위 굴림 실패는 시나리오의 파멸을 의미하는 것이 아니며, 단지 흥미진진한 방식으로 상황을 복잡하게 꼬아줄 뿐입니다.</p>
+<p>만약 시나리오 본문에 특정 단서가 지역 도서관에서 발견된다고 적혀 있는데 탐사자들이 시청으로 직행했다면, 키퍼는 단서의 위치를 도서관에서 시청으로 조용히 옮겨서 탐사자들이 필요한 정보를 얻고 행동을 진전시키도록 만들 수 있습니다. 탐사자들(그리고 플레이어들)은 그 단서가 원래 도서관에 있으려 했다는 사실을 결코 눈치채지 못할 것입니다. 중요한 것은 그들이 필요한 정보를 찾아냈고 조사가 진척될 수 있다는 점입니다. 실제 플레이 중에 시나리오 원안을 티 나지 않게 유연하게 수정하는 것은 세션을 활기차게 이끌고 테이블의 모두가 즐거운 시간을 보내도록 돕는 전형적인 키퍼의 재량입니다.</p>
+<p>모든 방법이 실패하고 플레이어들이 완전히 길을 잃어 어디로 가야 할지 갈피를 잡지 못한다면, 그때야말로 &#x27;아이디어 굴림(Idea roll)&#x27;을 사용할 때입니다. 이를 통해 놓쳤던 가장 중요한 단서를 제공하고 시나리오를 다시 궤도에 올려놓을 수 있습니다.</p>
+<p>탐사자들이 집요하게 조사를 계속한다면 협박의 수위는 더욱 거세집니다.</p>
+<ul>
+<li>한밤중에 특정 탐사자의 집(혹은 친구 집이나 호텔)으로 전화벨이 울립니다. 수화기를 들면 쉭쉭거리는 정적과 툭툭 끊기는 잡음만이 들려옵니다. 그러나 선 반대편에 무언가가 도사리고 있다는 감각이 소름 끼치도록 생생하게 전해집니다.</li>
+<li>탐사자의 자동차가 파손되고 타이어가 찢겨 나갑니다. 앞 유리에 피로 손가락 그림을 문질러 그린 난잡한 자국이 남아 있습니다. 그 그림은 눈이 여러 개 달린 용의 형태를 닮았습니다.</li>
+</ul>
+<p>병원 사람들에게서 사실상 무제한에 가까운 마력 포인트를 끌어다 쓸 수 있는 로이고르는, 탐사자들을 표적으로 점찍었기에 원거리에서도 위해를 가할 수 있습니다. 염동력을 사용하는 로이고르로 인해 탐사자들에게는 불운한 사고들이 연이어 닥칩니다. 다음과 같은 연출을 추천합니다.</p>
+<ul>
+<li>주행 중인 자동차의 운전대가 운전자의 통제를 벗어나 갑자기 제멋대로 꺾입니다. [자동차 운전] 판정에 성공하지 못하면 사고가 발생합니다. 차에 탄 탑승자들은 각각 1D6의 피해를 입습니다.</li>
+<li>머리 위 창문에서 무거운 신문 뭉치 다발이 떨어져 내리며 1D4의 타격을 줄 수 있습니다. 탐사자는 [회피] 판정에 성공해야 이를 피할 수 있습니다.</li>
+<li>탐사자가 지역 주민이거나 친구 집에 묵고 있는 경우, 지하실 파이프가 뜯겨 나가 막대한 침수 피해가 발생합니다. 이는 누전을 일으켜 전기를 차단시킬 것입니다. 기이하게도 주거지로의 무단 침입 흔적은 전혀 없는데도 파이프는 명백히 인위적으로 훼손되어 있습니다.</li>
+<li>지하실이나 지하 배수로 쪽에서 들려오는 큰 소음에 이끌려 탐사자가 내려갑니다. 내려가는 도중 로이고르가 염동력으로 희생자를 밀쳐냅니다. 탐사자는 [어려운 STR(근력)] 판정에 성공해야 하며, 실패 시 굴러떨어져 1D4의 피해를 입습니다.</li>
+<li>[POW] 판정을 통해, 탐사자는 등 뒤에서 적의에 찬 시선이 꽂히는 기괴한 위압감을 느낍니다. 낯선 이가 탐사자를 악의에 차 노려보고 있습니다. [심리학] 판정에 성공하면 자신이 방금 공격당할 뻔했다는 섬뜩한 확신을 얻습니다. 그 관찰자는 다가가 추궁하면 홱 돌아서서 잰걸음으로 떠나버립니다. 모자란 사람처럼 보이는 그 낯선 이는 자신의 행동을 조리 있게 설명하지 못하며, 방금 일조차 까맣게 잊어버린 듯 보입니다.</li>
+</ul>
+<h3 id="ko-24">앤드루 맥브라이드의 방문</h3>
+<p>버거 박사는 환자 앤드루 맥브라이드를 일부러 &quot;탈출&quot;시킵니다. 버거는 맥브라이드에게 가장 성가시게 구는 탐사자를 제거하라고 지시했으나, 일은 계획대로 흘러가지 않습니다. 밤중에 잠에서 깬 탐사자는 자신의 침대 맡에 거구의 그림자가 드리워져 있는 것을 목격합니다. 맥브라이드는 공격적인 태도와 거친 목소리를 지녔지만, 물리적인 해를 가할 생각은 없습니다. 다음 내용을 소리 내어 읽어주거나 적절히 각색하십시오.</p>
+<p>&quot;내 말 똑똑히 들어. 난 앤디 맥브라이드야. 놈들도 내가 빠져나온 걸 알고 있어. 놈들은 네놈들이 다시는 병원 근처에 얼씬도 못 하게 내가 처리하길 바랐지. 하지만 난 그러는 대신 말해선 안 될 걸 알려주러 왔다! 그러니 잘 들어! 병원에는 끔찍한 무언가가 살고 있어. 아주 오랜 옛날부터 줄곧 거기 있었지. 그건 벽과 복도와 정원 속에 깃들어 사는 힘이야. 버거 놈은 다음 그믐밤에 그 괴물한테 네 친구 래리를 제물로 바칠 생각이라고. 래리 녀석에겐 시간이 얼마 없어!&quot;</p>
+<p>경고를 마친 맥브라이드는 어둠 속으로 홀연히 사라집니다. 그가 다녀간 지 채 하루도 지나지 않아, 탐사자들은 《댄버스 헤럴드》에 실린 기사(핸드아웃: 지니어스 6)를 보게 됩니다.</p>
+<p>댄버스 경찰서나 신문사 편집국을 찾아간 탐사자들은 [법률], [설득], [매혹], 또는 [말재주] 판정에 성공하여 더 자세한 내막을 알아낼 수 있습니다. 보도에 따르면 맥브라이드는 스스로 손목을 그어 과다출혈로 사망했다고 합니다. 연고자가 없기에 맥브라이드는 해서른 언덕의 빈민 묘지에 묻힐 예정입니다. 진실을 말하자면, 맥브라이드는 탐사자들에게 비밀을 누설했다는 이유로 병원 직원들에게 살해당한 것입니다.</p>
+<h4 id="ko-25">핸드아웃: 지니어스 6</h4>
+<p><strong>댄버스 정신병원에서 사망 사건 발생</strong></p>
+<p>댄버스 주립 병원은 나이 미상의 환자 앤드루 맥브라이드의 사망 소식을 전했다. 맥브라이드는 오늘 이른 아침 자신의 병실에서 숨진 채 발견되었다. 제임스 버거 병원장은 사인을 자살로 발표했다. &quot;이러한 비극이 일어날 때마다 비통함을 금할 수 없습니다.&quot; 버거 박사는 말했다. &quot;하지만 우리 품에 들어오는 모든 영혼을 다 구제할 수는 없는 법입니다. 이제 그는 더 좋은 곳으로 떠났습니다.&quot; 맥브라이드에게는 알려진 유족이 없다.</p>
+<h2 id="ko-26">래리 크로스웰 탈출 작전</h2>
+<p>행동파 탐사자들은 기괴한 위협의 안갯속을 헤매는 대신 댄버스 병원에 직접 잠입하여 친구를 안전하게 빼내기로 결심할 수도 있습니다. 시나리오의 흐름이 마지막 클라이맥스 의식 장면을 향해 유도되도록 쓰여 있기는 하지만, 탐사자들이 그믐달 의식이 치러지기 전에 크로스웰을 구출하기 위해 기발하고 헌신적인 작전을 펼친다면 키퍼는 자연스럽게 그 흐름을 수용해야 합니다. 플레이어들이 친구를 해방하기 위해 긴장감 넘치는 침투 작전을 세우고 실행하며 즐거워하고 있다면, 단지 결말 장면을 보여주겠다는 이유만으로 그들을 억지로 레일로드(강제 진행)에 태울 이유는 없습니다.</p>
+<p>크로스웰 구출을 위한 침투는 서스펜스와 위험이 가득 차도록 키퍼가 원하는 만큼 어렵고 위험하게 만들 수 있습니다. 이런 침투 작전은 결코 쉬운 일이 아닙니다. 하지만 키퍼는 탐사자들의 역량에 맞춰 난이도를 적절히 조정하여, 도전적이되 불가능하지는 않도록 만들어 주어야 합니다. 명석한 사서들과 노령의 고서학자들로 이루어진 팀이라면, 역전의 사설탐정과 총잡이 모험가들로 구성된 파티보다 훨씬 덜한 물리적 저항에 부딪히게 해야 할 것입니다. 기억에 남는 장면을 만드는 핵심은 바로 &#x27;긴장감&#x27;입니다.</p>
+<p>병원 부지 둘레는 10피트(약 3미터) 높이의 쇠창살 담장으로 둘러싸여 있으며, 건장한 조무사들이 2인 1조로 순찰을 돕니다. 몇몇 예외를 제외하면 조무사들은 지적 능력이나 도덕적 인품보다는 주로 완력 위주로 고용된 자들입니다. 버거 박사를 거스르는 것을 두려워하고 로이고르의 지배를 받고 있지만, 이 옹졸한 자들 중 일부는 뇌물, 협박, 혹은 거짓 회유에 넘어갈 수도 있습니다. 병원 문들은 대체로 견고하게 잠겨 있으며([어려운 STR] 판정으로 부수거나 [열쇠공] 판정으로 자물쇠를 따야 함), 몇몇 조무사와 간호사들은 허리띠에 철그렁거리는 열쇠 꾸러미를 차고 있거나 앞치마 주머니에 넣고 다닙니다. 시설 곳곳의 도구 보관함이나 의료 캐비닛은 정의를 위한 잠입 공작에 유용한 온갖 도구를 제공해 줄 수 있습니다.</p>
+<p>순찰 중인 조무사들에게 발각된 자들은 곤봉에 맞아 제압당한 뒤 곧장 버거 박사에게 끌려갑니다. 원장은 어떠한 공식 보고도 올리지 않고 침입자들을 감금합니다. 고문과 다음 그믐밤에 치러질 로이고르를 향한 인신공양이 예정되어 있습니다. 그러나 로이고르는 언덕 위 인간들이 벌이는 이 쥐와 고양이 놀이를 흥미롭게 여겨, 붙잡힌 탐사자들에게 영문 모르게 감방 문이 열려 있거나 기괴할 정도로 뜻밖의 행운이 따르는 상황을 허락할 수도 있습니다.</p>
+<p>해서른 언덕에 스며든 사악하고 완벽하게 이질적인 지성체, 로이고르는 침투 작전에 어떻게 반응할까요? 괴물은 침입자들이 과연 어떻게 행동하는지 냉정하게 관망하며 그들이 뿜어내는 불안감의 풍미를 음미하기 위해 사건이 흘러가도록 내버려 둘 수도 있습니다. 혹은 온갖 초자연적 수단을 동원해 침입자들을 괴롭히고 공포에 빠뜨리면서도, 한편으로는 구출 임무를 완수하도록 내버려 둘 수도 있습니다. 결국 제물로 바칠 포로를 잃어버린 광기 어린 원장의 절망과 분노의 발작 역시, 다음 그믐밤에 그 포로를 제물로 받아먹는 것만큼이나 로이고르의 흥미를 끌기 때문입니다. 로이고르는 인간의 증오, 공포, 비참함에서 양분을 빨아먹는 사악한 외계 지성체입니다. 좌절한 버거 박사의 분노를 포식하는 동시에 탐사자들의 불안감에 흠뻑 젖어들 수 있다면, 로이고르에게는 그것으로 충분히 만족스럽습니다.</p>
+<p>로이고르가 지배하는 병원의 광기를 넘어서서, 총을 쏘며 요란하게 침투한 자들은 공권력 및 언론과도 충돌하게 될 수 있습니다. 사정을 모르는 외부인들은 탐사자들의 황당무계한 변명보다는 범죄자들에 의한 뻔뻔한 환자 납치극이라는 버거의 주장을 훨씬 더 신뢰할 것이기 때문입니다.</p>
+<h2 id="ko-27">그믐달 (삭망의 밤)</h2>
+<p>&quot;나는 약하고 상처 입은 자들 속에 깃들어 산다.&quot;<br>— 《세션 나인》</p>
+<p>마침내 그믐달의 밤이 찾아왔고, 버거 원장은 래리 크로스웰을 로이고르에게 제물로 바칠 계획을 세웁니다. 직원들이 이 타락한 의식에 참여할 수 있도록 버거 박사는 이날 저녁 정원 순찰을 돌던 조무사들을 모두 불러들입니다. 그 덕분에 신중한 탐사자라면 아무런 방해 없이 의식이 열리는 장소로 잠입할 수 있습니다. 키퍼는 이 사실을 플레이어들에게 곧이곧대로 알려주지 말고, [은신(Stealth)] 판정을 요구하여 계속 손에 땀을 쥐게 만들어야 합니다.</p>
+<p>운명의 밤 자정, J병동에서 시작된 횃불 행렬이 저수지 가장자리의 야외 원형극장을 향해 느릿느릿 발걸음을 옮깁니다. 횃불들은 으스스한 청록색 불꽃을 뿜어냅니다(초자연적인 현상처럼 보이지만, [화학] 판정에 성공하면 횃불에 황산구리와 염화구리를 발라 불꽃을 청록색으로 물들였다는 것을 알아낼 수 있습니다).</p>
+<p>탐사자들에게 작전을 세울 시간을 주십시오. 아마도 그들은 병원 부지에 몰래 숨어들어 적절한 은신처를 찾은 뒤, 상황을 지켜보다가 친구를 구하기 위해 난입하려 할 것입니다. 숨어서 지켜보는 동안, 다음 사항들을 알아차리기 위해 [관찰력] 판정을 요구하십시오(쌍안경을 미리 챙겨온 탐사자는 판정 없이 파악할 수 있습니다).</p>
+<ul>
+<li>의식 참여자들은 전원 병원 사람들입니다. 환자, 의사, 간호사, 조무사들로 구성되어 있습니다.</li>
+<li>바퀴 달린 이동식 침대(들것)에 결박된 래리 크로스웰이 끌려 나옵니다. 그는 원형극장 한가운데로 밀려 들어갑니다.</li>
+<li>무리의 선두에 선 버거 박사의 얼굴은 사악한 광신으로 가득 찬 가면과도 같습니다.</li>
+</ul>
+<p>사람들은 중앙의 빈 공간과 그 너머의 저수지를 마주보며 원형극장에 반원형으로 둘러섭니다. 버거 박사는 크로스웰이 묶인 침대 앞에 그들을 마주하고 섭니다. 의사는 낯선(미지의) 언어로 길고 불길한 기도문을 외칩니다. 그의 신호가 떨어지자마자, 군중은 짐승 같은 폭력의 광란에 빠져들어 서로를 공격하기 시작합니다. 살점이 물어뜯기고, 찢겨 나가며, 후벼 파입니다. 참가자들은 환희와 고통이 뒤섞인 황홀경 속에서 비명을 질러댑니다. 버거 박사는 이 폭력에 직접 가담하지 않고, 손뼉을 치며 이 광경을 보며 광기 어린 웃음을 터뜨립니다. 이 역겨운 광경을 목격한 탐사자들은 이성 판정을 해야 합니다(성공 시 1점, 실패 시 1D4점 손실).</p>
+<p>아래의 서술은 탐사자들이 개입하여 행동을 취하지 않았을 때 일어날 일들을 설명합니다. 탐사자들의 행동에 따라 적절히 변경하십시오. 앞서 언급했듯 의식을 카메라 필름에 담으려 해도 현상 결과물은 아무런 윤곽도 없이 새까맣게 타버립니다.</p>
+<p>광신도들은 비명을 지르며 저항하지 못하는 크로스웰을 향해 거듭 달려들어 주먹질을 하고, 발길질을 하며, 살점을 물어뜯습니다. 라운드마다 크로스웰은 기절하거나 사망할 때까지 1D2의 체력을 잃습니다. 탐사자들에게는 혼란을 뚫고 크로스웰에게 도달하여 그를 끌어낼 수 있는 시간이 불과 몇 라운드밖에 주어지지 않습니다.</p>
+<p>사태에 개입하는 탐사자들은 즉시 공격을 받습니다. 미치광이 같은 피의 갈증에 사로잡힌 참가자들은 자신의 안전 따위는 안중에도 없습니다. 난투에 휘말린 탐사자들에게 [어려운 관찰력] 판정을 요구하여, 원형극장 바로 앞 저수지 물속에서 무언가 기이한 일이 일어나고 있음을 눈치채게 하십시오. 난투에서 떨어져 뒤쪽에 머무는 탐사자들은 주사위 판정 없이도 저수지 깊은 곳에서 뿜어져 나오는 기괴한 청회색 빛을 목격할 수 있습니다. 몇 라운드가 지나면 거대한 용을 닮은 형체가 수면을 깨고 솟구쳐 오르며, 접시만 한 크기의 파충류 눈으로 자신을 기리기 위해 벌어지는 살육극을 무심하게 지켜봅니다. 이성 판정을 요구하십시오(로이고르 목격 시 성공 0점, 실패 시 1D8점 손실). 흉포한 위용에도 불구하고 로이고르는 직접 공격을 가하지 않으며, 자신에게 바쳐지는 고통을 만끽하며 막대한 양의 마력 포인트를 흡수합니다.</p>
+<p>방해가 있든 없든, 폭력적인 광란은 마침내 끝을 맺습니다. 피투성이가 되어 탈진한 참가자들은 병원을 향해 비틀거리며 흩어집니다(이후 며칠 동안 중상을 입은 이들은 &quot;사고를 당했다&quot;거나 &quot;환자에게 공격받았다&quot;는 식으로 보고됩니다). 마력 포인트로 배를 불린 로이고르는 다시 저수지 속으로 가라앉습니다.</p>
+<p>만약 탐사자들이 로이고르를 공격한다면, 그들은 파충류 형상을 한 괴물과 맞닥뜨리게 됩니다(능력치는 &#x27;부록 A&#x27; 참조). 탐사자들이 이 괴물에게 심각한 피해를 입힐 가능성은 극히 희박합니다(8포인트의 장갑 수치로 인해 대부분의 무기는 거의 무용지물에 가깝습니다). 탐사자들이 가하는 공격에 괴물이 아무런 타격도 입지 않는 것처럼 묘사하여, 핵심 목표가 괴물을 죽이는 것이 아니라 크로스웰을 구출해 도망치는 것임을 깨닫게 하십시오. 괴물과 싸우는 것은 확실한 죽음으로 이어질 뿐입니다. 몇 라운드가 흐른 뒤(키퍼가 적절하다고 판단할 때) 괴물은 싸움에 싫증을 느끼거나—혹은 상당한 부상을 입고—수면에 기이하고 초자연적인 청회색 막만을 남긴 채 실체를 지우고 사라집니다.</p>
+<p>하지만 로이고르는 끝내지 않았습니다. 의식이 방해받은 것에 불만을 품고, 이를 막지 못한 버거 박사를 무능하다고 판단한 로이고르는 타격을 가하기 위해 에너지를 집중합니다. 마력 포인트로 충만해진 로이고르는 파괴적인 광역 공격을 해방합니다. 원형극장 중심부를 기준으로 반경 10미터의 공기가 초자연적인 에너지 파동으로 일렁이기 시작합니다. 소리라기보다는 온몸으로 전해지는 깊은 진동이 공간 전체를 뒤흔듭니다. 탐사자들의 주의가 다른 곳에 쏠려 있다면, [듣기]나 [POW] 판정을 허용하여 이 비정상적인 진동을 감지하게 하십시오. 그들에게는 로이고르의 마법 소용돌이에 휩쓸리기 전에 그 지역을 벗어날 수 있는 4라운드의 유예가 주어집니다. 매 라운드마다 탐사자들은 [행운] 판정에 성공해야 합니다. 실패하면 광란에 빠진 참가자가 그 라운드 동안 전투를 걸어와 탈출을 가로막습니다. 기발한 방법으로 이 미치광이들을 따돌리는 탐사자에게는 기능 판정에 보너스 주사위를 보상으로 주십시오.</p>
+<p>마침내 원형극장은 10야드 이내의 모든 것에 1D100의 피해를 입히는 맹렬한 염동력 폭발과 함께 터져 나갑니다. 수많은 병원 광신도들과 원형극장 건물 자체가 분자 단위로 갈기갈기 찢겨 나갑니다. 거대한 내파로 인해 거대한 싱크홀이 형성되고 저수지의 물이 순식간에 차오릅니다. 현장에 있던 모든 사람은 [DEX] 판정을 해야 하며, 실패 시 바닥에 나뒹굴게 됩니다. 인근 댄버스 마을에서는 늦게까지 깨어 있던 주민들이 먼 곳에서 들려오는 우르릉거리는 천둥소리를 듣습니다. 버거 박사가 이 대혼란 속에서 살아남을지 여부는 키퍼의 재량에 달려 있습니다.</p>
+<h2 id="ko-28">결말</h2>
+<p>만약 탐사자들이 그믐달 밤까지 크로스웰을 구출하지 못한다면, 작가는 로이고르에게 제물로 바쳐집니다. 다음 날 지역 신문에는 지진이 발생했다는 기사가 실립니다. 로이고르는 언덕 밑에서 계속 살아 숨 쉬며, 다시 깨어날 날을 기다립니다.</p>
+<p>버거 박사가 살아남았다면, 탐사자들이 어떻게든 그의 악행을 폭로하지 않는 한 그는 병원에서 하던 짓을 계속할 것입니다. 폭로될 경우 그는 도주를 시도할 것이며, 훗날 탐사자들에게 복수하기 위해 다시 나타날 수도 있습니다. 물론 경찰과 당국은 언덕 비탈의 기괴한 의식이나 물속의 용 같은 허무맹랑한 이야기를 믿어주지 않을 것입니다. 당국이 버거 박사에게 수사의 칼날을 겨누게 하려면 훨씬 더 설득력 있고 신빙성 있는 증거를 제시해야 합니다. 괴물과 마법 의식 같은 황당한 주장을 떠벌리고 다녔다가는, 오히려 본인들이 치료를 받아야 한다며 댄버스 병원에 수용될 공산이 큽니다!</p>
+<p>어떤 탐사자들은 &quot;수룡(물속의 용)&quot;을 완전히 끝장내기 위해 언덕으로 다시 돌아와야 한다고 느낄 수도 있습니다. 더 철저한 준비가 갖춰지지 않는 한 그러한 과업을 완수하는 것은 거의 불가능에 가깝습니다. 키퍼는 그러한 괴물에 맞서 싸우기 위해서는 추가적인 연구가 필수적이며, 당분간은 녀석이 어디로 떠날 것 같지 않다는 점을 상기시켜 주는 것이 좋습니다. 훗날 괴물들과 그들의 마법에 대한 더 깊은 지식을 쌓은 뒤 몇 년 후 만반의 준비를 갖추고 돌아올 수도 있을 것입니다. 이 괴물에 대한 정보를 추적하고 퇴치하거나 처치할 방법을 찾는 과정은 향후 장기 캠페인의 훌륭한 기반이 될 수 있습니다.</p>
+<h3 id="ko-29">보상</h3>
+<p>시나리오의 결과와 탐사자들의 행동에 따라, 생존한 탐사자들에게 다음과 같은 보상을 적용하십시오.</p>
+<ul>
+<li>크로스웰이 로이고르에게 제물로 바쳐지게 방치함: 이성 포인트 -1D8.</li>
+<li>끔찍한 월례 의식이 계속되고 있다는 자각으로 인한 정신적 고통: 이성 포인트 -1D6 추가 손실.</li>
+<li>래리 크로스웰 구출 성공: 이성 포인트 +1D8.</li>
+<li>버거 박사를 처단함: 이성 포인트 +1D4.</li>
+<li>버거 박사의 병원 내 악행을 폭로하여 체포되게 만듦: 이성 포인트 +1D8.</li>
+<li>로이고르의 위협을 막아냈다고 굳게 믿음(실제 사실 여부와 상관없이, 인식 자체가 현실이 됨): 추가 이성 포인트 +1D6.</li>
+</ul>
+<h2 id="ko-30">부록 A: 등장인물 및 괴물</h2>
+<h3 id="ko-31">로렌스 &quot;래리&quot; 크로스웰 (나이 52세, 작가이자 병원 수용자)</h3>
+<p>친절한 &quot;기괴함의 음유시인&quot;인 래리는 뉴잉글랜드 미신과 민담을 기록하는 존경받는 연대기 작가입니다. 도서관과 서점에서 열리는 그의 사인회에는 유령과 초자연적 현상에 관심을 가진 열성 팬들이 삼삼오오 모여듭니다. 크로스웰은 최근 초자연적인 존재를 너무 깊이 목격한 탓에 심신이 완전히 무너져 내렸습니다. 댄버스 주립 병원에 자진 입원한 것은 돌이킬 수 없는 불행한 선택이었습니다.</p>
+<ul>
+<li><strong>STR</strong> 50 | <strong>CON</strong> 40 | <strong>SIZ</strong> 55 | <strong>DEX</strong> 45 | <strong>INT</strong> 75</li>
+<li><strong>APP</strong> 45 | <strong>POW</strong> 35 | <strong>EDU</strong> 70 | <strong>SAN</strong> 33 | <strong>HP</strong> 9</li>
+<li><strong>피해 보너스(DB):</strong> 0 | <strong>체격(Build):</strong> 0 | <strong>이동력(Move):</strong> 8 | <strong>마력(MP):</strong> 7</li>
+</ul>
+<h4 id="ko-32">전투</h4>
+<ul>
+<li><strong>근접전(격투):</strong> 50% (25/10), 피해 1D3</li>
+<li><strong>회피:</strong> 22% (11/4)</li>
+</ul>
+<h4 id="ko-33">기능</h4>
+<p>예술/공예 (글쓰기) 60%, 신용 40%, 말재주 45%, 역사 60%, 자료 조사 60%, 오컬트 60%, 설득 55%, 심리학 65%, 은신 40%.</p>
+<h3 id="ko-34">제임스 버거 박사 (나이 39세, 홀린 병원장)</h3>
+<p>한때 친절하고 헌신적인 정신과 의사였던 제임스 버거는 로이고르에게 정신이 잠식당해 지금은 기꺼이 복종하는 하수인이 되었습니다. 로이고르의 영향을 받아 버거는 자신이 관리하는 환자들에게 가할 형언할 수 없는 잔혹 행위들을 꾸며냅니다. 마른 체구에 꿰뚫어 보는 듯한 녹색 눈동자, 짚풀 같은 금발을 지녔습니다. 만약 시나리오에서 살아남는다면, 버거는 탐사자들의 행동에 따라 집요하게 뒤를 쫓는 숙적이 될 수 있습니다.</p>
+<ul>
+<li><strong>STR</strong> 50 | <strong>CON</strong> 60 | <strong>SIZ</strong> 60 | <strong>DEX</strong> 70 | <strong>INT</strong> 85</li>
+<li><strong>APP</strong> 55 | <strong>POW</strong> 50 | <strong>EDU</strong> 90 | <strong>SAN</strong> 00 | <strong>HP</strong> 12</li>
+<li><strong>피해 보너스(DB):</strong> 0 | <strong>체격(Build):</strong> 0 | <strong>이동력(Move):</strong> 8 | <strong>마력(MP):</strong> 10</li>
+</ul>
+<h4 id="ko-35">전투</h4>
+<ul>
+<li><strong>근접전(격투):</strong> 50% (25/10), 피해 1D3</li>
+<li><strong>.32 오토매틱 권총:</strong> 25% (12/5), 피해 1D8</li>
+<li><strong>회피:</strong> 30% (15/6)</li>
+</ul>
+<h4 id="ko-36">기능</h4>
+<p>신용 60%, 크툴루 신화 10%, 위협 45%, 언어 (라틴어) 55%, 자료 조사 50%, 의학 65%, 설득 50%, 정신분석 75%, 심리학 75%, 과학 (생물학 70%, 약학 70%), 은신 40%.</p>
+<h3 id="ko-37">앤드루 맥브라이드 (나이 56세, 병원 환자)</h3>
+<ul>
+<li><strong>STR</strong> 80 | <strong>CON</strong> 70 | <strong>SIZ</strong> 80 | <strong>DEX</strong> 55 | <strong>INT</strong> 45</li>
+<li><strong>APP</strong> 40 | <strong>POW</strong> 25 | <strong>EDU</strong> 35 | <strong>SAN</strong> 05 | <strong>HP</strong> 15</li>
+<li><strong>피해 보너스(DB):</strong> +1D4 | <strong>체격(Build):</strong> 1 | <strong>이동력(Move):</strong> 8 | <strong>마력(MP):</strong> 5</li>
+</ul>
+<h4 id="ko-38">전투</h4>
+<ul>
+<li><strong>근접전(격투):</strong> 60% (30/12), 피해 1D3+1D4</li>
+<li><strong>부엌칼:</strong> 60% (30/12), 피해 1D4+1D4</li>
+<li><strong>회피:</strong> 27% (13/5)</li>
+</ul>
+<h4 id="ko-39">기능</h4>
+<p>등반 60%, 말재주 45%, 도약 45%, 듣기 35%, 은신 60%, 관찰력 35%.</p>
+<h3 id="ko-40">병원 소속 의사 (로이고르의 노예)</h3>
+<p><em>일반적인 병원 의사의 능력치로 사용하십시오.</em></p>
+<ul>
+<li><strong>STR</strong> 60 | <strong>CON</strong> 60 | <strong>SIZ</strong> 60 | <strong>DEX</strong> 65 | <strong>INT</strong> 70</li>
+<li><strong>APP</strong> 50 | <strong>POW</strong> 45 | <strong>EDU</strong> 80 | <strong>SAN</strong> 10 | <strong>HP</strong> 12</li>
+<li><strong>피해 보너스(DB):</strong> 0 | <strong>체격(Build):</strong> 0 | <strong>이동력(Move):</strong> 8 | <strong>마력(MP):</strong> 9</li>
+</ul>
+<h4 id="ko-41">전투</h4>
+<ul>
+<li><strong>근접전(격투):</strong> 30% (15/6), 피해 1D3</li>
+<li><strong>회피:</strong> 32% (16/6)</li>
+</ul>
+<h4 id="ko-42">기능</h4>
+<p>신용 40%, 말재주 35%, 응급처치 70%, 의학 70%, 언어 (라틴어) 30%, 설득 50%, 정신분석 35%, 심리학 50%, 과학 (생물학 65%, 약학 60%).</p>
+<h3 id="ko-43">병원 조무사/보호사 (로이고르의 노예)</h3>
+<p><em>일반적인 병원 조무사의 능력치로 사용하십시오.</em></p>
+<ul>
+<li><strong>STR</strong> 80 | <strong>CON</strong> 65 | <strong>SIZ</strong> 75 | <strong>DEX</strong> 55 | <strong>INT</strong> 40</li>
+<li><strong>APP</strong> 40 | <strong>POW</strong> 35 | <strong>EDU</strong> 35 | <strong>SAN</strong> 15 | <strong>HP</strong> 14</li>
+<li><strong>피해 보너스(DB):</strong> +1D4 | <strong>체격(Build):</strong> 1 | <strong>이동력(Move):</strong> 8 | <strong>마력(MP):</strong> 9</li>
+</ul>
+<h4 id="ko-44">전투</h4>
+<ul>
+<li><strong>근접전(격투):</strong> 60% (30/12), 피해 1D3+1D4</li>
+<li><strong>진압봉:</strong> 60% (30/12), 피해 1D4+1D4</li>
+<li><strong>회피:</strong> 27% (13/5)</li>
+</ul>
+<h4 id="ko-45">기능</h4>
+<p>신용 15%, 응급처치 30%, 위협 45%, 듣기 40%, 심리학 40%, 위협적인 미소 짓기 70%, 관찰력 35%, 투척 40%.</p>
+<h3 id="ko-46">병원 간호사 (로이고르의 노예)</h3>
+<p><em>일반적인 병원 간호사의 능력치로 사용하십시오.</em></p>
+<ul>
+<li><strong>STR</strong> 45 | <strong>CON</strong> 60 | <strong>SIZ</strong> 50 | <strong>DEX</strong> 65 | <strong>INT</strong> 70</li>
+<li><strong>APP</strong> 70 | <strong>POW</strong> 45 | <strong>EDU</strong> 70 | <strong>SAN</strong> 10 | <strong>HP</strong> 11</li>
+<li><strong>피해 보너스(DB):</strong> 0 | <strong>체격(Build):</strong> 0 | <strong>이동력(Move):</strong> 8 | <strong>마력(MP):</strong> 9</li>
+</ul>
+<h4 id="ko-47">전투</h4>
+<ul>
+<li><strong>근접전(격투):</strong> 40% (20/8), 피해 1D3</li>
+<li><strong>회피:</strong> 32% (16/6)</li>
+</ul>
+<h4 id="ko-48">기능</h4>
+<p>매혹 40%, 신용 20%, 응급처치 65%, 의학 30%, 설득 60%, 정신분석 25%, 심리학 60%, 과학 (생물학 40%, 약학 40%).</p>
+<h3 id="ko-49">병원 환자</h3>
+<p><em>일반적인 병원 환자의 능력치로 사용하십시오.</em></p>
+<ul>
+<li><strong>STR</strong> 50 | <strong>CON</strong> 50 | <strong>SIZ</strong> 45 | <strong>DEX</strong> 50 | <strong>INT</strong> 50</li>
+<li><strong>APP</strong> 30 | <strong>POW</strong> 30 | <strong>EDU</strong> 40 | <strong>SAN</strong> 05 | <strong>HP</strong> 9</li>
+<li><strong>피해 보너스(DB):</strong> 0 | <strong>체격(Build):</strong> 0 | <strong>이동력(Move):</strong> 9 | <strong>마력(MP):</strong> 6</li>
+</ul>
+<h4 id="ko-50">전투</h4>
+<ul>
+<li><strong>근접전(격투):</strong> 40% (20/8), 피해 1D3</li>
+<li><strong>회피:</strong> 25% (12/5)</li>
+</ul>
+<h4 id="ko-51">기능</h4>
+<p>매혹 40%, 위협 50%, 도약 50%, 관찰력 50%, 투척 50%.</p>
+<h3 id="ko-52">로이고르 (Lloigor, 물밑에서 포식하는 자)</h3>
+<p>본래 형태는 힘의 소용돌이이며 인간의 눈에는 완벽히 투명합니다. 드물게 스스로 만질 수 있고 눈에 보이는 형체를 형성하기도 합니다. 그러한 형체는 거대한 파충류나 용을 닮은 흉측한 모습을 띱니다. 로이고르는 철저한 절대적 염세주의관을 지니고 있어 사방에 짙은 음울함을 풍기며, 이로 인해 인간은 결코 그들의 사고방식과 행동을 이해할 수 없습니다.</p>
+<ul>
+<li><strong>(STR</strong> 200) | <strong>(CON</strong> 140) | <strong>(SIZ</strong> 250) | <strong>DEX</strong> 50 | <strong>INT</strong> 100</li>
+<li><strong>APP</strong> — | <strong>POW</strong> 70 | <strong>EDU</strong> — | <strong>SAN</strong> — | <strong>(HP</strong> 39)</li>
+<li><strong>(피해 보너스):</strong> +5D6 | <strong>(체격):</strong> 6 | <strong>이동력:</strong> 7 / 암석 투과 시 3 | <strong>마력(MP):</strong> 200*</li>
+</ul>
+<p><em>(괄호 안의 수치는 파충류 형태일 때의 능력치입니다)</em><br><em>*이 수치는 시나리오 시작 시 로이고르가 보유한 마력 포인트입니다. 수년간 병원 사람들을 포식해 왔으므로 사실상 무제한의 마력을 축적해 둔 상태이며, 200이라는 수치는 편의상 부여된 값입니다.</em></p>
+<h4 id="ko-53">전투</h4>
+<ul>
+<li><strong>라운드당 공격 횟수:</strong> 1회 (파충류 형태일 때는 2회)</li>
+<li><strong>전투 공격 방식:</strong> 파충류 형태일 때는 후려치기, 발톱, 물기 공격을 포함한 다양한 방식으로 공격합니다. 그 외의 경우에는 특수 능력이나 소용돌이 공격을 사용합니다.</li>
+<li><strong>근접전(전투):</strong> 40% (20/8), 피해 1D6 + DB (파충류 형태 시 +5D6)</li>
+<li><strong>회피:</strong> 20% (10/4)</li>
+</ul>
+<h4 id="ko-54">특수 능력</h4>
+<ul>
+<li><strong>소용돌이 공격(Vortex Attack):</strong> 로이고르의 가장 무시무시한 무기로, 일종의 내파 공격입니다(멀리서 울리는 천둥소리처럼 들립니다). 폭발 범위 내의 모든 것은 갈기갈기 찢겨 나가며 지면이 파열됩니다. 직경 10야드(10미터) 범위를 공격하려면 최소 100점의 마력 포인트가 필요합니다. 범위 내의 모든 존재는 1D100의 체력을 잃습니다. 방심하지 않은 기민한 탐사자([POW] 또는 [듣기] 판정 성공)는 공기 중에 소용돌이치는 선이 나타나고 온몸을 꿰뚫는 반쯤 들리지 않는 진동 소리가 울리는 전조 현상을 알아챌 수 있습니다.</li>
+<li><strong>인간에게서 마력 흡수:</strong> 주로 정신적으로 불안정한 내력을 가진 가문의 인간들을 하수인으로 삼습니다. 형체가 없는 이 존재들은 필요한 과업을 수행하기 위해 지성체로부터 에너지를 끌어와야만 생존할 수 있습니다. 로이고르는 자신의 마력 1포인트를 소모하여 잠든 인간으로부터 (하룻밤에) 1D6의 마력을 흡수해 마법적 행동에 사용할 수 있습니다. 로이고르는 중간에 장애물이 있더라도 수 마일 떨어진 곳에서 동시에 여러 명의 잠든 인간에게서 에너지를 흡수할 수 있습니다.<br>피해자들은 두통과 수면 장애를 호소하며 잠에서 깹니다. 지속적으로 마력을 빼앗기면 피해자는 육체적·영적으로 쇠약해져 질병에 걸리거나 사망에 이를 수 있습니다. 이 방식으로 마력을 빼앗길 때마다 피해자는 마력을 회복하기 전에 반드시 [CON] 판정을 해야 합니다. [CON] 판정에 성공하면 피해자는 마력 1점을 회복하고 잠에서 깹니다. 실패하면 마력이 전혀 회복되지 않은 채 계속 잠에 빠져 있게 되며, 로이고르는 다음 한 시간 동안 피해자에게서 1D6의 마력을 추가로 흡수할 수 있습니다. 그 후 다시 [CON] 판정을 시도하는 식으로 반복됩니다.</li>
+<li><strong>염동력 효과(Telekinetic Effects):</strong> 로이고르는 염동력을 통해 사람을 밀치거나 나침반 바늘, 문걸쇠 같은 물건을 조작할 수 있습니다. (형체가 없는 상태의) 로이고르가 현장에 직접 존재해야 하며 효과를 일으킬 대상으로부터 몇 야드 이내에 있어야 합니다. 지상에서 STR 5의 염동력을 생성하는 데는 통상 10점의 마력이 소모됩니다(STR 10에는 20점의 마력이 소모되는 식입니다).</li>
+<li><strong>파충류 형상화:</strong> 괴물 같은 파충류의 형상을 취하기 위해 로이고르는 자신의 SIZ 수치의 5분의 1에 해당하는 마력 포인트를 소모해야 합니다(따라서 SIZ 250 기준 50마력이 듭니다). 몸체를 형성하고 나면 무기한 유지할 수도 있고 원하는 대로 형체를 해체할 수도 있습니다. 만약 파충류 형태일 때 살해당하면 로이고르는 영구적으로 사망합니다. 파충류 형태의 로이고르는 벽을 통과할 수 없고 투명하지 않다는 점을 제외하면 무형체 상태의 모든 능력을 그대로 유지합니다. 파충류 형태일 때는 아래에 나열된 모든 특성치를 갖습니다. 무형의 불가촉 상태일 때는 괄호 안의 특성치와 기능 등이 사라지며 INT, POW, DEX만을 가집니다.</li>
+</ul>
+<h4 id="ko-55">장갑 및 주문</h4>
+<ul>
+<li><strong>장갑:</strong> 8포인트 두께의 파충류 가죽. 무형체 상태일 때는 마법적 무기든 일반 무기든 어떠한 물리적 무기로도 피해를 입힐 수 없습니다.</li>
+<li><strong>주문:</strong> 공포 심기(Implant fear), 사지 마비(Wither Limb).</li>
+</ul>
+<p><strong>이성 손실:</strong> 파충류 형태 목격 시 0/1D8; 투명 상태일 때는 손실 없음; 정신 접촉 시 1/1D4 이성 포인트 손실.</p>
+        </section>
+        <section id="enPanel">
+          <div class="lang-banner">🇺🇸 Original English Text</div>
+          <h1 id="en-1">GENIUS LOCI</h1>
+<p><strong>By Brian Courtemanche</strong></p>
+<h2 id="en-2">INTRODUCTION</h2>
+<p>This scenario is suitable for two to six players, although with a little modification it can be run for a single player. The action takes place in Danvers, Massachusetts, eighteen miles north of Boston, not far from Arkham and Salem. The year is nominally 1925, but can be accommodated to take place anytime during the 1920s.</p>
+<h2 id="en-3">KEEPER INFORMATION</h2>
+<p>The Danvers State Lunatic Asylum (also known as the Danvers State Hospital) broods atop Hathorne Hill like a medieval walled monastery, a great gothic pile of red brick and slate roof, harsh angles, and windows set like soulless eyes gazing out upon the countryside. The extensive buildings and grounds encompass patient wards, dormitories, offices, examination rooms, laboratories, kitchens, workrooms, service plants, greenhouses, garages, and a chapel. All in place to keep a small city of the mad running with minimal contact from the outside world, even unto the next life; a potter&#x27;s field sits apart on the sloping hillside, claiming those lonely patients without next of kin.</p>
+<p>The fact that the asylum sits on Hathorne Hill is the source of all the trouble brewing in this scenario. For centuries, a lloigor has dwelled upon the hill, an isolated place suited to its cosmic pessimism. The lloigor race—insubstantial, invisible intelligences, transients on this planet—view the true nature of the cosmos with unflinching clarity. They cannot abide the youthful composition of our planet, nor the innate dynamism of all creatures upon it.</p>
+<p>Hathorne Hill has thus always been an accursed place. In colonial times, the lloigor worked its malign influence over Salem magistrate Judge John Hathorne, who then had his residence atop the hill. Hathorne prosecuted and persecuted the so-called Salem witches in a supposed fever of righteousness like a man possessed. The establishment of the Danvers State Lunatic Asylum upon the same acreage a century and a half later agitates the lloigor once more. It stirs to find a veritable village of the mentally vulnerable upon which to prey.</p>
+<p>Danvers State Lunatic Asylum had been under the sway of the lloigor for years. Locals assumed the many accidents and deaths at the asylum were the inevitable result of so many lunatics institutionalized in one location. All that was to change with the arrival of Dr. William Shine, the hospital&#x27;s superintendent from 1890 to 1915. A world traveler and someone acquainted with the Cthulhu Mythos, Dr. Shine sized up the true situation at Danvers. Recognizing the telltale signs of the Mythos, he swiftly and quietly installed a large granite disk inscribed with the Elder Sign on the hillside. Restrained by the power of the sign, the lloigor became a prisoner, its malign influence upon the hill&#x27;s occupants thwarted.</p>
+<p>With time comes change. Dr. Shine retired from the hospital, replaced by Dr. James Berger. The new superintendent, unaware of the Mythos and the horror beneath his feet, had an amphitheater constructed on the hill, allowing the patients to take in the grand view overlooking the reservoir. Shine&#x27;s Elder Sign disk, thought to be nothing more than decoration, was removed. The lloigor, now free, returned with a vengeance.</p>
+<p>By the time of the start of this scenario, Dr. Berger, once a kindly, bright-minded alienist, has become twisted by the lloigor into something cruel and cunning. Berger runs the Danvers State Lunatic Asylum as his personal fiefdom, inflicting miseries upon his wards. Violent rites are held upon the dark of the moon to satisfy the perverse whims of the lloigor, the celebrants capering and maiming one another in an ecstasy of obeisance. Berger is safeguarded from consequences by the hospital&#x27;s physical and social isolation, and his own professional prestige.</p>
+<h3 id="en-4">KEEPER SUGGESTION: HOOKING THE INVESTIGATORS</h3>
+<p>One way to really &quot;hook&quot; the interest of the players and their investigators is to change Lawrence Croswell into a &quot;retired&quot; investigator—a previous player character who succumbed to indefinite insanity in an earlier scenario. Alternatively, the character could have suffered terrible wounds and so required an extended convalescence, and who, on physically healing, has found that their mental scars also required recuperation at Danvers. This option does require the Keeper to modify the scenario a little, changing Croswell to the retired investigator, but presents a very compelling reason for the investigators to take notice of their former colleague&#x27;s cry for help.</p>
+<h2 id="en-5">INVOLVING THE INVESTIGATORS</h2>
+<p>Lawrence &quot;Larry&quot; Croswell is an author specializing in New England folklore, superstitions, and the supernatural. Ever in the pursuit of the next legend or ghost story, Croswell is a confirmed lifelong bachelor, maintaining a loose network of friendships and contacts across New England, including many who share his outré interests.</p>
+<p>Croswell&#x27;s latest exploits have left him spiritually and mentally shaken and he has admitted himself into the Danvers State Hospital. Instead of sanctuary, Croswell finds the hospital under the perverse spell of the lloigor, as well as that of Superintendent Berger, who is a sadistic petty tyrant. Observation and conversations with fellow patients have made Croswell believe that something supernatural may be behind the hospital&#x27;s problems. The writer&#x27;s inquiries have drawn the attention of the lloigor, who wishes Croswell be detained. Consequently, Berger (under the dominion of the lloigor) has arranged to have Croswell&#x27;s stay at Danvers indefinitely prolonged. The docile Croswell has been labeled &quot;most excitable&quot; and transferred to the asylum&#x27;s J-Wing—the ward reserved for the most violent male patients.</p>
+<p>Just prior to his imprisonment in J-Wing, Croswell was able to sneak a letter out to one of his investigator friends, a plea to rescue him from Danvers Asylum. The Keeper should choose one of the investigators to receive Croswell&#x27;s letter. Maybe the investigator is well known to the writer, or perhaps they have corresponded in the past. Another option is for Croswell be a family relation. Give the chosen investigator Croswell&#x27;s letter (Handout: Genius 1). The letter is scribbled in pencil on a rumpled sheet of lined paper, hastily stuffed into a creased envelope.</p>
+<h3 id="en-6">ON THE ACTUAL HISTORY OF THE DANVERS STATE HOSPITAL</h3>
+<p>Erected in 1878, Danvers State Hospital occupies a rural, semi-isolated location. &quot;Moral therapy&quot; was used to normalize patents: residents farmed the acreage, built greenhouses, dug tunnels connecting facilities, repaired utilities, and made crafts sold at local markets. Yet only a few decades after its establishment, the hospital was already overcrowded and understaffed. Earlier, gentler approaches to wellness were replaced by harsher, more expedient interventions: shock treatment, hydrotherapy, insulin therapy, and lobotomies. Residents rarely left their wards, drugged into submissiveness.</p>
+<p>By the 1990s, the Danvers asylum was a decrepit ghost of its former self. Decades of cutbacks and decline in its resident population caused the hospital to close in 1992. It sat abandoned for fifteen years. Reputedly, much of the hospital&#x27;s equipment, furnishings, and patient records were simply left to rust and rot behind chain-linked fencing. Bulldozers finally moved in and an apartment complex was erected on the site. Only the facade of the central administration building was spared. The nearby potter&#x27;s field remained, filled with scores of unmarked graves, the last ghosts of the hospital&#x27;s past.</p>
+<p>Keepers may find it useful to seek out and view the horror movie Session 9 (2001, Dir. Brad Anderson), which takes place in the closed-down Danvers State Lunatic Asylum. Watching this film provides a sense of the asylum&#x27;s enormity and the uncanny atmosphere of the place in its extreme decline.</p>
+<p>The following day, the same investigator receives another letter (Handout: Genius 2), this time, the letter is typewritten on official Danvers State Hospital letterhead. Reading over the second letter, a successful Know roll recalls that Croswell almost never uses his formal name &quot;Lawrence&quot; and instead usually goes by &quot;Larry.&quot; Also, Larry never uses a typewriter, instead dictating his manuscripts from longhand notes to a hired typist.</p>
+<h4 id="en-7">Handout: Genius 1</h4>
+<p>DEAR</p>
+<p>AS YOU KNOW, I HAVE RECENTLY COMMITTED MYSELF TO THE STATE HOSPITAL AT DANVERS FOR A LITTLE MENTAL RECUPERATION AFTER MY MOST RECENT FORAY INTO THE SUPERNATURAL. I HAVE MADE A TERRIBLE ERROR IN SELECTING DANVERS. I AM IN GREAT PHYSICAL, MENTAL, AND SPIRITUAL PERIL HERE. THERE IS A &quot;WRONGNESS&quot; ABOUT THIS PLACE. THEY WILL NOT LET ME LEAVE. I MUST SNEAK THIS LETTER OUT TO YOU AS THEY READ THE MAIL HERE.</p>
+<p>PLEASE COME AND RECOVER ME FROM THIS DREADFUL PLACE. IT WOULD BE WISE FOR YOU TO BRING COMPANIONS, AS COMING HERE ALONE IS A MISTAKE.</p>
+<p>YOUR FRIEND,<br>LARRY CROSWELL</p>
+<h4 id="en-8">Handout: Genius 2</h4>
+<p>Danvers State Hospital<br>450 Maple St. Danvers, MA</p>
+<p>Dear</p>
+<p>Please disregard my earlier letter to you.</p>
+<p>I was having an anxiety attack.</p>
+<p>Everything here is fine. Do not come here.</p>
+<p>I need more rest and counseling.</p>
+<p>Thank you.</p>
+<p>Sincerely,<br>Lawrence Croswell</p>
+<h2 id="en-9">VISITING DANVERS STATE HOSPITAL</h2>
+<p>&quot;With the first glimpse of the building, a sense of insufferable gloom pervaded my spirit.&quot;<br>—Edgar Allen Poe, The Fall of the House of Usher</p>
+<p>A winding drive up a rural hillside through a set of tall iron gates leads to the sprawling hospital at Danvers. Featuring a central building with a front tower, flanked by angular adjoining wards, the asylum&#x27;s layout suggests a bat with outstretched wings. Numerous outbuildings surround the main complex, as do copses of broadleaf and evergreen trees. Grassy fields and woodland ring the hill. Normally a beautiful vista, there is a leaden, dulled quality to the scene.</p>
+<p>A large oval reservoir is set into the western slope of Hathorne Hill, surrounded on three sides by trees; its eastern shore faces the asylum. The surface of the reservoir has an odd, almost metallic blue-grey sheen. A semi-circular amphitheater occupies the eastern slope of the hill, its backdrop the shore of the reservoir. The amphitheater appears to be a fairly new construction.</p>
+<p>Investigators on asylum grounds making a successful POW roll experience a visceral sensation of palpable dread, siphoning off a single Sanity point. Those succeeding with Extreme successes on the POW roll also feel a disconcerting thought—that the asylum is somehow &quot;aware&quot; of their presence and hostile to their visit. Each vacant, staring window appears to be a cold, soulless eye boring into their most private thoughts. A leaden gloom pervades the atmosphere of the place, leeching away happiness and hope.</p>
+<p>Within the cheerless interior of the central administration building, investigators notice a strong antiseptic odor and freshly mopped floors. Grillwork covers all windows. Listless, gown-clad patients slump in wooden chairs or shuffle about aimlessly. A severe-looking desk nurse brusquely shows visitors to the office of asylum superintendent Dr. James Berger. A successful Spot Hidden roll shows that half of the nurse&#x27;s left ear appears to have been chewed or torn away.</p>
+<p>Dr. Berger is a stern, unfriendly man in his late thirties, dressed in a white lab coat, with an officious-looking clipboard. His office features numerous framed diplomas and certifications, a large desk, several overburdened file cabinets, and a curious painting of St. George and the Dragon. In this version of the painting the dragon is mauling St. George; his eviscerated horse lies nearby. The painting is particularly detailed and quite gruesome. If asked about the painting, Dr. Berger tersely explains that it was a gift presented to him by the patients for his caring stewardship of the hospital.</p>
+<h3 id="en-10">KEEPER SUGGESTION: THIS PLACE DRIVES ME CRAZY</h3>
+<p>Sanity point losses need not always be occasioned by exposure to slime-covered monsters from beyond or gory incidents of violence. A supernaturally charged atmosphere can, occasionally, prompts calls for Sanity rolls as a subconscious warning that something is fundamentally wrong with the location. Such rolls can alert discerning players that the area may warrant further investigation. Care must be exercised not to overuse this trope, lest every spooky locale gradually exhausts Sanity points and the players&#x27; patience.</p>
+<p>There is also a framed Salem News photograph of a younger, happier-looking Dr. Berger shaking hands in front of the hospital&#x27;s central administration building with a smiling, bespectacled older man. The caption under the photograph reads: Dr. James Berger takes over Danvers State Asylum from Dr. William Shine.</p>
+<p>Asking for Larry Croswell, Dr. Berger informs investigators that the patient is most excitable and assigned to the facility&#x27;s J Ward, a place reserved for the most violent male patients. No visitations are allowed at this time. If pressed (with successful Law, Medicine, Intimidate, or Persuade roll), Dr. Berger grudgingly allows a brief visit. Two surly, taciturn orderlies escort the investigators through the locked wards to Croswell. A successful Psychology roll detects that all the patients in the wards are visibly afraid of the two orderlies.</p>
+<p>Progressing through the wards, the severity of the patients&#x27; conditions correspondingly increases. As the investigators finally reach J Ward, their senses are assailed: shrieks, sobs, and giddy laughter echo down corridors; the stench of urine and feces is barely masked by strong cleansing agents. Doors become metal. A shocking number of patients lack fingers, hands, or even limbs. One figure behind a metal door stares out at the investigators with raw, weeping empty eye sockets. Even among the less-afflicted, long scars and gouges pockmark flesh. If asked, the staff curtly explains away these injuries as, &quot;Results of infection or self-mutilation.&quot; A successful Spot Hidden roll reveals a puffy red scar on the wrist of one of the orderlies that vanishes up his coat sleeve. The more the investigators scrutinize the staff, more half-hidden marks and disfigurements will be seen, though never explained. Simply visiting J Ward for the first time requires a Sanity roll (0/1D2 Sanity points loss).</p>
+<p>Croswell is within cell J-12, looking haggard. He (yet) lacks the horrible disfigurements displayed by many on J Ward. Croswell is heartened to see friends but wary of the surly guards hovering nearby. If the investigators do not ask the orderlies for a few minutes of privacy, Croswell will. The orderlies relent with mute glares at their patient.</p>
+<p>Momentarily free of minders, Croswell speaks freely:</p>
+<ul>
+<li>Something is very wrong with Danvers State Hospital. Patients are kept like prisoners and are very afraid of the staff, especially Dr. Berger.</li>
+<li>After expressing his desire to leave the hospital, Croswell was consigned to J Ward. He is now a virtual prisoner despite originally admitting himself to the hospital.</li>
+<li>Before his banishment to J Ward, Croswell befriended a fellow patient called Andrew MacBride, who is interred in H Ward. Croswell says, &quot;MacBride is as touched as the others, yet also he seems to know what is really going on.&quot;</li>
+<li>Dr. Berger threatened Croswell that, &quot;He is in for quite an experience when the sky prepares to welcome the new moon.&quot; This fills Croswell with dread.</li>
+</ul>
+<p>After a few moments, the orderlies return, escorting the investigators back to the superintendent&#x27;s office. Dr. Berger will not allow investigators to have Croswell discharged under any circumstances, maintaining the pretense that Croswell is delusional and dangerous. Completely in the thrall of the lloigor (as are the rest of the staff) Berger is beyond persuasion. Given his lofty, credentialed position, even investigators with high Credit Ratings, legal connections, or other social advantages will not be able to contravene the doctor&#x27;s orders, at least not in the time it takes to save Croswell from the fate Berger has planned.</p>
+<p>Investigators checking the lunar calendar learn that the new moon—when the night sky is darkest—is just a few days away. This time is left flexible so Keepers may keep the pace of the scenario dramatic and exciting. Investigators should have perhaps three days to conduct research, ponder options, and experience the weird menace of the lloigor—but still ensure a sense of urgency.</p>
+<p>The investigators have a quandary: abide by doctor&#x27;s orders and leave their friend imprisoned in the asylum, or find a way to free their friend, perhaps putting them at odds with the law of the land.</p>
+<p>Note that statistics for Dr. Berger and the asylum attendants can be found in Appendix A: Characters and Monsters.</p>
+<h3 id="en-11">KEEPER SUGGESTION: HERE&#x27;S LOOKING AT YOU</h3>
+<p>Be mindful that anything investigators say or do in the vicinity of Hathorne Hill is 100% observable by the pervasive lloigor. The creature may communicate telepathically to Dr. Berger, thus the alienist may also be preternaturally aware of investigator acts and intentions, and so able to anticipate their actions.</p>
+<h2 id="en-12">THE LLOIGOR TAKES NOTICE</h2>
+<p>The lloigor&#x27;s sentient presence on Hathorne Hill is pervasive. Aware of the investigators the moment they arrive on the scene, it does not appreciate their intrusion. For tension and danger, Keepers may assign any of the following incidents at opportune moments, representing the lloigor&#x27;s reaction to the investigators:</p>
+<ul>
+<li>A hulking patient ambushes one of the investigators, slamming him or her up against a wall or table. He grips the victim by the shoulders with vise-like hands, angrily screaming, &quot;What do you know? What do you know?&quot; Orderlies quickly intervene, roughly hauling the patient out of sight. There are no apologies or explanations offered by the sullen staff.</li>
+<li>In a shallow pool of fetid water (a puddle, a sink, a bath), something reptilian and much too large for such a small pool slithers and submerges out of sight. It is only a moment&#x27;s glimpse, and examination of the shallow puddle reveals the absurdity of the vision—yet the surface of the pool ripples as if something did disturb the water. Call for a Sanity roll (0/1 Sanity point loss). The water itself has an odd blue-grey tint that defies explanation and chemical analysis.</li>
+<li>A random investigator (or two) is suddenly overcome with a bout of weakness and chills, not unlike a sudden onset of influenza. The affected investigator(s) must make a CON roll or lose 5 points of CON. These lost points may temporarily reduce hit points. Lost CON points return after a night&#x27;s rest away from the asylum.</li>
+<li>Descending a set of stairs, an investigator is pushed from behind by an unseen force. The investigator must succeed with a DEX roll or take a nasty tumble for 1D4 points of damage.</li>
+<li>The investigators pass a patient who is scrawling with chalk upon the wall tiles. The image is that of an obscene creature, a dragon-like toad with a multitude of eyes. A short time later, investigators pass another patient drawing an eerily similar creature on a sketchpad. Still later, an orderly is spotted wiping bloody smears off of a door. The smears appear to be a drawing suggesting the same creature, provoking a Sanity roll (0/1D2 Sanity points loss).</li>
+<li>Any photographs taken within the asylum or on hospital grounds uniformly come out black, and compasses become demagnetized.</li>
+</ul>
+<h2 id="en-13">RESEARCH AND RUMINATION</h2>
+<h3 id="en-14">Concerning the Danvers State Lunatic Asylum</h3>
+<p>Investigators researching the history of Danvers Hospital have their choice of local libraries and historical societies to consult. Nearby is the Peabody Institute Library of Danvers (the town&#x27;s public library), the Phillips Library at the Peabody Essex Institute in nearby Salem, the Danvers Historical Society, and the records at Danvers Town Hall. There are also the archive-morgues of the Danvers Herald and Salem News, the local newspaper outlets. Each clue listed below is followed in italicized parentheses by potential location and suggested skill roll to find it.</p>
+<ul>
+<li>Researching the Danvers State Lunatic Asylum itself discloses basic facts of its existence: erected in 1876 at a staggering cost of 1.5 million dollars; grounds encompass nearly 200 acres; patient counts (approximately 2,775 in 1925), staff listings, financial reports, other normal bureaucratic details. (<em>Where found: town hall or local libraries. Skill: Accounting or Library Use</em>).</li>
+<li>The land occupied by the asylum complex was once the homestead of Judge John Hathorne, lead magistrate of the Salem Witch Trials, and the man personally responsible for sending approximately two dozen &quot;witches&quot; to their trial, imprisonment, and death. Hathorne was the only executor never to repent for his actions. (<em>Where found: local libraries or historical society. Skill: History, Law, Library Use, or Occult</em>).</li>
+<li>Newspaper articles report that the asylum is overcrowded and is a residence of last resort for many unstable, indigent citizens of Massachusetts. (<em>Where found: local libraries or newspaper offices. Skill: Library Use</em>).</li>
+<li>A dark reputation cloaked the asylum soon after its construction, with a high number of accidents and patient fatalities. No official, conclusive investigation is on record related to these troubled early years. (<em>Where found: local libraries, historical society or newspaper offices. Skill: History, Law, Library Use</em>).</li>
+<li>Warren A. Herrick, M.D., original superintendent at Danvers, died on the job after falling down a flight of asylum stairs in 1890. Dr. William Shine was appointed new superintendent that same year. Soon after Shine&#x27;s appointment, asylum mishaps and fatalities drop dramatically. (<em>Where found: Local libraries, historical society, newspaper offices, town hall. Skill: Library Use</em>).</li>
+</ul>
+<p>Whether at the newspaper office, town hall, or local library, a successful Library Use roll uncovers a Salem News article, dated three years ago—see Handout: Genius 3. Alongside the article is a photograph of laborers kneeling by the water&#x27;s edge, holding fragments of a large stone disk. The fragments suggest a symbol of a flame bounded by the outlines of a star. A successful Cthulhu Mythos roll recognizes the symbol as an Elder Sign. Failing that, an Occult roll recognizes that the fragments bear a mystic sigil, though its particular significance or purpose is unknown.</p>
+<p>Should investigators fail to find any of the clues, generous Keepers may introduce a loquacious librarian, helpful clerk, or gregarious reporter handy with a few stories to tell, who can recant some of the details with a successful Persuade, Charm, or Fast Talk skill roll (or the price of a drink).</p>
+<p>Note that further clues can be found by specifically researching Dr. Shine, Dr. Berger, and Judge John Hathorne (see Researching Doctor Shine nearby, Researching Doctor Berger, page 44; Researching Magistrate Judge John Hathorne, page 44).</p>
+<h4 id="en-15">Handout: Genius 3</h4>
+<p><strong>DANVERS ASYLUM SUPERINTENDENT BUILDS AMPHITHEATRE FOR PATIENTS</strong></p>
+<p>Workmen at Danvers State Lunatic Asylum broke ground today for the establishment of a small amphitheater to be enjoyed by the patients. Residents will enjoy quiet conversation space, poetry readings, and musical performances in an idyllic outdoor setting next to the asylum&#x27;s reservoir. &quot;A beautiful place where water and earth meet,&quot; says superintendent Dr. James Berger.</p>
+<p>Asylum resident and chief laborer, Andrew MacBride, added that his team had some difficulty breaking up and removing a large granite disk bearing an artistic design, set into the hillside where the amphitheater is to be built. The Asylum&#x27;s prior superintendent, Dr. William Shine, had the disk placed on the side of Hathorne Hill. Dr. Shine, a world traveler, is said to have believed that the granite disk was a symbol of good luck for the asylum.</p>
+<p>Local residents question the expense of building an amphitheater for mentally ill patients. However, Dr. Berger defends the creation of the amphitheater, explaining, &quot;It is important to remember that we must look to the betterment of all our citizens, especially those deemed too delicate or damaged to be a part of the ebb and flow of the greater world.&quot;</p>
+<h3 id="en-16">Researching Doctor Shine</h3>
+<p>Investigators researching the background of former Danvers superintendent William Shine find a Salem News article with a successful Library Use roll—see Handout: Genius 4.</p>
+<p>Those investigators who are happier to mix with the locals can ask around in the Salem and Danvers communities about Dr. Shine. Call for Persuade, Fast Talk, Charm, or possibly Intimidate rolls as necessary to encourage a former colleague, shop owner, or resident into talking about their memory of Dr. Shine:</p>
+<ul>
+<li>A native son of Salem, Dr. Shine ran the Danvers Asylum from 1890 to 1915. A lifelong bachelor who seemed to really care for the people in his care and in his life. He died soon after his retirement in 1916 of natural causes.</li>
+<li>Prior to his tenure at Danvers, Dr. Shine was a medical doctor and world traveler. His excursions took him to exotic destinations across the globe, like Africa and Asia. Rare for his time, Dr. Shine credited the native peoples he encountered as having valuable knowledge that could benefit the modern world.</li>
+<li>The asylum had a dark reputation before Dr. Shine&#x27;s appointment: rife with accidents, lax discipline, and a low patient recovery rate. Dr. Shine turned things around. During his twenty-five year tenure, the asylum rebounded to become a model treatment center.</li>
+<li>When he retired, Dr. Shine donated his personal and professional papers to the archive at Salem Hospital.</li>
+</ul>
+<h4 id="en-17">Handout: Genius 4</h4>
+<p><strong>SHINE RETIRES FROM DANVERS ASYLUM</strong></p>
+<p>Salem native Dr. William Shine, veteran superintendent at the State Lunatic Asylum at Danvers, is to retire after twenty-five years of service. Known for his great erudition, kindly demeanor, and progressive treatments, Dr. Shine is credited with a renewal of the facility for the betterment of its patients. Prior to his 1890 arrival, the asylum had suffered from a poor reputation and staff morale was low. Patient accident and mortality rates were among the highest in the country.</p>
+<p>Superintendent Shine could occasionally appear as idiosyncratic as the institution he so successfully stewarded. Longtime readers may recall the complaints when Dr. Shine, then less than a year into his tenure, had a sculpted granite disk placed at the edge of the property&#x27;s reservoir at taxpayer expense. Dr. Shine was then, as he is now, adamant that the decorative disk remain unmolested, even as the superintendent takes leave of the institution. Regardless of his idiosyncrasies, Dr. Shine&#x27;s ability to transform the asylum into a success story over his long stewardship will be his enduring legacy.</p>
+<p>A world traveler to exotic locales during his early years, Dr. Shine declares that he now looks forward to a quiet retirement in his native city of Salem. The doctor has stated his intention to bequeath his personal and professional papers to Salem Hospital.</p>
+<p>Regarding his successor, Dr. James Berger, Dr. Shine has high praise: &quot;Doctor Berger will no doubt be a sincere protector of the afflicted and a good master of the institution.&quot; Shine adds, &quot;I sincerely hope that Doctor Berger will leave a few old stones unturned and instead focus his attention on the asylum&#x27;s bright future.&quot; We at the newspaper wish Doctor Shine a long and happy retirement.</p>
+<h3 id="en-18">Shine&#x27;s Papers At Salem Hospital</h3>
+<p>Dr. Shine&#x27;s papers have languished unread since their donation in a dusty corner of the hospital&#x27;s archives. The archives are accessible with successful Law, Persuade, Charm, or Fast Talk roll. Once admitted, a successful Library Use roll uncovers the documents.</p>
+<p>Most of the writings are inconsequential accounts of Dr. Shine&#x27;s personal and professional life, including his travels around the globe. Diligent perusal of the papers does prove fruitful, see Handout: Genius 5.</p>
+<h4 id="en-19">Handout: Genius 5</h4>
+<p><strong>June 2nd, 1890</strong><br>The troubles afflicting the asylum run deep, and are of a kind my esteemed colleagues would never accept as part of a rational, orderly universe. Indeed, if I were to communicate my convictions to my peers, I would find myself consigned to these very walls as patient, not administrator. However I have seen these problems before in my travels and must act swiftly. The thing, aware of my suspicions, has moved against me. But I have spoken the words of protection that I learned so long ago in that queer, ancient city and so far have been safe. I must find Hathorne&#x27;s disk, and soon, so as to lay down that thing which torments all here, twisting already damaged and vulnerable minds. Hathorne had the disk removed, thinking it a Pagan symbol of heathen spirit worship. What a terrible mistake by a zealous preacher. Heaven grant that I find the disk, and if found, that it will restrain the thing which moves against us all on Hathorne Hill.</p>
+<p><strong>November 12th, 1890</strong><br>I have found Hathorne&#x27;s disk. It is, as I suspected, an ancient sign from elder times, a ward against that which lairs in the very earth and air of the hill. Mercifully the disk has weathered the years and neglect remarkably well. The sigil etched upon its surface is as clear as the day it was placed there, but by whose hands? Best not to dwell on such Aeolian mysteries. My task now is to install it once more upon the hill, restraining that which, like others of its kin, is inimical to we who have inherited its world.</p>
+<p><strong>December 3rd, 1890</strong><br>It is done. The sigil has been placed upon the earth, forcing down that which lairs upon the hill into an uneasy torpor. The taxpayers question the expense of having such a &quot;useless decorative piece&quot; installed at the asylum, but they pose no serious threat to its removal and are mercifully unaware of its true purpose. But to those who know, the sign shall serve as a ward for now and the future. Already I see signs of recovery in the patients and staff, as if they are surfacing from a long, waking nightmare.</p>
+<p><strong>May 7th, 1915</strong><br>I have met with my successor. Dr. James Berger seems a cheerful and capable young fellow. Noting his active character, I have admonished the young doctor to never to remove the disk that lies at the edge of the reservoir upon the hill. Will he heed my words? It was impossible to impart to him my true reason for planting the disk all those long years ago. I had to fabricate reasons of sentimentality to impress upon him the importance of leaving the disk unmolested. I pray that he will remember his promise to leave the disk undisturbed.</p>
+<h3 id="en-20">Researching Doctor Berger</h3>
+<p>After a few hours of sifting through papers at Danvers Town Hall and a successful Library Use roll, the investigators can uncover Dr. Berger&#x27;s professional appointments prior to his tenure at Danvers. Alternately, investigators with a medical background may know the facts given below with a successful Hard Know roll:</p>
+<ul>
+<li>Prior to becoming superintendent at Danvers State Lunatic Asylum, Dr. Berger had a successful tenure at the State Lunatic Asylum in Austin, Texas. There he was known as a genial and thoroughly professional practitioner.</li>
+<li>Dr. Berger&#x27;s professional record is impeccable, although his contributions to professional journals and attendance at professional conferences has slackened-off in recent years. Colleagues assume that he is overburdened with his work at the overcrowded Danvers facility.</li>
+<li>Dr. Berger has presided over Danvers Asylum for approximately ten years. In recent years, Berger has let professional contacts slip and has apparently discouraged contact from perplexed colleagues.</li>
+<li>Dr. Berger is unmarried and does not have any immediate family in the area. He has living quarters at the asylum provided for his personal use.</li>
+</ul>
+<h3 id="en-21">RESEARCHING MAGISTRATE JUDGE JOHN HATHORNE</h3>
+<p>Research at local libraries or the Danvers Historical Society regarding Hathorne Hill, or its namesake, Judge John Hathorne, reveal the following with a successful Library Use or History roll:</p>
+<ul>
+<li>The asylum occupies land that was once the homestead of Judge John Hathorne, lead magistrate of the Salem Witch Trials. Hathorne was personally responsible for sending nearly twenty witches to their trial, imprisonment, and death. Hathorne was the only executor never to repent for his actions.</li>
+<li>Originally from Salem, Hathorne moved his residence to the hill in 1690. The hill was known locally as &quot;witches&#x27; ground&quot; and a place where the &quot;natives&quot; once trucked with devils and spirits. An ancient stone disk with Pagan markings once sat atop the hill. The disk was revered by the indigenous peoples, who spoke of, &quot;One who came from the sky,&quot; and placed the stone, stamping out an evil spirit that haunted the hill.</li>
+<li>Hathorne, a stalwart Puritan, removed the disk and deliberately claimed the land for God, building his homestead upon the site. The fate of the disk (and a more detailed description of its markings) have faded from the historical record.</li>
+<li>Although never a genial fellow, Hathorne built his reputation in Salem as a fair and even-handed magistrate. This changed dramatically soon after Hathorne build his home on the hill. The magistrate became remarkably vindictive in both his professional and personal life, making many enemies. Hathorne persecuted supposed witches and fanned the flames of the witchcraft hysteria with shocking zeal, reaping horrific results that haunt the region to this day.</li>
+</ul>
+<h2 id="en-22">UNWANTED ATTENTION</h2>
+<p>&quot;When you stare into the abyss, the abyss stares back at you.&quot;<br>—Friedrich Nietzsche.</p>
+<p>In the course of their research, the investigators will come to realize that they are being watched and followed. While in a library, newspaper office, or similar, a successful Spot Hidden roll notices a stranger hovering just at the edge of the investigator&#x27;s perception. If looked at or approached, the figure fades into the woodwork, quickly disappearing. An INT roll recalls the face of one these &quot;spies&quot; as a member of the asylum staff, dressed in normal street clothes. If somehow cornered (Keepers might like to use the full chase rules from the Call of Cthulhu Rulebook) the person denies any involvement, though a successful Psychology rolls discern the lies that they are. If pressed, these folk turn to veiled threats, warning investigators to, &quot;Let things be,&quot; and &quot;stay away from Danvers if they know what is good for them.&quot; At the first opportunity, the cornered spy will run away—perhaps hoping onto a passing bus, or into a waiting car. The men are under orders from Dr. Berger to follow the investigators and see what they are getting up to—they also fear Berger and will not reveal their master to the investigators unless their lives at stake (Extreme Intimidate roll on the part of the investigators).</p>
+<p>Statistics for asylum staff can be found in Appendix A: Characters and Monsters.</p>
+<h3 id="en-23">KEEPER SUGGESTION: KEEP IT MOVING</h3>
+<p>Call of Cthulhu is unlike many other roleplaying games with its emphasis on investigation, detection, and research. A character with high Library Use skill or ability to read Latin may ultimately save the day beyond the capabilities of others more proficient in marksmanship, or who exhibit physical prowess. However, don&#x27;t let a failed Library Use, Spot Hidden, or other roll grind the investigation to a halt. Investigators will fail, often spectacularly. Allow for pushed rolls (as well as the use of spending Luck points if that optional rule is used), interpreting the results within the context of the scenario. Think about inventive, alternate ways to present the investigators with useful information in order to keep the adventure moving forward. Don&#x27;t forget that even though they might fail a pushed roll, they can still find the clue, although the price for discovery will be harsher!</p>
+<p>For example, if the investigators simply must find a journal hidden in a cluttered library in order to move events forward, give the players multiple opportunities to find the journal. A pushed roll might mean that extra time is spent in the library instead of finding the information right away. Maybe a failed roll requires the investigators to take their problem to a skilled non-player character for help. That non-player character (often invented on-the-fly by the Keeper) can demand a bribe or favor for their cooperation, or otherwise complicate the lives of the investigators. Perhaps a failed skill roll means that, even lacking some piece of information, the investigators are going to have to move forward regardless—sometimes the clue isn&#x27;t that important. The Keeper should be ready to provide players with alternate avenues of progress when necessary. In short: failed rolls are not the death of the scenario; they merely complicate matters in entertaining ways.</p>
+<p>If the scenario-as-written states that certain clues are found at the local library, and instead the investigators make tracks to city hall, the Keeper may quietly shift that information from the library to city hall, so the clues may be found and the action moves forward. The investigators (and players) will never know that clues were originally intended to be found at the library. The important thing is that they have found needed information and the investigation can advance. Discreet, ongoing modification of the scenario-as-written during actual play is a typical Keeper maneuver ensuring a lively investigation and a good time for all at the table.</p>
+<p>If all fails, and the players are in a mess and just don&#x27;t know which way to go next, then its time to use the Idea roll. Such a tactic will give the players the most important clue they have missed and ensure the scenario gets back on track.</p>
+<p>If investigators persist in their investigation, the intimidation efforts are redoubled:</p>
+<ul>
+<li>A selected investigator&#x27;s telephone rings in the dead of night (at home, the home of a friend, or in a hotel). Answering the call, there is only hissing static and pops on the other end of the line. The sense of a presence on the other end of the line is palpable.</li>
+<li>An investigator&#x27;s automobile is vandalized and the tires slashed. There is a messy smear across the front windshield, a finger-painting done in blood. The image resembles a many-eyed dragon.</li>
+</ul>
+<p>Drawing upon a nearly unlimited reserve of magic points from the asylum&#x27;s population, the lloigor can also make attempts upon the investigators at a distance—it has marked them. Using its telekinetic abilities, a series of unfortunate events befalls investigators. Some suggestions include:</p>
+<ul>
+<li>An automobile&#x27;s steering wheel suddenly jerks from the control of its operator. A Drive Auto roll must be passed or there is an accident. The vehicle occupants each suffer 1D6 points of damage.</li>
+<li>A heavy, bound bundle of newspapers fall from an overhead window, potentially striking for 1D4 damage. The investigator must succeed with a Dodge roll or be struck.</li>
+<li>If the investigator lives in the area, or if they are staying with friends, the basement pipes are loosened, causing significant water damage. This will likely short out the electrical supply. Weirdly, there is no forced entry into the residence, although the pipes have clearly suffered tampering.</li>
+<li>A loud noise draws an investigator below ground, perhaps into a basement or culvert. On the way down, the lloigor telekinetically pushes the victim, who must make a Hard STR roll or risk tumbling and taking 1D4 points of damage.</li>
+<li>Making a POW roll, an investigator gets the uncanny impression of unfriendly eyes cast upon his or her back. A stranger glares malevolently at the investigator. A successful Psychology roll gives the investigator the unmistakable impression that they were about to be attacked. The observer, if confronted, turns brusquely and stalks away. A simpleton, the stranger cannot coherently explain his behavior and seems to have forgotten all about it.</li>
+</ul>
+<h3 id="en-24">A Visit From Andrew MacBride</h3>
+<p>Dr. Berger allows for the &quot;escape&quot; of asylum patient Andrew MacBride. Berger instructs MacBride to eliminate the most meddlesome of the investigators—only things don&#x27;t go quite as planned. An investigator wakes in the night to find a hulking, shadowy stranger looming over their bed. MacBride has an aggressive demeanor and a harsh voice but does not intend physical harm. Read aloud or paraphrase the following:</p>
+<p>&quot;You listen to me. I&#x27;m Andy MacBride. They know I&#x27;m out and about. They want me to fix it so you won&#x27;t come around the hospital no more. But instead, I&#x27;m telling you what I shouldn&#x27;t. So you listen good! There&#x27;s something terrible living at the hospital. It&#x27;s always been there. It&#x27;s a power that lives in the walls and the halls and the gardens. Dr. Berger is going to sacrifice your friend Larry to the thing at the next dark of the moon. Larry don&#x27;t have much time!&quot;</p>
+<p>His warning given, MacBride slips away into the night. Within a day of his visit, investigators see a Danvers Herald article—Handout: Genius 6.</p>
+<p>Investigators checking with the Danvers Police or the newspaper editorial office can, with a successful Law, Persuade, Charm, or Fast Talk roll, learn more details. Reportedly, MacBride slit his own wrists, expiring from massive blood loss. With no known relatives, MacBride will be buried in the potter&#x27;s field atop Hathorne Hill. In truth, MacBride was murdered by the asylum staff for revealing secrets to investigators.</p>
+<h4 id="en-25">Handout: Genius 6</h4>
+<p><strong>DEATH AT DANVERS LUNATIC ASYLUM</strong></p>
+<p>Danvers State Hospital reports the death of patient Andrew MacBride, age unknown. MacBride was found unresponsive in his cell early this morning. Cause of death is declared a suicide, reports Superintendent James Berger. &quot;It is a tragedy when these things happen,&quot; says Dr. Berger, &quot;yet we cannot reach every soul that comes into our care. He is in a better place now.&quot; MacBride leaves no known relatives.</p>
+<h2 id="en-26">BUSTING OUT LARRY CROSWELL</h2>
+<p>Investigators who are action orientated may decide to cut through the fog of weird menace and simply break into the Danvers asylum, spiriting their friend to safety. Even as the scenario-as-written shepherds investigators toward the final climactic scene, if the investigators execute cunning and selfless plans to rescue their friend Croswell before the dark of the moon ritual, the Keeper is well within rights to go with the flow and let it happen. There is no point in railroading investigators to the final scene just for the sake of presenting the final scene if the players are having a great time plotting and deploying a tense incursion into the asylum to liberate a friend.</p>
+<p>A raid to bust out Croswell can be made as difficult and dangerous the Keeper desires for the scenario to be suspenseful and fraught with peril. A raid to this effect is no mean feat. However, the Keeper should suitably adjust the odds to match the investigators&#x27; capabilities, making events challenging but not impossible. An investigator group consisting mainly of brainy librarians and elderly antiquarians may encounter far less physical resistance than a group mainly consisting of hardened private detectives and gun-slinging adventurers. Tension is the key to a memorable sequence.</p>
+<p>A ten-foot high spiked wall, patrolled by pairs of burly orderlies, encloses the asylum&#x27;s grounds. Though there are a few exceptions, the orderlies are hired mostly for their brawn than for any mental acuity or strength of character. Fearful of crossing Dr. Berger and in thrall to the lloigor, some of these small-minded men may yet be susceptible to bribes, coercion, or false promises. Asylum doors are typically stout and locked (a Hard STR roll to break down, or Locksmith roll to pick the lock), though some orderlies and nurses have key rings jangling on their belts or tucked in apron pockets. Tool sheds and medical cabinets throughout the facility may provide all manner of implements useful to skullduggery in the service of virtue.</p>
+<p>Those caught by patrolling orderlies are bludgeoned into submission and taken directly to Dr. Berger. The superintendent imprisons captives, filing no reports. Torture and sacrifice to the lloigor at the dark of the moon can be expected. The lloigor, however, may appreciate this game of cat-and-mouse played by the humans on its hill, allowing the captured investigators to experience mysteriously unlocked cell doors or other uncannily fortuitous developments (see following for more on this).</p>
+<p>The lloigor: a malign, utterly alien, ever-aware presence on Hathorne Hill. How will it react to the incursion? The monster may yet allow events to unfold, dispassionately curious as to how the raiders will fare, feeding on the tang of their anxiety. Alternately, the lloigor may deploy any number of its paranormal tactics to harry and distress asylum raiders, while yet allowing them to execute their rescue mission. After all, the paroxysm of fury erupting from a desperate asylum superintendent who loses his sacrificial captive may engage the lloigor&#x27;s interest as much as receiving that hostage as sacrifice at the next dark of the moon. The lloigor is an alien, malign intelligence leeching sustenance out of human hate, fear, and misery; if it can sup on the rage of a thwarted Dr. Berger while simultaneously luxuriating in the investigators&#x27; anxiety that suits the lloigor just fine.</p>
+<p>Beyond the insanity of the lloigor-dominated asylum, those who go in guns blazing may also find themselves at odds with law enforcement and the press for their efforts. These uninformed outsiders are more likely to accept Berger&#x27;s account of a brazen patient abduction by criminals than anything the investigators are likely to come up with in their defense.</p>
+<h2 id="en-27">THE DARK OF THE MOON</h2>
+<p>&quot;I live in the weak and the wounded.&quot;<br>—Session 9</p>
+<p>It is the dark of the moon and Superintendent Berger plans to sacrifice Larry Croswell to the lloigor. Yard patrols by orderlies are recalled that evening by Dr. Berger so that the staff may participate in the debased ritual. At that time, discreet investigators may make their way to the ritual area without interference—the Keeper should not relate this fact to players, but rather keep them in suspense by asking for Stealth rolls.</p>
+<p>At midnight on the appointed evening, a torch-lit procession shuffles from J Ward to the amphitheater at the edge of the reservoir. The torches cast an eerie blue-green glare (seemingly supernatural, a successful Chemistry roll suggests that torches have been treated with copper sulfate and copper chloride, which would turn the flames a blue-green color).</p>
+<p>Allow the investigators to determine a plan of action. Probably they will attempt to sneak onto the grounds and find a suitable hiding place to watch the proceedings before diving in to save their friend. While they watch and wait, call for Spot Hidden rolls to notice the following (investigators who have come prepared with binoculars are not required to make a roll):</p>
+<ul>
+<li>The celebrants are all from the asylum: patients, doctors, nurses, and orderlies.</li>
+<li>Larry Croswell is brought out, strapped to a wheeled gurney. He is rolled into the center of the amphitheater.</li>
+<li>Dr. Berger leading the throng, his face a mask of unholy zeal.</li>
+</ul>
+<p>The figures gather at the amphitheater in a semi-circle, facing the central space and the reservoir beyond. Dr. Berger stands before them, over the gurney restraining Croswell. The doctor shouts a long invocation in a strange (unknown) language. At his signal, the assembly falls upon itself in a bestial orgy of violence. Flesh is bitten, torn, and gouged. Participants screech in an ecstasy of delight and pain. Dr. Berger does not participate in the violence, instead clapping his hands and laughing maniacally at the spectacle. Witnessing this sickening celebration calls for a Sanity roll (1/1D4 Sanity points loss).</p>
+<p>The following text describes the events that take place—unless the investigators step in and take action. Modify the following as appropriate based on the investigators&#x27; actions. As noted earlier, investigations attempting to capture the ceremony on camera film will find the resultant images are blackened and without any clear details.</p>
+<p>The celebrants descend upon the shrieking, helpless Croswell time and again, punching, kicking, and biting. Each round, Croswell loses 1D2 hit points until unconsciousness or death. The investigators have only a few rounds to get to Croswell and pull him from the chaos.</p>
+<p>Intervening investigators are attacked. Celebrants have no regard for their own safety, overcome with a crazed bloodlust. Ask those in the melee to make Hard Spot Hidden rolls notice something very odd occurring in the water of the reservoir, near the edge of the amphitheater. While those hanging back from the melee need make no roll to observe an unearthly blue-grey glow emanating from the depths of the reservoir. After several rounds, a huge, dragon-like form breaks the surface of the water, its saucer-sized reptilian eyes impassively observing the carnage done in its honor. Call for Sanity rolls (0/1D8 Sanity points loss to see the lloigor). Although formidable, the lloigor does not attack, instead it basks in the pain offered up to it, soaking up huge amounts of magic points.</p>
+<p>Interruptions notwithstanding, the violent orgy finally ends. Bloodied and exhausted, the participants straggle back up to the asylum (in the following days, those who suffered major injuries are reported as having &quot;an accident&quot; or as &quot;having been attacked by a patient,&quot; and so on). The lloigor sinks back into the reservoir, glutted on magic points.</p>
+<p>Should the investigators attack the lloigor, they confront it in its reptilian form (see statistics in Appendix A: Characters and Monsters). The investigators are very unlikely to be able to cause any serious damage to the monster (its 8-point armor making most weapons near enough ineffectual). Let the investigators know that the monster appears to be unaffected by the damage they cause, so they get the idea that their key task should be rescuing Croswell and escaping—not killing the monster, which will surely end in their deaths. After several rounds (when the Keeper judges appropriate) the creature grows bored of combat—or has taken a significant amount of injury—and dematerializes, leaving only a sheen of strange, unearthly blue-grey color upon the water.</p>
+<p>The lloigor is not finished. Dissatisfied at the disruption of the rite, and marking Dr. Berger as weak for letting it happen, the lloigor gathers its energies to strike. Brimming with magic points, the lloigor unleashes its devastating area attack. The air in a ten-meter radius (focused on the center of the amphitheater) shimmers with unearthly bands of energy. A deep thrumming vibration pervades all, felt more than heard. If the investigators&#x27; attention is elsewhere, allow for Listen or POW rolls for them to detect the unnatural vibration—they have 4 rounds to leave the area or be caught in the lloigor&#x27;s magical vortex. Each round, investigators must succeed in a Luck roll: failure indicates that a frenzied celebrant engages them in combat that round, preventing egress. Reward investigators with a bonus die to skill rolls if they come up with clever ways to evade such manic celebrants.</p>
+<p>Finally, the amphitheater erupts in a blast of kinetic energy, causing 1D100 damage points to everything within ten yards. Many asylum celebrants are rent apart on the molecular level, as is the amphitheater itself. The massive implosion creates a huge sinkhole that rapidly fills with water from the reservoir. All present must make a DEX roll or be knocked off their feet. In nearby Danvers, those up late hear the sound of distant, rolling thunder. It is the Keeper&#x27;s choice whether or not Dr. Berger survives the mayhem.</p>
+<h2 id="en-28">CONCLUSION</h2>
+<p>Should investigators fail to rescue Croswell by the dark of the moon, the writer is sacrificed to the lloigor. The following day, an earthquake is reported in the local newspapers. The lloigor lives on under the hill, awaiting the time to stir once again.</p>
+<p>If Dr. Berger is alive, he continues his work at the asylum unless the investigators are somehow able to unmask his evil deeds—in this event he will try to flee and may return at a later time to exact vengeance on the investigators. Of course, the authorities will not believe wild tales of violent hillside rites and water dragons; the investigators will have to bring more compelling (and believable) evidence to bear if they wish to focus the authorities on Dr. Berger. Indeed, those making outlandish claims with talk of monsters and magical rites are more likely to be sent to the Danvers asylum for treatment!</p>
+<p>Some investigators may feel that they need to return to somehow deal with the &quot;water dragon&quot; once and for all. Such a task will be near impossible to accomplish without being better prepared. The Keeper might wish to remind investigators that further research would be beneficial to combat such a creature and that, for the present, it doesn&#x27;t appear to be going anywhere—perhaps in time, once they have gained a greater knowledge of such monsters and their magic, they might return in a few years better equipped. The task of tracking down information about the creature and how it might be dispelled or killed could form the basis of an on-going campaign.</p>
+<h3 id="en-29">Rewards</h3>
+<p>Depending on the outcome of the scenario and the investigators&#x27; actions, apply the following rewards to the surviving investigators:</p>
+<ul>
+<li>Letting Croswell be sacrificed to the lloigor, -1D8 Sanity points.</li>
+<li>Awareness that the foul monthly rites continue haunts investigators for a further -1D6 Sanity points.</li>
+<li>Rescuing Larry Croswell, +1D8 Sanity points.</li>
+<li>Killing Dr. Berger, +1D4 Sanity points.</li>
+<li>Having Dr. Berger&#x27;s practices at the asylum exposed so he is arrested, +1D8 Sanity points.</li>
+<li>Investigators who believe that they have stopped the threat of the lloigor (whether or not this is actually the case—perception is reality), gain an additional +1D6 sanity points.</li>
+</ul>
+<h2 id="en-30">APPENDIX A: CHARACTERS AND MONSTERS</h2>
+<h3 id="en-31">LAWRENCE &quot;LARRY&quot; CROSWELL, age 52, writer and asylum captive</h3>
+<p>A friendly &quot;bard of the bizarre,&quot; Larry is a respected chronicler of New England superstition and folklore. His book signings at libraries and bookshops draw small crowds of avid readers who share his interests in ghosts and the supernatural. Croswell has lately seen too much of the otherworldly and it has left him shaken. Admitting himself to the State Hospital at Danvers was an unfortunate decision.</p>
+<ul>
+<li><strong>STR</strong> 50 | <strong>CON</strong> 40 | <strong>SIZ</strong> 55 | <strong>DEX</strong> 45 | <strong>INT</strong> 75</li>
+<li><strong>APP</strong> 45 | <strong>POW</strong> 35 | <strong>EDU</strong> 70 | <strong>SAN</strong> 33 | <strong>HP</strong> 9</li>
+<li><strong>Damage Bonus:</strong> 0 | <strong>Build:</strong> 0 | <strong>Move:</strong> 8 | <strong>MP:</strong> 7</li>
+</ul>
+<h4 id="en-32">Combat</h4>
+<ul>
+<li><strong>Brawl:</strong> 50% (25/10), damage 1D3</li>
+<li><strong>Dodge:</strong> 22% (11/4)</li>
+</ul>
+<h4 id="en-33">Skills</h4>
+<p>Art/Craft (Writing) 60%, Credit Rating 40%, Fast Talk 45%, History 60%, Library Use 60%, Occult 60%, Persuade 55%, Psychology 65%, Stealth 40%.</p>
+<h3 id="en-34">DR. JAMES BERGER, age 39, possessed asylum superintendent</h3>
+<p>Once a kindly and dedicated alienist, James Berger&#x27;s mind has been warped by the lloigor so that he is now its willing servitor. Through the lloigor, Berger devises unspeakable cruelties to inflict upon his wards. Thin, with piercing green eyes, and straw-like blond hair. If he survives the scenario, Berger may become a recurring foe of the investigators, depending on their actions.</p>
+<ul>
+<li><strong>STR</strong> 50 | <strong>CON</strong> 60 | <strong>SIZ</strong> 60 | <strong>DEX</strong> 70 | <strong>INT</strong> 85</li>
+<li><strong>APP</strong> 55 | <strong>POW</strong> 50 | <strong>EDU</strong> 90 | <strong>SAN</strong> 00 | <strong>HP</strong> 12</li>
+<li><strong>Damage Bonus:</strong> 0 | <strong>Build:</strong> 0 | <strong>Move:</strong> 8 | <strong>MP:</strong> 10</li>
+</ul>
+<h4 id="en-35">Combat</h4>
+<ul>
+<li><strong>Brawl:</strong> 50% (25/10), damage 1D3</li>
+<li><strong>.32 Auto:</strong> 25% (12/5), damage 1D8</li>
+<li><strong>Dodge:</strong> 30% (15/6)</li>
+</ul>
+<h4 id="en-36">Skills</h4>
+<p>Credit Rating 60%, Cthulhu Mythos 10%, Intimidate 45%, Language (Latin) 55%, Library Use 50%, Medicine 65%, Persuade 50%, Psychoanalysis 75%, Psychology 75%, Sciences (Biology 70%, Pharmacy 70%), Stealth 40%.</p>
+<h3 id="en-37">ANDREW MACBRIDE, age 56, asylum patient</h3>
+<ul>
+<li><strong>STR</strong> 80 | <strong>CON</strong> 70 | <strong>SIZ</strong> 80 | <strong>DEX</strong> 55 | <strong>INT</strong> 45</li>
+<li><strong>APP</strong> 40 | <strong>POW</strong> 25 | <strong>EDU</strong> 35 | <strong>SAN</strong> 05 | <strong>HP</strong> 15</li>
+<li><strong>Damage Bonus:</strong> +1D4 | <strong>Build:</strong> 1 | <strong>Move:</strong> 8 | <strong>MP:</strong> 5</li>
+</ul>
+<h4 id="en-38">Combat</h4>
+<ul>
+<li><strong>Brawl:</strong> 60% (30/12), damage 1D3+1D4</li>
+<li><strong>Kitchen Knife:</strong> 60% (30/12), damage 1D4+1D4</li>
+<li><strong>Dodge:</strong> 27% (13/5)</li>
+</ul>
+<h4 id="en-39">Skills</h4>
+<p>Climb 60%, Fast Talk 45%, Jump 45%, Listen 35%, Stealth 60%, Spot Hidden 35%.</p>
+<h3 id="en-40">STAFF PHYSICIAN, thrall to lloigor</h3>
+<p><em>Use these statistics for a typical asylum doctor.</em></p>
+<ul>
+<li><strong>STR</strong> 60 | <strong>CON</strong> 60 | <strong>SIZ</strong> 60 | <strong>DEX</strong> 65 | <strong>INT</strong> 70</li>
+<li><strong>APP</strong> 50 | <strong>POW</strong> 45 | <strong>EDU</strong> 80 | <strong>SAN</strong> 10 | <strong>HP</strong> 12</li>
+<li><strong>Damage Bonus:</strong> 0 | <strong>Build:</strong> 0 | <strong>Move:</strong> 8 | <strong>MP:</strong> 9</li>
+</ul>
+<h4 id="en-41">Combat</h4>
+<ul>
+<li><strong>Brawl:</strong> 30% (15/6), damage 1D3</li>
+<li><strong>Dodge:</strong> 32% (16/6)</li>
+</ul>
+<h4 id="en-42">Skills</h4>
+<p>Credit Rating 40%, Fast Talk 35%, First Aid 70%, Medicine 70%, Language (Latin) 30%, Persuade 50%, Psychoanalysis 35%, Psychology 50%, Sciences (Biology 65%, Pharmacy 60%).</p>
+<h3 id="en-43">ASYLUM ORDERLIES, thralls to lloigor</h3>
+<p><em>Use these statistics for a typical asylum orderly.</em></p>
+<ul>
+<li><strong>STR</strong> 80 | <strong>CON</strong> 65 | <strong>SIZ</strong> 75 | <strong>DEX</strong> 55 | <strong>INT</strong> 40</li>
+<li><strong>APP</strong> 40 | <strong>POW</strong> 35 | <strong>EDU</strong> 35 | <strong>SAN</strong> 15 | <strong>HP</strong> 14</li>
+<li><strong>Damage Bonus:</strong> +1D4 | <strong>Build:</strong> 1 | <strong>Move:</strong> 8 | <strong>MP:</strong> 9</li>
+</ul>
+<h4 id="en-44">Combat</h4>
+<ul>
+<li><strong>Brawl:</strong> 60% (30/12), damage 1D3+1D4</li>
+<li><strong>Baton:</strong> 60% (30/12), damage 1D4+1D4</li>
+<li><strong>Dodge:</strong> 27% (13/5)</li>
+</ul>
+<h4 id="en-45">Skills</h4>
+<p>Credit Rating 15%, First Aid 30%, Intimidate 45%, Listen 40%, Psychology 40%, Smile Menacingly 70%, Spot Hidden 35%, Throw 40%.</p>
+<h3 id="en-46">STAFF NURSE, thrall to lloigor</h3>
+<p><em>Use these statistics for a typical asylum nurse.</em></p>
+<ul>
+<li><strong>STR</strong> 45 | <strong>CON</strong> 60 | <strong>SIZ</strong> 50 | <strong>DEX</strong> 65 | <strong>INT</strong> 70</li>
+<li><strong>APP</strong> 70 | <strong>POW</strong> 45 | <strong>EDU</strong> 70 | <strong>SAN</strong> 10 | <strong>HP</strong> 11</li>
+<li><strong>Damage Bonus:</strong> 0 | <strong>Build:</strong> 0 | <strong>Move:</strong> 8 | <strong>MP:</strong> 9</li>
+</ul>
+<h4 id="en-47">Combat</h4>
+<ul>
+<li><strong>Brawl:</strong> 40% (20/8), damage 1D3</li>
+<li><strong>Dodge:</strong> 32% (16/6)</li>
+</ul>
+<h4 id="en-48">Skills</h4>
+<p>Charm 40%, Credit Rating 20%, First Aid 65%, Medicine 30%, Persuade 60%, Psychoanalysis 25%, Psychology 60%, Sciences (Biology 40%, Pharmacy 40%).</p>
+<h3 id="en-49">ASYLUM PATIENTS</h3>
+<p><em>Use these statistics for a typical asylum patient.</em></p>
+<ul>
+<li><strong>STR</strong> 50 | <strong>CON</strong> 50 | <strong>SIZ</strong> 45 | <strong>DEX</strong> 50 | <strong>INT</strong> 50</li>
+<li><strong>APP</strong> 30 | <strong>POW</strong> 30 | <strong>EDU</strong> 40 | <strong>SAN</strong> 05 | <strong>HP</strong> 9</li>
+<li><strong>Damage Bonus:</strong> 0 | <strong>Build:</strong> 0 | <strong>Move:</strong> 9 | <strong>MP:</strong> 6</li>
+</ul>
+<h4 id="en-50">Combat</h4>
+<ul>
+<li><strong>Brawl:</strong> 40% (20/8), damage 1D3</li>
+<li><strong>Dodge:</strong> 25% (12/5)</li>
+</ul>
+<h4 id="en-51">Skills</h4>
+<p>Charm 40%, Intimidate 50%, Jump 50%, Spot Hidden 50%, Throw 50%.</p>
+<h3 id="en-52">THE LLOIGOR, the feaster under the water</h3>
+<p>Vortices of power in their natural form and completely invisible to human eyes. On rare occasions they can create tangible, visible bodies for themselves. Such bodies are monstrous and bear some resemblance to enormous dragon-like reptiles. Lloigor have an outlook of absolute pessimism that results in a pervading atmosphere of gloom that makes lloigor minds and actions incomprehensible to humans.</p>
+<ul>
+<li><strong>(STR</strong> 200) | <strong>(CON</strong> 140) | <strong>(SIZ</strong> 250) | <strong>DEX</strong> 50 | <strong>INT</strong> 100</li>
+<li><strong>APP</strong> — | <strong>POW</strong> 70 | <strong>EDU</strong> — | <strong>SAN</strong> — | <strong>(HP</strong> 39)</li>
+<li><strong>(Damage Bonus:</strong> +5D6) | <strong>(Build:</strong> 6) | <strong>Move:</strong> 7 / 3 through stone | <strong>MP:</strong> 200*</li>
+</ul>
+<p><em>(Parenthesis denotes while in reptilian form)</em><br><em>*This is the amount of magic points the lloigor possesses at the start of the scenario. This is an arbitrary number as it has been feeding on the humans at the asylum for many years, so essentially as an unlimited supply of magic points stored.</em></p>
+<h4 id="en-53">Combat</h4>
+<ul>
+<li><strong>Attacks per round:</strong> 1 (2 while in reptilian form)</li>
+<li><strong>Fighting attacks:</strong> Lloigor can attack in many ways, including strikes, claw, and bite attacks while in reptilian form. Otherwise they may use one of their special powers or a vortex attack.</li>
+<li><strong>Fighting:</strong> 40% (20/8), damage 1D6 + DB (+5D6 in reptilian form)</li>
+<li><strong>Dodge:</strong> 20% (10/4)</li>
+</ul>
+<h4 id="en-54">Special Powers</h4>
+<ul>
+<li><strong>Vortex Attack:</strong> The lloigor&#x27;s most fearsome weapon is a type of implosion (sounding like the roll of distant thunder). Things in the blast area are torn to pieces and the ground is ruptured. At least 100 magic points are needed for an area 10 yards (10 meters) in diameter. Everything within the circle loses 1D100 hit points. Alert investigators (POW or Listen roll) may notice the tell tale effects of swirling lines appearing in the air and a half-unheard throbbing noise penetrating their bodies.</li>
+<li><strong>Drain Magic Points from Humans:</strong> Typically their human servants come from families with histories of mental instability, the lloigor need humans to survive as these immaterial entities must draw energy from intelligent beings to perform necessary tasks. By expending one of its own magic points a lloigor may drain 1D6 magic points (per night) from a sleeping human to use in performing some magical action. A lloigor can drain energy from several sleeping humans at once, from up to several miles away despite intervening obstacles.<br>The victims wake complaining of headaches and bad sleep. With continued draining, such individuals become physically and spiritually weak, leading to sickness and possibly death. Whenever a victim is drained of any magic points in this way, a CON roll must be made before any magic points can be recovered. If the CON roll succeeds, the victim regains 1 magic point and wakes. If the roll is failed no magic points are recovered and the victim continues to sleep, whereupon the lloigor may drain another 1D6 magic points from the victim over the next hour, after which another CON roll is attempted and so on.</li>
+<li><strong>Telekinetic Effects:</strong> The lloigor can push people and manipulate objects such as a compass needle or a door latch via telekinesis. The (presumably immaterial) lloigor must be directly present and within a few yards of the effect. Usually, it costs the monster 10 magic points to create a telekinetic force of STR 5 above ground (20 magic points for STR 10, and so on).</li>
+<li><strong>Reptilian Manifestation:</strong> To take the shape of a monstrous reptile, the lloigor must expend magic points equal to one-fifth of the lloigor&#x27;s SIZ (thus, at SIZ 250 the cost is 50 magic points). Once the body is formed, it may be maintained indefinitely or dissolved at will. If the lloigor is slain in reptile form, it dies permanently. A lloigor in reptile form has all the powers of one in the immaterial mode, except that it cannot pass through walls and is not invisible. While in reptilian form, a lloigor has all the characteristics listed below. When immaterial and intangible, it lacks the parenthesized characteristics, skills, etc., possessing only INT, POW, and DEX.</li>
+</ul>
+<h4 id="en-55">Armor &amp; Spells</h4>
+<ul>
+<li><strong>(Armor):</strong> 8-point reptilian hide. In its immaterial state it cannot be harmed by any physical weapons, magical or not.</li>
+<li><strong>Spells:</strong> Implant fear, Wither Limb.</li>
+</ul>
+<p><strong>Sanity Loss:</strong> 0/1D8 as reptile; invisible no Sanity loss; mind contact costs 1/1D4 Sanity points.</p>
+        </section>
+      </div>
+
+      <!-- 키퍼 노트 (진행 가이드) 탭 -->
+      <div id="keeperView">
+        <div class="kn-hero">
+          <h2>🕯️ 키퍼 노트 — 02. 토지신 (Genius Loci)</h2>
+          <div class="kn-meta">탐사자 2~6인 · 조사+잠입/구출형 · 매사추세츠 댄버스 주립 정신병원 · 예상 4~6시간</div>
+          <p style="margin:0;">탐사자들의 친구 로렌스 &#x27;래리&#x27; 크로스웰(Lawrence Croswell)이 댄버스 주립 정신병원(Danvers State Lunatic Asylum)의 J병동에 감금된 채 비밀 편지를 보내옵니다. 병원 지하 해손 언덕(Hathorne Hill)에 깃든 보이지 않는 외계 존재 로이고르(Lloigor)가 원장 버거 박사와 직원들을 타락시켜 환자들을 제물로 바치고 있습니다.</p>
+        </div>
+
+        <div class="kn-card">
+          <h3>🗺️ 시나리오 진행 흐름 (막별 로드맵)</h3>
+          <ol><li><strong>1막 · 크로스웰의 구조 편지:</strong> 핸드아웃 #1(크로스웰 편지)을 받고 댄버스 병원 및 지역 신문·기록을 조사합니다.</li>
+<li><strong>2막 · 병원 방문 & 진실 추적:</strong> 버거 원장은 친절한 척하며 면회를 막습니다. 퇴임한 전 원장 샤인 박사의 서류(핸드아웃 #4~#5)와 과거 원형극장 기사(#3)에서 해손 언덕의 저주를 파악합니다.</li>
+<li><strong>3막 · J병동 잠입 & 구출 작전:</strong> 야간 잠입, 변장, 내부 조력자(간호사/직원) 포섭 등으로 J병동에 침투해 크로스웰을 구출합니다.</li>
+<li><strong>4막 · 보름달 의식 저지 & 탈출:</strong> 원형극장에서 벌어지는 로이고르 희생 의식을 방해하거나, 로이고르의 정신 공격을 버티며 탈출합니다.</li></ol>
+        </div>
+
+        <div class="kn-card">
+          <h3>💡 실전 키퍼링 핵심 팁 &amp; 주의사항</h3>
+          <ul><li><strong>동기부여 강화 (책 추천 팁):</strong> 래리 크로스웰을 단순 지인이 아니라 탐사자 중 한 명의 절친·가족·스승으로 설정하면 구출 의지가 훨씬 강해집니다.</li>
+<li><strong>로이고르(Lloigor)는 물리적으로 싸우는 적이 아닙니다:</strong> 보이지 않는 에너지 소용돌이이자 정신 침식체이므로, 정면 전투보다 '크로스웰 구출 + 버거 박사/의식 저지 + 병원 탈출'이 목표임을 명확히 유도하세요.</li>
+<li><strong>잠입 긴장감 살리기:</strong> 병원은 무장하고 들어가기 어려운 합법 기관입니다. 낮에는 합법적 조사(면담·기록 열람), 밤에는 잠입 구출이라는 2단계 리듬을 살리면 최고입니다.</li></ul>
+        </div>
+
+        <div class="kn-card" id="knNpcSection">
+          <h3>👥 주요 등장인물 (NPC) &amp; 적대 세력 정리 (5)</h3>
+          <div class="kn-npc-grid">
+          <div class="kn-npc-card role-ally">
+            <div class="kn-npc-head">
+              <span class="kn-npc-name">로렌스 &#x27;래리&#x27; 크로스웰 (Lawrence Croswell)</span>
+              <span class="kn-role-badge">아군/의뢰인</span>
+            </div>
+            <div class="kn-npc-sub">52세 · 친구 · 민속학 작가 · J병동 감금</div>
+            <p class="kn-npc-desc">뉴잉글랜드 민속·초자연 현상 전문 작가. 스스로 병원에 입원했다가 J병동에 갇혀 몰래 구조 편지를 보냈습니다.</p>
+            <p class="kn-npc-tip">🎭 <strong>키퍼 팁:</strong> 탐사자 중 한 명과 절친·가족 관계로 묶어 두면 구출 동기가 확 살아납니다. 극도로 쇠약하지만 진실을 증언할 핵심 인물입니다.</p>
+          </div>
+          <div class="kn-npc-card role-neutral">
+            <div class="kn-npc-head">
+              <span class="kn-npc-name">앤드루 맥브라이드 (Andrew MacBride)</span>
+              <span class="kn-role-badge">중립/단서</span>
+            </div>
+            <div class="kn-npc-sub">56세 · 병원 환자</div>
+            <p class="kn-npc-desc">댄버스 정신병원에 오래 수용된 환자. 횡설수설하는 듯 보이지만 병원 지하의 끔찍한 진실과 J병동 구조를 알고 있습니다.</p>
+            <p class="kn-npc-tip">🎭 <strong>키퍼 팁:</strong> 미친 소리 속에 진짜 단서(원형극장, 보름달 의식, 지하의 존재)를 섞어 말하게 연기하세요.</p>
+          </div>
+          <div class="kn-npc-card role-enemy">
+            <div class="kn-npc-head">
+              <span class="kn-npc-name">제임스 버거 박사 (Dr. James Berger)</span>
+              <span class="kn-role-badge">적대/괴물</span>
+            </div>
+            <div class="kn-npc-sub">39세 · 타락한 병원 원장</div>
+            <p class="kn-npc-desc">원래는 온화하고 유능한 정신과 의사였으나, 로이고르에게 정신을 잠식당해 환자를 제물로 바치는 광신도가 되었습니다.</p>
+            <p class="kn-npc-tip">🎭 <strong>키퍼 팁:</strong> 낮에는 정중하고 합리적인 의사로 탐사자들의 면회를 교묘히 차단합니다. 겉의 친절함과 속의 냉혹함의 간극이 공포 포인트입니다.</p>
+          </div>
+          <div class="kn-npc-card role-enemy">
+            <div class="kn-npc-head">
+              <span class="kn-npc-name">병원 직원들 (의사 · 간호사 · 간병인)</span>
+              <span class="kn-role-badge">적대/괴물</span>
+            </div>
+            <div class="kn-npc-sub">로이고르의 노예들</div>
+            <p class="kn-npc-desc">로이고르의 영향 아래 놓인 병원 인력들. 야간 잠입 시 주된 방해 세력입니다.</p>
+            <p class="kn-npc-tip">🎭 <strong>키퍼 팁:</strong> 무턱대고 살상하면 경찰 수배로 이어질 수 있으므로, 잠입·기만·기절 등으로 돌파하게 유도하세요.</p>
+          </div>
+          <div class="kn-npc-card role-enemy">
+            <div class="kn-npc-head">
+              <span class="kn-npc-name">로이고르 (The Lloigor)</span>
+              <span class="kn-role-badge">적대/괴물</span>
+            </div>
+            <div class="kn-npc-sub">최종 흑막 · 해손 언덕 지하의 외계 존재</div>
+            <p class="kn-npc-desc">보이지 않는 에너지 소용돌이 형태의 외계 생명체. 인간의 공포와 고통을 먹고 살며 염동력·정신 침식을 일으킵니다.</p>
+            <p class="kn-npc-tip">🎭 <strong>키퍼 팁:</strong> 물리 무기로 쓰러뜨리는 보스가 아닙니다! 정면 승부는 전멸로 이어지므로 &#x27;크로스웰 구출 &amp; 의식 저지 후 탈출&#x27;에 초점을 맞추세요.</p>
+          </div></div>
+        </div>
+
+        
+        <div class="kn-card">
+          <h3>📂 이 시나리오의 핸드아웃 바로가기 (6종)</h3>
+          <div class="kn-handout-grid"><a class="handout-link" href="../02_genius_loci/h01_genius1_croswell_letter.html" target="_blank">📄 래리 크로스웰의 편지 ↗</a>
+<a class="handout-link" href="../02_genius_loci/h02_genius2_hospital_letter.html" target="_blank">📄 댄버스 주립 병원 공식 서신 ↗</a>
+<a class="handout-link" href="../02_genius_loci/h03_genius3_salem_news_amphitheater.html" target="_blank">📄 세일럼 뉴스 - 댄버스 병원 야외 원형극장 건립 ↗</a>
+<a class="handout-link" href="../02_genius_loci/h04_genius4_salem_news_shine_retires.html" target="_blank">📄 세일럼 뉴스 - 샤인 박사, 댄버스 병원에서 은퇴하다 ↗</a>
+<a class="handout-link" href="../02_genius_loci/h05_genius5_shine_papers.html" target="_blank">📄 세일럼 병원 기록보관소 - 윌리엄 샤인 박사의 문서 ↗</a>
+<a class="handout-link" href="../02_genius_loci/h06_genius6_danvers_herald_macbride.html" target="_blank">📄 댄버스 헤럴드 - 댄버스 정신병원에서 사망 사건 발생 ↗</a></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const THEMES = ["parchment", "dark", "light"];
+    let fontSize = 16.5;
+
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById("progressBar").style.width = pct.toFixed(1) + "%";
+    }, { passive: true });
+
+    function setView(v) {
+      document.documentElement.setAttribute("data-view", v);
+      document.getElementById("tabStory").classList.toggle("active", v === "story");
+      document.getElementById("tabKeeper").classList.toggle("active", v === "keeper");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncLangBtns() {
+      const lang = document.documentElement.getAttribute("data-lang");
+      const enBtn = document.getElementById("enToggleBtn");
+      const sideBtn = document.getElementById("sideToggleBtn");
+      enBtn.classList.toggle("active", lang === "en");
+      enBtn.textContent = lang === "en" ? "🇰🇷 한글 보기" : "🌐 원문 보기 (EN)";
+      sideBtn.classList.toggle("active", lang === "side");
+    }
+
+    function toggleOriginal() {
+      setView("story");
+      const cur = document.documentElement.getAttribute("data-lang");
+      document.documentElement.setAttribute("data-lang", cur === "en" ? "ko" : "en");
+      syncLangBtns();
+    }
+
+    function toggleSide() {
+      setView("story");
+      const cur = document.documentElement.getAttribute("data-lang");
+      document.documentElement.setAttribute("data-lang", cur === "side" ? "ko" : "side");
+      syncLangBtns();
+    }
+
+    function cycleTheme() {
+      const root = document.documentElement;
+      const cur = root.getAttribute("data-theme") || "parchment";
+      root.setAttribute("data-theme", THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length]);
+    }
+
+    function adjustFont(d) {
+      fontSize = Math.max(13, Math.min(22, fontSize + d));
+      document.documentElement.style.setProperty("--font-size", fontSize + "px");
+    }
+
+    function runSearch(q) {
+      const term = q.trim().toLowerCase();
+      let first = null;
+      const lang = document.documentElement.getAttribute("data-lang");
+      const scope = lang === "en" ? "#enPanel" : lang === "side" ? "#storyView" : "#koPanel";
+      document.querySelectorAll("#mainContent .search-hit").forEach(el => el.classList.remove("search-hit"));
+      if (!term) return;
+      document.querySelectorAll(`${scope} p, ${scope} h1, ${scope} h2, ${scope} h3, ${scope} h4, ${scope} li, ${scope} td`).forEach(el => {
+        if (el.textContent.toLowerCase().includes(term)) {
+          el.classList.add("search-hit");
+          if (!first) first = el;
+        }
+      });
+      if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  </script>
+</body>
+</html>
