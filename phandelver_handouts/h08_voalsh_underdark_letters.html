@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[7장] 보알쉬의 언더다크 서신 초안</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 35%, #1d1426 0%, #0d0812 75%, #050308 100%);
+      min-height: 100vh; display: flex; justify-content: center; align-items: center;
+      padding: 40px 16px; font-family: 'Gowun Batang', Georgia, serif;
+    }
+    .scroll {
+      position: relative; width: 100%; max-width: 610px;
+      background: radial-gradient(ellipse at 50% 45%, #e4d8e8 0%, #c4b2cc 100%);
+      border: 2px solid #5e3b73; padding: 44px 42px; color: #1f1326;
+      box-shadow: 0 24px 58px rgba(0,0,0,0.85), inset 0 0 60px rgba(72,32,96,0.28);
+      overflow: hidden;
+    }
+    .grain { position: absolute; inset: 0; opacity: 0.06; pointer-events: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+    .inner { position: relative; z-index: 2; }
+    .lang-tag { font-size: 12px; letter-spacing: 2px; color: #6b21a8; font-weight: 700; margin-bottom: 10px; }
+    h1 { font-size: 21px; color: #3b0764; border-bottom: 1.5px solid #7e22ce; padding-bottom: 10px; margin-bottom: 18px; }
+    p { font-size: 15.5px; line-height: 1.88; margin-bottom: 14px; }
+    .sign { text-align: right; font-weight: 700; color: #4c1d95; margin-top: 22px; }
+    .meta { margin-top: 20px; padding-top: 10px; border-top: 1px dashed #7e22ce; font-size: 12.5px; color: #581c87; }
+  </style>
+</head>
+<body>
+  <article class="scroll">
+    <div class="grain"></div>
+    <div class="inner">
+      <div class="lang-tag">WRITTEN IN UNDERCOMMON · ILLITHINOCH (X8)</div>
+      <h1>언더다크 각 세력 지도자들에게 보내는 외교 서신</h1>
+      <p>친애하는 드로우 여족장님, 듀에르가 군주, 그리고 쿠오토아 사제단께.</p>
+      <p>오랜 이웃으로서 따뜻한 인사를 전하노라. 이제 곧 지상과 지하의 경계가 허물어지고, <strong>태동하는 일리시드 제국</strong>의 위대한 시대가 열릴 것이다. 그대들처럼 미천하고 단명하는 종족이 이 거대한 흐름에 홀로 맞선다는 것은 참으로 애처로운 일이지.</p>
+      <p>우리의 <em>진심 어린 우정</em>을 받아들이고 싶다면, 매달 충분한 공물과 신선한 포로들을 일리시노크의 성문 앞으로 바치도록 하라. 현명한 선택을 기대하겠노라—물론 그대들의 작은 뇌로도 그 정도는 이해할 수 있겠지.</p>
+      <div class="sign">— 위대한 외교관, 보알쉬 (Voalsh)</div>
+      <div class="meta">※ 일리시노크 X8 방 책상 위에서 발견된 반쯤 쓰인 서신들 (호박 잉크병 280 gp와 함께 놓여 있음)</div>
+    </div>
+  </article>
+</body>
+</html>

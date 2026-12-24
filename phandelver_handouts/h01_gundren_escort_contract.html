@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[1장] 군드렌 록시커의 호위 의뢰서</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 30%, #2a221a 0%, #14110e 75%, #0a0806 100%);
+      min-height: 100vh; display: flex; justify-content: center; align-items: center;
+      padding: 40px 16px; font-family: 'Gowun Batang', Georgia, serif; color: #2b2116;
+    }
+    .parchment {
+      position: relative; width: 100%; max-width: 640px;
+      background: radial-gradient(ellipse at 50% 40%, #f8f0dc 0%, #e6d5b2 100%);
+      border: 2px solid #9e7f52; border-radius: 4px; padding: 48px 46px;
+      box-shadow: 0 24px 56px rgba(0,0,0,0.78), inset 0 0 65px rgba(120,84,40,0.28);
+      overflow: hidden;
+    }
+    .grain { position: absolute; inset: 0; opacity: 0.06; pointer-events: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+    .inner { position: relative; z-index: 2; border: 1px double #9e7f52; padding: 28px 30px; }
+    .badge { text-align: center; font-size: 12px; letter-spacing: 3px; color: #7a582e; text-transform: uppercase; margin-bottom: 6px; }
+    h1 { text-align: center; font-size: 26px; color: #4a2c11; border-bottom: 2px solid #8a6436; padding-bottom: 12px; margin-bottom: 22px; }
+    p { font-size: 16px; line-height: 1.85; margin-bottom: 14px; }
+    .cargo-box {
+      background: rgba(138,100,54,0.09); border: 1px dashed #8a6436; border-radius: 4px;
+      padding: 14px 18px; margin: 18px 0; font-size: 15px; line-height: 1.75;
+    }
+    .cargo-box strong { color: #5c3310; }
+    .footer {
+      display: flex; justify-content: space-between; align-items: flex-end; margin-top: 28px; padding-top: 16px;
+      border-top: 1px solid rgba(138,100,54,0.45);
+    }
+    .sig { font-family: 'Nanum Pen Script', cursive; font-size: 32px; color: #2b1a0c; line-height: 1.1; }
+    .sig small { display: block; font-family: 'Gowun Batang', serif; font-size: 12px; color: #6b5030; }
+    .seal {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #c88d3a, #7d4e15 72%, #4a2c08);
+      border: 2px solid #e6b86a; color: #f9e6be; display: flex; align-items: center; justify-content: center;
+      text-align: center; font-size: 11px; font-weight: 700; line-height: 1.25;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4); transform: rotate(-10deg);
+    }
+  </style>
+</head>
+<body>
+  <article class="parchment">
+    <div class="grain"></div>
+    <div class="inner">
+      <div class="badge">Neverwinter — Phandalin Transport Contract</div>
+      <h1>수레 호위 및 물자 운송 의뢰서</h1>
+      <p>본 계약은 네버윈터(Neverwinter)에서 출발하여 하이 로드(High Road)와 트라이보어 가도(Triboar Trail)를 거쳐 개척 마을 <strong>판달린(Phandalin)</strong>까지 채광 보급품을 안전하게 운송하는 용병 계약을 증명한다.</p>
+      <div class="cargo-box">
+        <strong>• 인도처:</strong> 판달린 마을, 바르텐의 식료품점(Barthen's Provisions)<br>
+        <strong>• 화물 내역:</strong> 곡괭이·삽 12자루, 램프 기름·밧줄·식량 상자 일체 (소 두 마리가 끄는 수레 1대)<br>
+        <strong>• 보수:</strong> 안전한 인도 완료 시, 호위대원 <strong>1인당 금화 10 gp</strong> 지급 (엘미나 바르텐 대리 지급)
+      </div>
+      <p>나 군드렌은 형제들과 함께 발견한 <em>"대단한 무언가"</em>의 사전 준비를 위해 호위 기사 <strong>실다르 홀윈터</strong>와 먼저 말을 타고 판달린으로 출발하네. 며칠 뒤 마을에서 반갑게 다시 보세나! 길목에 고블린 놈들이 설치니 눈을 크게 뜨고 가도록.</p>
+      <div class="footer">
+        <div class="sig">Gundren Rockseeker<small>의뢰인 · 군드렌 록시커 (록시커 형제단)</small></div>
+        <div class="seal">ROCK<br>SEEKER<br>⛏️</div>
+      </div>
+    </div>
+  </article>
+</body>
+</html>

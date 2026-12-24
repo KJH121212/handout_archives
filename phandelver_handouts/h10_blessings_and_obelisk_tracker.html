@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[6~8장] 특수 축복 & 오벨리스크 파편 추적 카드</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 30%, #1d1b28 0%, #0f0e16 75%, #07060b 100%);
+      min-height: 100vh; display: flex; justify-content: center; align-items: center;
+      padding: 36px 16px; font-family: 'Gowun Batang', Georgia, serif; color: #f3ece0;
+    }
+    .card {
+      width: 100%; max-width: 720px;
+      background: #181622; border: 2px solid #c9973e; border-radius: 12px; padding: 34px 36px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.8);
+    }
+    h1 { text-align: center; font-size: 22px; color: #f4d28b; margin-bottom: 6px; }
+    .sub { text-align: center; font-size: 13px; color: #a79ec0; margin-bottom: 24px; }
+    .blessing {
+      background: rgba(201,151,62,0.09); border: 1px solid rgba(201,151,62,0.45);
+      border-left: 4px solid #c9973e; border-radius: 8px; padding: 16px 18px; margin-bottom: 16px;
+    }
+    .blessing.purple {
+      background: rgba(168,85,247,0.1); border-color: rgba(168,85,247,0.45); border-left-color: #a855f7;
+    }
+    .blessing h2 { font-size: 17px; color: #f6d99c; margin-bottom: 6px; }
+    .blessing.purple h2 { color: #d8b4fe; }
+    .blessing p { font-size: 14.8px; line-height: 1.75; color: #e7e1d6; }
+    .tracker {
+      margin-top: 22px; padding-top: 18px; border-top: 1px dashed rgba(201,151,62,0.4);
+    }
+    .tracker h3 { font-size: 16px; color: #f4d28b; margin-bottom: 12px; }
+    .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    label.chk {
+      display: flex; align-items: center; gap: 8px; padding: 9px 12px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 7px; font-size: 14px; cursor: pointer;
+    }
+    label.chk input { accent-color: #c9973e; width: 16px; height: 16px; }
+  </style>
+</head>
+<body>
+  <article class="card">
+    <h1>✨ 플레이어 참고 카드: 초자연적 축복 &amp; 오벨리스크 추적</h1>
+    <div class="sub">후반부(6~8장) 및 최종 결전용 플레이어 핸드아웃</div>
+
+    <section class="blessing">
+      <h2>⛏️ 두마토인의 축복 (Blessing of Dumathoin · 6장)</h2>
+      <p>비밀의 수호자 두마토인이 부여한 은총입니다. 모험 도중 얻은 이 축복의 효과를 최종전(일리시노크 · 끝없는 공허)에서 잊지 말고 활용하세요! (세부 수치는 획득 시 GM 안내에 따릅니다.)</p>
+    </section>
+
+    <section class="blessing purple">
+      <h2>🧠 자기중심적 정신의 축복 (Blessing of the Solipsistic Mind · 8장)</h2>
+      <p>소금물 미궁을 돌파하며 얻는 정신적 방호의 축복입니다. 일바쉬의 굴절과 감염된 장로 두뇌의 정신 공격에 맞서는 결정적인 방패가 됩니다.</p>
+    </section>
+
+    <section class="tracker">
+      <h3>🗿 네더릴 오벨리스크 파편 회수 체크리스트 (총 7개)</h3>
+      <div class="check-grid">
+        <label class="chk"><input type="checkbox" checked> 판달린 파편 #1 (회수됨)</label>
+        <label class="chk"><input type="checkbox" checked> 판달린 파편 #2 (회수됨)</label>
+        <label class="chk"><input type="checkbox" checked> 판달린 파편 #3 (회수됨)</label>
+        <label class="chk"><input type="checkbox" checked> 판달린 파편 #4 (회수됨)</label>
+        <label class="chk"><input type="checkbox"> 6장: 탈훈데레스 파편</label>
+        <label class="chk"><input type="checkbox"> 6장: 탈훈드의 지하 묘지 파편</label>
+        <label class="chk"><input type="checkbox"> 6장: 교수대 교차로 파편</label>
+      </div>
+    </section>
+  </article>
+</body>
+</html>

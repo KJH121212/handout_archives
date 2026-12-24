@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[3장] 군드렌의 파도 메아리 동굴 지도</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 35%, #231e18 0%, #120f0c 75%, #080705 100%);
+      min-height: 100vh; display: flex; justify-content: center; align-items: center;
+      padding: 36px 16px; font-family: 'Gowun Batang', Georgia, serif;
+    }
+    .map-sheet {
+      position: relative; width: 100%; max-width: 720px;
+      background: radial-gradient(ellipse at 50% 45%, #f4e6c4 0%, #d4ba87 100%);
+      border: 2px solid #7d5f37; padding: 36px 38px;
+      box-shadow: 0 26px 60px rgba(0,0,0,0.82), inset 0 0 80px rgba(100,68,28,0.38);
+      color: #2c1e10; overflow: hidden;
+    }
+    .grain { position: absolute; inset: 0; opacity: 0.07; pointer-events: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+    .inner { position: relative; z-index: 2; }
+    h1 { text-align: center; font-size: 23px; color: #47280d; letter-spacing: 1px; margin-bottom: 6px; }
+    .sub { text-align: center; font-size: 13px; color: #6e4e2a; margin-bottom: 18px; }
+    .svg-frame {
+      background: rgba(110,75,32,0.08); border: 1.5px solid #8c6a3e; border-radius: 4px;
+      padding: 12px; margin-bottom: 18px;
+    }
+    .notes {
+      font-family: 'Nanum Pen Script', cursive; font-size: 24px; line-height: 1.55;
+      color: #361d0e; border-top: 1px dashed #8c6a3e; padding-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <article class="map-sheet">
+    <div class="grain"></div>
+    <div class="inner">
+      <h1>⛰️ 소드 산맥 비밀 광산 경로도 (파도 메아리 동굴)</h1>
+      <div class="sub">판델버 협약 (Phandelver's Pact) 고대 드워프 양피지 사본 · 군드렌 록시커 주석</div>
+      <div class="svg-frame">
+        <svg viewBox="0 0 640 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Compass -->
+          <g transform="translate(585,48)" stroke="#5c3d1e" stroke-width="1.5" fill="none">
+            <circle cx="0" cy="0" r="22" stroke-dasharray="3 2"/>
+            <path d="M0 -26 L5 -6 L26 0 L5 6 L0 26 L-5 6 L-26 0 L-5 -6 Z" fill="rgba(120,75,30,0.2)"/>
+            <text x="-5" y="-30" fill="#4a2a0d" font-size="12" font-family="serif" font-weight="bold">N</text>
+          </g>
+          <!-- Sword Mountains -->
+          <g fill="rgba(120,85,45,0.22)" stroke="#6b4b28" stroke-width="1.8">
+            <path d="M220 260 L290 135 L360 260 Z"/>
+            <path d="M310 260 L405 95 L495 260 Z"/>
+            <path d="M430 260 L515 140 L600 260 Z"/>
+          </g>
+          <!-- Trail from Phandalin -->
+          <circle cx="95" cy="195" r="9" fill="#7a3214"/>
+          <text x="58" y="224" fill="#3a1e0a" font-size="14" font-family="serif" font-weight="bold">판달린 (Phandalin)</text>
+          <path d="M104 192 Q195 160 265 185 T420 148 T482 118" fill="none" stroke="#8a2315" stroke-width="3" stroke-dasharray="8 6"/>
+          <!-- Wave Echo Cave X -->
+          <g transform="translate(486,112)" stroke="#8a1414" stroke-width="4" stroke-linecap="round">
+            <line x1="-11" y1="-11" x2="11" y2="11"/>
+            <line x1="11" y1="-11" x2="-11" y2="11"/>
+          </g>
+          <text x="415" y="88" fill="#7d1212" font-size="15" font-family="serif" font-weight="bold">파도 메아리 동굴 (동쪽 15마일)</text>
+          <text x="230" y="280" fill="#5e4122" font-size="13" font-family="serif" font-style="italic">소드 산맥 깊은 협곡 (Sword Mountains)</text>
+        </svg>
+      </div>
+      <div class="notes">
+        "판달린에서 동쪽으로 약 15마일, 소드 산맥의 깊은 협곡 끝자락에 숨겨진 입구가 있다.<br>
+        동굴 깊숙한 곳에는 고대 마법 아이템을 벼려내던 <strong>주문의 대장간(Forge of Spells)</strong>이 잠들어 있네!<br>
+        — 군드렌, 타르덴, 눈드로 록시커 형제단 (절대 타인에게 유출 금지!)"
+      </div>
+    </div>
+  </article>
+</body>
+</html>

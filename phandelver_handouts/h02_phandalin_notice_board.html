@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[2장] 판달린 마을 게시판 공고문</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #1a140f;
+      background-image: repeating-linear-gradient(90deg, rgba(60,38,20,0.35) 0 42px, rgba(42,26,14,0.45) 42px 84px);
+      min-height: 100vh; padding: 38px 20px; font-family: 'Gowun Batang', Georgia, serif; color: #241b12;
+    }
+    .board-title {
+      text-align: center; color: #e8d3ad; font-size: 24px; letter-spacing: 2px;
+      margin-bottom: 28px; text-shadow: 0 3px 10px rgba(0,0,0,0.8);
+    }
+    .grid {
+      max-width: 1020px; margin: 0 auto; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px; align-items: start;
+    }
+    .notice {
+      position: relative; background: radial-gradient(ellipse at 50% 35%, #f7eed8 0%, #e2d0ab 100%);
+      border: 1px solid #a6885c; padding: 28px 24px 24px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.65), inset 0 0 40px rgba(110,78,36,0.22);
+    }
+    .notice:nth-child(1) { transform: rotate(-1.2deg); }
+    .notice:nth-child(2) { transform: rotate(1.1deg); }
+    .notice:nth-child(3) { transform: rotate(-0.6deg); }
+    .nail {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      width: 14px; height: 14px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #777, #222);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px;
+      padding: 2px 8px; border-radius: 3px; background: #7a1c1c; color: #fdf5e6; margin-bottom: 10px;
+    }
+    .tag.gold { background: #8a5c14; }
+    .tag.dark { background: #2c3539; }
+    h2 { font-size: 20px; color: #3d1f0d; border-bottom: 1.5px solid #8a6436; padding-bottom: 8px; margin-bottom: 12px; }
+    p { font-size: 14.5px; line-height: 1.78; margin-bottom: 10px; }
+    .reward {
+      margin-top: 12px; padding: 8px 12px; background: rgba(122,28,28,0.09);
+      border-left: 3px solid #7a1c1c; font-weight: 700; font-size: 14px; color: #5e1313;
+    }
+    .sign { text-align: right; font-size: 13px; color: #5c4529; margin-top: 12px; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="board-title">🪵 판달린 마을 관리인 회관 · 공식 게시판 🪵</div>
+  <div class="grid">
+    <article class="notice">
+      <div class="nail"></div>
+      <span class="tag">긴급 토벌 공고</span>
+      <h2>와이번 바위산 약탈자 토벌</h2>
+      <p>최근 트라이보어 가도 동쪽, <strong>와이번 바위산(Wyvern Tor)</strong> 인근에서 여러 상단이 괴한들의 습격을 받았다.</p>
+      <p>목격자 증언에 따르면 약탈자 무리에는 오거와 버그베어, 그리고 <em>기이한 행동을 보이는 고블린</em>까지 섞여 있다고 한다. 가도의 안전을 되찾을 용기 있는 모험가들을 급히 구한다.</p>
+      <div class="reward">💰 현상금: 금화 100 gp (증거 지참 시 회관 지급)</div>
+      <div class="sign">— 판달린 마을 관리인, 하빈 웨스터</div>
+    </article>
+
+    <article class="notice">
+      <div class="nail"></div>
+      <span class="tag gold">분실 화물 수배</span>
+      <h2>라이온쉴드 코스터 도난 물자</h2>
+      <p>우리 상회의 보급 마차가 판달린으로 오던 길에 고블린 무리에게 습격당해 화물이 통째로 사라졌다.</p>
+      <p><strong>푸른 사자 문장</strong>이 찍힌 나무 상자들을 되찾아 오는 자에게는 후한 사례를 약속하겠다. 단, 물건을 훔쳐 팔려는 수작은 용납하지 않겠다.</p>
+      <div class="reward">💰 사례금: 금화 50 gp (화물 무사 반환 시)</div>
+      <div class="sign">— 라이온쉴드 코스터, 리네네 그레이윈드</div>
+    </article>
+
+    <article class="notice">
+      <div class="nail"></div>
+      <span class="tag dark">비공개 의뢰</span>
+      <h2>붉은 망토 무법자 정리 건</h2>
+      <p>마을을 좀먹는 <strong>레드브랜드(Redbrands)</strong> 건달들 때문에 광부들과 상인들의 원성이 하늘을 찌르고 있다.</p>
+      <p>그들의 두목인 <em>"유리지팡이(Glasstaff)"</em>를 제거하고, 그의 은신처에서 발견되는 모든 서신과 문서를 내게 가져올 능력 있는 자들을 찾는다. 자세한 조건은 직접 만나 이야기하지.</p>
+      <div class="reward">💰 착수·성공 보수: 금화 100 gp + 추가 대우</div>
+      <div class="sign">— 판달린 광부 교환소, 할리아 손턴</div>
+    </article>
+  </div>
+</body>
+</html>

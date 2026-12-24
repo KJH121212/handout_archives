@@ -1306,6 +1306,94 @@
       font-family: "Noto Serif KR", "Batang", Georgia, serif;
     }
 
+  
+    /* === Nested Location Subgroups in TOC === */
+    .toc-subgroup {
+      margin: 2px 0;
+    }
+
+    .toc-subgroup-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+      transition: background 0.12s;
+    }
+
+    .toc-subgroup-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .toc-subgroup-summary:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .toc-sub-chevron {
+      display: inline-block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      transition: transform 0.15s ease;
+      width: 11px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .toc-subgroup[open] > .toc-subgroup-summary .toc-sub-chevron {
+      transform: rotate(90deg);
+      color: var(--accent);
+    }
+
+    .toc-sub-link {
+      color: inherit;
+      text-decoration: none;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toc-sub-link:hover {
+      text-decoration: underline;
+    }
+
+    .toc-sub-count {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .toc-room-list {
+      padding: 2px 0 4px 12px;
+      margin-left: 10px;
+      border-left: 1px dashed var(--border);
+    }
+
+    .toc-item.toc-room {
+      padding: 3px 7px;
+      font-size: 0.77rem;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.35;
+      margin-bottom: 1px;
+    }
+
+    .toc-item.toc-room:hover {
+      color: var(--accent);
+    }
+
   </style>
 </head>
 
@@ -1364,7 +1452,23 @@
     <div class="toc-sublist">
       <a class="toc-item toc-sub" href="#sec-33">이 챕터 진행하기</a>
       <a class="toc-item toc-sub" href="#sec-35">판달린으로 가는 길</a>
-      <a class="toc-item toc-sub" href="#sec-43">크래그모 은신처 (Cragmaw Hideout)</a>
+            <details class="toc-subgroup" open>
+        <summary class="toc-subgroup-summary">
+          <span class="toc-sub-chevron">▸</span>
+          <a class="toc-sub-link" href="#sec-43" onclick="event.stopPropagation()">크래그모 은신처 (Cragmaw Hideout)</a>
+          <span class="toc-sub-count">8</span>
+        </summary>
+        <div class="toc-room-list">
+          <a class="toc-item toc-room" href="#sec-52">H1: 동굴 입구</a>
+          <a class="toc-item toc-room" href="#sec-53">H2: 고블린 경비 초소</a>
+          <a class="toc-item toc-room" href="#sec-54">H3: 개집</a>
+          <a class="toc-item toc-room" href="#sec-55">H4: 가파른 통로</a>
+          <a class="toc-item toc-room" href="#sec-56">H5: 횡단보도</a>
+          <a class="toc-item toc-room" href="#sec-57">H6: 고블린 굴</a>
+          <a class="toc-item toc-room" href="#sec-58">H7: 쌍둥이 웅덩이 동굴</a>
+          <a class="toc-item toc-room" href="#sec-59">H8: 클라르그(Klarg)의 동굴</a>
+        </div>
+      </details>
     </div>
   </details>
   <details class="toc-group">
@@ -1376,9 +1480,47 @@
       <a class="toc-item toc-sub" href="#sec-62">이 챕터 진행하기</a>
       <a class="toc-item toc-sub" href="#sec-64">판달린에 오신 것을 환영합니다</a>
       <a class="toc-item toc-sub" href="#sec-65">판달린에서의 조우들</a>
-      <a class="toc-item toc-sub" href="#sec-71">마을 설명</a>
+            <details class="toc-subgroup">
+        <summary class="toc-subgroup-summary">
+          <span class="toc-sub-chevron">▸</span>
+          <a class="toc-sub-link" href="#sec-71" onclick="event.stopPropagation()">마을 설명</a>
+          <span class="toc-sub-count">10</span>
+        </summary>
+        <div class="toc-room-list">
+          <a class="toc-item toc-room" href="#sec-72">스톤힐 여관(Stonehill Inn)</a>
+          <a class="toc-item toc-room" href="#sec-74">바르텐의 식료품점(Barthen&#x27;s Provisions)</a>
+          <a class="toc-item toc-room" href="#sec-77">에더마스 과수원</a>
+          <a class="toc-item toc-room" href="#sec-80">라이온쉴드 코스터</a>
+          <a class="toc-item toc-room" href="#sec-82">판달린 광부들의 교환소</a>
+          <a class="toc-item toc-room" href="#sec-84">알더리프 농장</a>
+          <a class="toc-item toc-room" href="#sec-87">행운의 신전</a>
+          <a class="toc-item toc-room" href="#sec-89">잠자는 거인</a>
+          <a class="toc-item toc-room" href="#sec-90">마을 관리인 회관</a>
+          <a class="toc-item toc-room" href="#sec-94">트레센다르 저택(Tresendar Manor)</a>
+        </div>
+      </details>
       <a class="toc-item toc-sub" href="#sec-95">레드브랜드 건달들</a>
-      <a class="toc-item toc-sub" href="#sec-97">레드브랜드의 은신처</a>
+            <details class="toc-subgroup">
+        <summary class="toc-subgroup-summary">
+          <span class="toc-sub-chevron">▸</span>
+          <a class="toc-sub-link" href="#sec-97" onclick="event.stopPropagation()">레드브랜드의 은신처</a>
+          <span class="toc-sub-count">12</span>
+        </summary>
+        <div class="toc-room-list">
+          <a class="toc-item toc-room" href="#sec-105">R1: 지하실</a>
+          <a class="toc-item toc-room" href="#sec-106">R2: 막사</a>
+          <a class="toc-item toc-room" href="#sec-107">R3: 함정 복도</a>
+          <a class="toc-item toc-room" href="#sec-108">R4: 트레센다르 지하 납골당(Tresendar Crypts)</a>
+          <a class="toc-item toc-room" href="#sec-109">R5: 감금실</a>
+          <a class="toc-item toc-room" href="#sec-110">R6: 무기고</a>
+          <a class="toc-item toc-room" href="#sec-111">R7: 창고 및 작업 공간</a>
+          <a class="toc-item toc-room" href="#sec-112">R8: 균열 동굴(Crevasse Cave)</a>
+          <a class="toc-item toc-room" href="#sec-113">R9: 경비 막사</a>
+          <a class="toc-item toc-room" href="#sec-114">R10: 공용실</a>
+          <a class="toc-item toc-room" href="#sec-115">R11: 마법사의 작업실</a>
+          <a class="toc-item toc-room" href="#sec-116">R12: 유리지팡이(Glasstaff)의 방</a>
+        </div>
+      </details>
       <a class="toc-item toc-sub" href="#sec-117">다음은 무엇인가요?</a>
     </div>
   </details>
@@ -1392,9 +1534,52 @@
       <a class="toc-item toc-sub" href="#sec-120">이 챕터 진행하기</a>
       <a class="toc-item toc-sub" href="#sec-129">코니베리와 아가타의 은신처</a>
       <a class="toc-item toc-sub" href="#sec-132">오래된 올빼미 우물</a>
-      <a class="toc-item toc-sub" href="#sec-135">선더트리의 폐허</a>
+            <details class="toc-subgroup">
+        <summary class="toc-subgroup-summary">
+          <span class="toc-sub-chevron">▸</span>
+          <a class="toc-sub-link" href="#sec-135" onclick="event.stopPropagation()">선더트리의 폐허</a>
+          <span class="toc-sub-count">13</span>
+        </summary>
+        <div class="toc-room-list">
+          <a class="toc-item toc-room" href="#sec-140">U1: 서쪽 가장자리 오두막</a>
+          <a class="toc-item toc-room" href="#sec-141">U2: 황폐해진 오두막</a>
+          <a class="toc-item toc-room" href="#sec-142">U3: 갈색 말 (The Brown Horse)</a>
+          <a class="toc-item toc-room" href="#sec-143">U4: 드루이드의 감시 초소</a>
+          <a class="toc-item toc-room" href="#sec-144">U5: 황폐해진 농가</a>
+          <a class="toc-item toc-room" href="#sec-145">U6: 폐허가 된 상점</a>
+          <a class="toc-item toc-room" href="#sec-146">U7: 옛 탑(Old Tower)</a>
+          <a class="toc-item toc-room" href="#sec-147">U8: 옛 대장간</a>
+          <a class="toc-item toc-room" href="#sec-148">U9: 약초상 가게</a>
+          <a class="toc-item toc-room" href="#sec-149">U10: 마을 광장</a>
+          <a class="toc-item toc-room" href="#sec-150">U11: 옛 보초소</a>
+          <a class="toc-item toc-room" href="#sec-151">U12: 직조공의 오두막</a>
+          <a class="toc-item toc-room" href="#sec-152">U13: 용의 컬트주의 오두막</a>
+        </div>
+      </details>
       <a class="toc-item toc-sub" href="#sec-153">와이번 바위산</a>
-      <a class="toc-item toc-sub" href="#sec-156">크래그모 성 (Cragmaw Castle)</a>
+            <details class="toc-subgroup">
+        <summary class="toc-subgroup-summary">
+          <span class="toc-sub-chevron">▸</span>
+          <a class="toc-sub-link" href="#sec-156" onclick="event.stopPropagation()">크래그모 성 (Cragmaw Castle)</a>
+          <span class="toc-sub-count">14</span>
+        </summary>
+        <div class="toc-room-list">
+          <a class="toc-item toc-room" href="#sec-164">C1: 성 입구</a>
+          <a class="toc-item toc-room" href="#sec-165">C2: 함정의 홀</a>
+          <a class="toc-item toc-room" href="#sec-166">C3: 궁수 초소</a>
+          <a class="toc-item toc-room" href="#sec-167">C4: 폐허가 된 구역</a>
+          <a class="toc-item toc-room" href="#sec-168">C5: 창고</a>
+          <a class="toc-item toc-room" href="#sec-169">C6: 홉고블린 숙소</a>
+          <a class="toc-item toc-room" href="#sec-170">C7: 연회장</a>
+          <a class="toc-item toc-room" href="#sec-171">C8: 어두운 홀 (Dark Hall)</a>
+          <a class="toc-item toc-room" href="#sec-172">C9: 고블린 신전</a>
+          <a class="toc-item toc-room" href="#sec-173">C10: 후문(Postern Gate)</a>
+          <a class="toc-item toc-room" href="#sec-174">C11: 폐허가 된 탑</a>
+          <a class="toc-item toc-room" href="#sec-175">C12: 경비병 막사</a>
+          <a class="toc-item toc-room" href="#sec-176">C13: 유령의 탑</a>
+          <a class="toc-item toc-room" href="#sec-177">C14: 왕의 거처</a>
+        </div>
+      </details>
       <a class="toc-item toc-sub" href="#sec-178">다음은 무엇인가요?</a>
     </div>
   </details>
@@ -1405,7 +1590,35 @@
     </summary>
     <div class="toc-sublist">
       <a class="toc-item toc-sub" href="#sec-180">이 장 진행하기</a>
-      <a class="toc-item toc-sub" href="#sec-182">파도 메아리 동굴 (Wave Echo Cave)</a>
+            <details class="toc-subgroup">
+        <summary class="toc-subgroup-summary">
+          <span class="toc-sub-chevron">▸</span>
+          <a class="toc-sub-link" href="#sec-182" onclick="event.stopPropagation()">파도 메아리 동굴 (Wave Echo Cave)</a>
+          <span class="toc-sub-count">20</span>
+        </summary>
+        <div class="toc-room-list">
+          <a class="toc-item toc-room" href="#sec-193">W1: 동굴 입구</a>
+          <a class="toc-item toc-room" href="#sec-194">W2: 광산 터널</a>
+          <a class="toc-item toc-room" href="#sec-195">W3: 옛 입구</a>
+          <a class="toc-item toc-room" href="#sec-196">W4: 옛 경비실</a>
+          <a class="toc-item toc-room" href="#sec-197">W5: 감정사의 사무실</a>
+          <a class="toc-item toc-room" href="#sec-198">W6: 남쪽 구역</a>
+          <a class="toc-item toc-room" href="#sec-199">W7: 폐허가 된 창고</a>
+          <a class="toc-item toc-room" href="#sec-200">W8: 균류 동굴(Fungi Cavern)</a>
+          <a class="toc-item toc-room" href="#sec-201">W9: 대동굴(Great Cavern)</a>
+          <a class="toc-item toc-room" href="#sec-202">W10: 어두운 웅덩이(Dark Pool)</a>
+          <a class="toc-item toc-room" href="#sec-203">W11: 북쪽 구역</a>
+          <a class="toc-item toc-room" href="#sec-204">W12: 용광로 동굴(Smelter Cavern)</a>
+          <a class="toc-item toc-room" href="#sec-205">W13: 별빛 동굴(Starry Cavern)</a>
+          <a class="toc-item toc-room" href="#sec-206">W14: 마법사들의 거처</a>
+          <a class="toc-item toc-room" href="#sec-207">W15: 주문의 대장간(Forge of Spells)</a>
+          <a class="toc-item toc-room" href="#sec-208">W16: 울림 동굴(Booming Cavern)</a>
+          <a class="toc-item toc-room" href="#sec-209">W17: 옛 하천 바닥</a>
+          <a class="toc-item toc-room" href="#sec-210">W18: 붕괴된 동굴</a>
+          <a class="toc-item toc-room" href="#sec-211">W19: 두마토인(Dumathoin)의 사원</a>
+          <a class="toc-item toc-room" href="#sec-212">W20: 사제들의 숙소</a>
+        </div>
+      </details>
       <a class="toc-item toc-sub" href="#sec-213">다음은 무엇인가요?</a>
     </div>
   </details>
@@ -1418,7 +1631,34 @@
       <a class="toc-item toc-sub" href="#sec-215">이 장 진행하기</a>
       <a class="toc-item toc-sub" href="#sec-218">마을 지도자의 곤경</a>
       <a class="toc-item toc-sub" href="#sec-226">도난당한 파편들</a>
-      <a class="toc-item toc-sub" href="#sec-243">조르줄라의 안식처 (Zorzula's Rest)</a>
+            <details class="toc-subgroup">
+        <summary class="toc-subgroup-summary">
+          <span class="toc-sub-chevron">▸</span>
+          <a class="toc-sub-link" href="#sec-243" onclick="event.stopPropagation()">조르줄라의 안식처 (Zorzula's Rest)</a>
+          <span class="toc-sub-count">19</span>
+        </summary>
+        <div class="toc-room-list">
+          <a class="toc-item toc-room" href="#sec-251">Z1: 입구</a>
+          <a class="toc-item toc-room" href="#sec-252">Z2: 현관</a>
+          <a class="toc-item toc-room" href="#sec-253">Z3: 식당</a>
+          <a class="toc-item toc-room" href="#sec-254">Z4: 침상 구역</a>
+          <a class="toc-item toc-room" href="#sec-255">Z5: 변소</a>
+          <a class="toc-item toc-room" href="#sec-256">Z6: 온천</a>
+          <a class="toc-item toc-room" href="#sec-257">Z7: 조망 대장간(Overlook Forge)</a>
+          <a class="toc-item toc-room" href="#sec-258">Z8: 부엌</a>
+          <a class="toc-item toc-room" href="#sec-259">Z9: 식료품 저장실</a>
+          <a class="toc-item toc-room" href="#sec-260">Z10: 대장실</a>
+          <a class="toc-item toc-room" href="#sec-261">Z11: 금고</a>
+          <a class="toc-item toc-room" href="#sec-262">Z12: 광산 터널 입구</a>
+          <a class="toc-item toc-room" href="#sec-263">Z13: 광산 수레 정비실</a>
+          <a class="toc-item toc-room" href="#sec-264">Z14: 수정 동굴</a>
+          <a class="toc-item toc-room" href="#sec-265">Z15: 절벽 채석장</a>
+          <a class="toc-item toc-room" href="#sec-266">Z16: 오물 구덩이</a>
+          <a class="toc-item toc-room" href="#sec-267">Z17: 일센신(Ilsensine)의 신전</a>
+          <a class="toc-item toc-room" href="#sec-268">Z18: 저장고</a>
+          <a class="toc-item toc-room" href="#sec-269">Z19: 성소 교차로</a>
+        </div>
+      </details>
       <a class="toc-item toc-sub" href="#sec-270">인디고 성소 (Indigo Sanctum)</a>
       <a class="toc-item toc-sub" href="#sec-275">다음 단계는 무엇인가요?</a>
     </div>
@@ -1432,10 +1672,98 @@
       <a class="toc-item toc-sub" href="#sec-277">사악한 진실</a>
       <a class="toc-item toc-sub" href="#sec-284">이 챕터 진행하기</a>
       <a class="toc-item toc-sub" href="#sec-286">판달린으로의 귀환</a>
-      <a class="toc-item toc-sub" href="#sec-291">탈훈데레스 (Talhundereth)</a>
+            <details class="toc-subgroup">
+        <summary class="toc-subgroup-summary">
+          <span class="toc-sub-chevron">▸</span>
+          <a class="toc-sub-link" href="#sec-291" onclick="event.stopPropagation()">탈훈데레스 (Talhundereth)</a>
+          <span class="toc-sub-count">21</span>
+        </summary>
+        <div class="toc-room-list">
+          <a class="toc-item toc-room" href="#sec-299">T1: 사원 입구</a>
+          <a class="toc-item toc-room" href="#sec-300">T2: 깊어지는 홀</a>
+          <a class="toc-item toc-room" href="#sec-301">T3: 작은 예배당</a>
+          <a class="toc-item toc-room" href="#sec-302">T4: 사제 숙소</a>
+          <a class="toc-item toc-room" href="#sec-303">T5: 대련장</a>
+          <a class="toc-item toc-room" href="#sec-304">T6: 훈련 교관의 숙소</a>
+          <a class="toc-item toc-room" href="#sec-305">T7: 무기고</a>
+          <a class="toc-item toc-room" href="#sec-306">T8: 금고</a>
+          <a class="toc-item toc-room" href="#sec-307">T9: 거주실</a>
+          <a class="toc-item toc-room" href="#sec-308">T10: 개인실</a>
+          <a class="toc-item toc-room" href="#sec-309">T11: 공용실(Common Room)</a>
+          <a class="toc-item toc-room" href="#sec-310">T12: 주방</a>
+          <a class="toc-item toc-room" href="#sec-311">T13: 식료품 저장실</a>
+          <a class="toc-item toc-room" href="#sec-312">T14: 독서실</a>
+          <a class="toc-item toc-room" href="#sec-313">T15: 사서의 방</a>
+          <a class="toc-item toc-room" href="#sec-314">T16: 도서관</a>
+          <a class="toc-item toc-room" href="#sec-315">T17: 훼손된 조각상</a>
+          <a class="toc-item toc-room" href="#sec-316">T18: 정화실</a>
+          <a class="toc-item toc-room" href="#sec-317">T19: 행렬 홀(Procession Hall)</a>
+          <a class="toc-item toc-room" href="#sec-318">T20: 지하 묘지 입구</a>
+          <a class="toc-item toc-room" href="#sec-319">T21: 예배당</a>
+        </div>
+      </details>
       <a class="toc-item toc-sub" href="#sec-320">탈훈드의 지하 묘지</a>
-      <a class="toc-item toc-sub" href="#sec-330">두마토인의 축복</a>
-      <a class="toc-item toc-sub" href="#sec-351">교수대 교차로 (Gibbet Crossing)</a>
+            <details class="toc-subgroup">
+        <summary class="toc-subgroup-summary">
+          <span class="toc-sub-chevron">▸</span>
+          <a class="toc-sub-link" href="#sec-330" onclick="event.stopPropagation()">두마토인의 축복</a>
+          <span class="toc-sub-count">18</span>
+        </summary>
+        <div class="toc-room-list">
+          <a class="toc-item toc-room" href="#sec-332">P1: 아래층 착륙장</a>
+          <a class="toc-item toc-room" href="#sec-333">P2: 유령의 홀</a>
+          <a class="toc-item toc-room" href="#sec-334">P3: 시신 준비실</a>
+          <a class="toc-item toc-room" href="#sec-335">P4: 숨겨진 성소 접근실</a>
+          <a class="toc-item toc-room" href="#sec-336">P5: 물이 고인 방</a>
+          <a class="toc-item toc-room" href="#sec-337">P6: 존경받는 접근로</a>
+          <a class="toc-item toc-room" href="#sec-338">P7: 유물 보관소(Reliquary)</a>
+          <a class="toc-item toc-room" href="#sec-339">P8: 존경받는 죽은 자들</a>
+          <a class="toc-item toc-room" href="#sec-340">P9: 역사가의 무덤</a>
+          <a class="toc-item toc-room" href="#sec-341">P10: 창건자의 무덤</a>
+          <a class="toc-item toc-room" href="#sec-342">P11: 용감한 접근</a>
+          <a class="toc-item toc-room" href="#sec-344">P12: 용감한 죽음들</a>
+          <a class="toc-item toc-room" href="#sec-345">P13: 장군의 무덤</a>
+          <a class="toc-item toc-room" href="#sec-346">P14: 회전하는 성소(Rotating Sanctum)</a>
+          <a class="toc-item toc-room" href="#sec-347">P15: 축복받은 죽음</a>
+          <a class="toc-item toc-room" href="#sec-348">P16: 유령이 출몰하는 홀</a>
+          <a class="toc-item toc-room" href="#sec-349">P17: 건축가의 무덤</a>
+          <a class="toc-item toc-room" href="#sec-350">P18: 오벨리스크 방(Obelisk Chamber)</a>
+        </div>
+      </details>
+            <details class="toc-subgroup">
+        <summary class="toc-subgroup-summary">
+          <span class="toc-sub-chevron">▸</span>
+          <a class="toc-sub-link" href="#sec-351" onclick="event.stopPropagation()">교수대 교차로 (Gibbet Crossing)</a>
+          <span class="toc-sub-count">25</span>
+        </summary>
+        <div class="toc-room-list">
+          <a class="toc-item toc-room" href="#sec-357">G1: 지상 입구</a>
+          <a class="toc-item toc-room" href="#sec-358">G2: 창고</a>
+          <a class="toc-item toc-room" href="#sec-359">G3: 우리쇠 감옥 제작소</a>
+          <a class="toc-item toc-room" href="#sec-360">G4: 생활 공간</a>
+          <a class="toc-item toc-room" href="#sec-361">G5: 쇼룸</a>
+          <a class="toc-item toc-room" href="#sec-362">G6: 감옥</a>
+          <a class="toc-item toc-room" href="#sec-363">G7: 침수 통로로 향하는 계단</a>
+          <a class="toc-item toc-room" href="#sec-364">G8: 교차로</a>
+          <a class="toc-item toc-room" href="#sec-365">G9: 고갈된 광산</a>
+          <a class="toc-item toc-room" href="#sec-366">G10: 붕괴된 터널</a>
+          <a class="toc-item toc-room" href="#sec-367">G11: 탈훈데레스(Talhundereth) 통로</a>
+          <a class="toc-item toc-room" href="#sec-368">G12: 접견실</a>
+          <a class="toc-item toc-room" href="#sec-369">G13: 개인실</a>
+          <a class="toc-item toc-room" href="#sec-370">G14: 쓰러진 탑</a>
+          <a class="toc-item toc-room" href="#sec-371">G15: 듀에르가 대표실</a>
+          <a class="toc-item toc-room" href="#sec-372">G16: 협상실</a>
+          <a class="toc-item toc-room" href="#sec-373">G17: 드로우(Drow) 대표실</a>
+          <a class="toc-item toc-room" href="#sec-374">G18: 드로우의 통로</a>
+          <a class="toc-item toc-room" href="#sec-375">G19: 아즈파디엘 접견실</a>
+          <a class="toc-item toc-room" href="#sec-376">G20: 아즈파디엘 신전(Azfadiel Shrine)</a>
+          <a class="toc-item toc-room" href="#sec-377">G21: 접견실</a>
+          <a class="toc-item toc-room" href="#sec-378">G22: 곰팡이 핀 방</a>
+          <a class="toc-item toc-room" href="#sec-379">G23: 살해의 홀(Killing Hall)</a>
+          <a class="toc-item toc-room" href="#sec-380">G24: 경비실</a>
+          <a class="toc-item toc-room" href="#sec-381">G25: 드로우(Drow) 금고</a>
+        </div>
+      </details>
       <a class="toc-item toc-sub" href="#sec-382">다음은 무엇인가요?</a>
     </div>
   </details>
@@ -1447,9 +1775,74 @@
     <div class="toc-sublist">
       <a class="toc-item toc-sub" href="#sec-384">이 챕터 진행하기</a>
       <a class="toc-item toc-sub" href="#sec-386">판달린 위의 그림자</a>
-      <a class="toc-item toc-sub" href="#sec-389">심연을 가로지르는 여정</a>
-      <a class="toc-item toc-sub" href="#sec-409">일리시노크 (Illithinoch)</a>
-      <a class="toc-item toc-sub" href="#sec-439">먼 영역의 균열</a>
+            <details class="toc-subgroup">
+        <summary class="toc-subgroup-summary">
+          <span class="toc-sub-chevron">▸</span>
+          <a class="toc-sub-link" href="#sec-389" onclick="event.stopPropagation()">심연을 가로지르는 여정</a>
+          <span class="toc-sub-count">10</span>
+        </summary>
+        <div class="toc-room-list">
+          <a class="toc-item toc-room" href="#sec-399">J1: 피의 교차로</a>
+          <a class="toc-item toc-room" href="#sec-400">J2: 터널 협곡</a>
+          <a class="toc-item toc-room" href="#sec-401">J3: 그렐의 굴</a>
+          <a class="toc-item toc-room" href="#sec-402">J4: 식료품 저장실(Larder)</a>
+          <a class="toc-item toc-room" href="#sec-403">J5: 불타버린 교차로</a>
+          <a class="toc-item toc-room" href="#sec-404">J6: 베히르 동굴 (Behir Den)</a>
+          <a class="toc-item toc-room" href="#sec-405">J7: 청소부의 굴 (Scavengers&#x27; Nook)</a>
+          <a class="toc-item toc-room" href="#sec-406">J8: 웅얼거리는 교차로</a>
+          <a class="toc-item toc-room" href="#sec-407">J9: 웅얼거리는 동굴 (Gibbering Grotto)</a>
+          <a class="toc-item toc-room" href="#sec-408">J10: 갈고리 돌(Hooked Stones)</a>
+        </div>
+      </details>
+            <details class="toc-subgroup">
+        <summary class="toc-subgroup-summary">
+          <span class="toc-sub-chevron">▸</span>
+          <a class="toc-sub-link" href="#sec-409" onclick="event.stopPropagation()">일리시노크 (Illithinoch)</a>
+          <span class="toc-sub-count">16</span>
+        </summary>
+        <div class="toc-room-list">
+          <a class="toc-item toc-room" href="#sec-422">X1: 문</a>
+          <a class="toc-item toc-room" href="#sec-423">X2: 접견실</a>
+          <a class="toc-item toc-room" href="#sec-424">X3: 하슈투의 방</a>
+          <a class="toc-item toc-room" href="#sec-425">X4: 실험실</a>
+          <a class="toc-item toc-room" href="#sec-426">X5: 코스몰로지움(Cosmologium)</a>
+          <a class="toc-item toc-room" href="#sec-427">X6: 정신 도서관</a>
+          <a class="toc-item toc-room" href="#sec-429">X7: 보알쉬의 라운지(Voalsh&#x27;s Lounge)</a>
+          <a class="toc-item toc-room" href="#sec-430">X8: 보알쉬의 거처</a>
+          <a class="toc-item toc-room" href="#sec-431">X9: 죄수 감방</a>
+          <a class="toc-item toc-room" href="#sec-432">X10: 실험실</a>
+          <a class="toc-item toc-room" href="#sec-433">X11: 먹이 풀(Feeding Pool)</a>
+          <a class="toc-item toc-room" href="#sec-434">X12: 수면 포드</a>
+          <a class="toc-item toc-room" href="#sec-435">X13: 강의실</a>
+          <a class="toc-item toc-room" href="#sec-436">X14: 치신닉스의 방</a>
+          <a class="toc-item toc-room" href="#sec-437">X15: 고대 두뇌 연못</a>
+          <a class="toc-item toc-room" href="#sec-438">X16: 의식실(Ritual Chamber)</a>
+        </div>
+      </details>
+            <details class="toc-subgroup">
+        <summary class="toc-subgroup-summary">
+          <span class="toc-sub-chevron">▸</span>
+          <a class="toc-sub-link" href="#sec-439" onclick="event.stopPropagation()">먼 영역의 균열</a>
+          <span class="toc-sub-count">15</span>
+        </summary>
+        <div class="toc-room-list">
+          <a class="toc-item toc-room" href="#sec-449">F1: 점액 홈 (Sludge Grooves)</a>
+          <a class="toc-item toc-room" href="#sec-450">F2: 흔한 식당</a>
+          <a class="toc-item toc-room" href="#sec-451">F3: 개인 식당</a>
+          <a class="toc-item toc-room" href="#sec-452">F4: 먹이 공급원</a>
+          <a class="toc-item toc-room" href="#sec-454">S1: 입구 동굴</a>
+          <a class="toc-item toc-room" href="#sec-455">S2: 수정 구덩이</a>
+          <a class="toc-item toc-room" href="#sec-456">S3: 살점 소용돌이 방 (Flesh Vortex Chamber)</a>
+          <a class="toc-item toc-room" href="#sec-457">S4: 룬 벽감</a>
+          <a class="toc-item toc-room" href="#sec-459">L1: 응시의 방 (Gazing Chamber)</a>
+          <a class="toc-item toc-room" href="#sec-460">L2: 광기의 시야</a>
+          <a class="toc-item toc-room" href="#sec-461">L3: 회전하는 눈동자</a>
+          <a class="toc-item toc-room" href="#sec-462">L4: 죽은 도둑</a>
+          <a class="toc-item toc-room" href="#sec-463">L5: 깨진 유리</a>
+          <a class="toc-item toc-room" href="#sec-464">L6: 룬 방(Rune Chamber)</a>
+          <a class="toc-item toc-room" href="#sec-465">L7: 골쿠스의 은신처</a>
+        </div>
+      </details>
       <a class="toc-item toc-sub" href="#sec-466">다음은 무엇인가요?</a>
     </div>
   </details>
@@ -1461,9 +1854,68 @@
     <div class="toc-sublist">
       <a class="toc-item toc-sub" href="#sec-468">이 챕터 진행하기</a>
       <a class="toc-item toc-sub" href="#sec-471">판달린에 재앙이 닥치다</a>
-      <a class="toc-item toc-sub" href="#sec-474">소금물 미궁 (The Briny Maze)</a>
-      <a class="toc-item toc-sub" href="#sec-496">자기중심적 정신의 축복</a>
-      <a class="toc-item toc-sub" href="#sec-510">끝없는 공허 (The Endless Void)</a>
+            <details class="toc-subgroup">
+        <summary class="toc-subgroup-summary">
+          <span class="toc-sub-chevron">▸</span>
+          <a class="toc-sub-link" href="#sec-474" onclick="event.stopPropagation()">소금물 미궁 (The Briny Maze)</a>
+          <span class="toc-sub-count">10</span>
+        </summary>
+        <div class="toc-room-list">
+          <a class="toc-item toc-room" href="#sec-486">B1: 미로 입구</a>
+          <a class="toc-item toc-room" href="#sec-487">B2: 죽음의 통로</a>
+          <a class="toc-item toc-room" href="#sec-488">B3: 거미줄 방 (Webbed Chamber)</a>
+          <a class="toc-item toc-room" href="#sec-489">B4: 오만함의 벽</a>
+          <a class="toc-item toc-room" href="#sec-490">B5: 종양 정원</a>
+          <a class="toc-item toc-room" href="#sec-491">B6: 우측 측두엽</a>
+          <a class="toc-item toc-room" href="#sec-492">B7: 기스탱키 캠프</a>
+          <a class="toc-item toc-room" href="#sec-493">B8: 샬피의 장비</a>
+          <a class="toc-item toc-room" href="#sec-494">B9: 샬피의 파는 곳</a>
+          <a class="toc-item toc-room" href="#sec-495">B10: 좌측 측두엽</a>
+        </div>
+      </details>
+            <details class="toc-subgroup">
+        <summary class="toc-subgroup-summary">
+          <span class="toc-sub-chevron">▸</span>
+          <a class="toc-sub-link" href="#sec-496" onclick="event.stopPropagation()">자기중심적 정신의 축복</a>
+          <span class="toc-sub-count">12</span>
+        </summary>
+        <div class="toc-room-list">
+          <a class="toc-item toc-room" href="#sec-497">B11: 숨겨진 방</a>
+          <a class="toc-item toc-room" href="#sec-498">B12: 엔세팔론의 은신처(Encephalon Lair)</a>
+          <a class="toc-item toc-room" href="#sec-499">B13: 과거의 먹이</a>
+          <a class="toc-item toc-room" href="#sec-500">B14: 예상 은신처</a>
+          <a class="toc-item toc-room" href="#sec-501">B15: 정신적 긴장</a>
+          <a class="toc-item toc-room" href="#sec-502">B16: 잡동사니 방</a>
+          <a class="toc-item toc-room" href="#sec-503">B17: 용의 굴</a>
+          <a class="toc-item toc-room" href="#sec-504">B18: 수집가들의 구석</a>
+          <a class="toc-item toc-room" href="#sec-505">B19: 지식의 전당</a>
+          <a class="toc-item toc-room" href="#sec-506">B20: 흉터</a>
+          <a class="toc-item toc-room" href="#sec-507">B21: 아슈리파스크의 작은 공간</a>
+          <a class="toc-item toc-room" href="#sec-508">B22: 소금물 웅덩이(Briny Pool)</a>
+        </div>
+      </details>
+            <details class="toc-subgroup">
+        <summary class="toc-subgroup-summary">
+          <span class="toc-sub-chevron">▸</span>
+          <a class="toc-sub-link" href="#sec-510" onclick="event.stopPropagation()">끝없는 공허 (The Endless Void)</a>
+          <span class="toc-sub-count">13</span>
+        </summary>
+        <div class="toc-room-list">
+          <a class="toc-item toc-room" href="#sec-523">M1: 돌 부두</a>
+          <a class="toc-item toc-room" href="#sec-524">M2: 발식스의 공터</a>
+          <a class="toc-item toc-room" href="#sec-525">M3: 차르니즈의 작은 골짜기 (Charnyz&#x27;s Dell)</a>
+          <a class="toc-item toc-room" href="#sec-527">N1: 입</a>
+          <a class="toc-item toc-room" href="#sec-528">N2: 목구멍</a>
+          <a class="toc-item toc-room" href="#sec-529">N3: 막 (Membrane)</a>
+          <a class="toc-item toc-room" href="#sec-530">N4: 내장</a>
+          <a class="toc-item toc-room" href="#sec-534">W1: 감옥 피라미드</a>
+          <a class="toc-item toc-room" href="#sec-535">W2: 네링크의 풍차</a>
+          <a class="toc-item toc-room" href="#sec-538">A1: 아니마 입구</a>
+          <a class="toc-item toc-room" href="#sec-539">A2: 식당</a>
+          <a class="toc-item toc-room" href="#sec-540">A3: 제자들의 방</a>
+          <a class="toc-item toc-room" href="#sec-541">A4: 구덩이 조망대</a>
+        </div>
+      </details>
       <a class="toc-item toc-sub" href="#sec-542">일바쉬의 굴절 (Ilvaash's Refraction)</a>
       <a class="toc-item toc-sub" href="#sec-543">마무리</a>
       <a class="toc-item toc-sub" href="#sec-546">에필로그</a>
@@ -1546,7 +1998,7 @@
   </div>
   <div class="gm-memo-body">
           <ul>
-            <li><strong>분위기 전환 복선:</strong> 1~4장은 클래식 판타지(판델버의 잃어버린 광산), 5~8장은 코즈믹 호러(마인드 플레이어·먼 영역)로 분위기가 크게 바뀝니다. 1~4장부터 판달린 곳곳에 <em>이상한 녹색 돌 파편, 마을 주민들의 악몽, 기이한 소플리 고블린의 흔적</em>을 슬쩍 뿌려두면 5장 진입이 훨씬 자연스럽습니다.</li>
+            <li><strong>분위기 전환 복선:</strong> 1~4장은 클래식 판타지(판델버의 잃어버린 광산), 5~8장은 코즈믹 호러(마인드 플레이어·먼 영역)로 분위기가 크게 바뀝니다. 1~4장부터 판달린 곳곳에 <em>어두운 검은 돌 파편(오벨리스크 조각), 마을 주민들의 악몽, 기이한 소플리 고블린의 흔적</em>을 슬쩍 뿌려두면 5장 진입이 훨씬 자연스럽습니다.</li>
             <li><strong>변이(Mutation) 합의:</strong> 먼 영역의 영향으로 캐릭터 외형이 기괴하게 변할 수 있습니다. 세션 0에서 외형 변이에 대한 플레이어 선호도를 미리 확인해 두세요.</li>
           </ul>
         </div>
@@ -5295,7 +5747,7 @@ It&#x27;s also possible that players might decide to do something different, suc
           <ul>
             <li><strong>판달린에 정 붙이기 (핵심!):</strong> 후반부(5~8장)에 판달린이 먼 영역에 침식될 때 감정이입이 되려면, 2장에서 <strong>토블렌(여관주인), 바르텐, 시스터 가라엘, 실다르</strong> 등과 따뜻한 교류를 쌓는 시간이 꼭 필요합니다.</li>
             <li><strong>노틱(Nothic) 활용:</strong> 8번 방의 노틱은 무조건 싸우는 적이 아닙니다. 고기를 요구하며 거래하거나 PC의 비밀을 텔레파시로 꿰뚫어 보는 섬뜩한 NPC로 연기하면 후반부 마인드 플레이어 노틱의 훌륭한 복선이 됩니다.</li>
-            <li><strong>유리지팡이(이아르노):</strong> 사역마(쥐) 때문에 도주하기 쉽습니다. 도망쳤다면 3장 크래그모 성이나 4장 파도 메아리 동굴에서 재등장시켜 숙적 구도를 만드세요.</li>
+            <li><strong>유리지팡이(이아르노):</strong> R11의 사역마(퀴싯)가 경고하면 도주하기 쉽습니다. 도망쳤다면 3장 크래그모 성이나 4장 파도 메아리 동굴에서 재등장시켜 숙적 구도를 만드세요.</li>
           </ul>
         </div>
 </div>
@@ -48678,7 +49130,7 @@ Special thanks to T. Alexander Stangroom and to the hundreds of playtesters whos
   
     // === Clean TOC Expand/Collapse ===
     function toggleAllTocGroups() {
-      const groups = Array.from(document.querySelectorAll(".toc-group"));
+      const groups = Array.from(document.querySelectorAll(".toc-group, .toc-subgroup"));
       const btn = document.getElementById("tocExpandAllBtn");
       const allOpen = groups.every(g => g.open);
       groups.forEach(g => g.open = !allOpen);
